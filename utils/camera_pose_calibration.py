@@ -3,10 +3,13 @@ import math
 import cv2
 import numpy as np
 
+from .camera_matrix_keyfuncs import image_pixel_to_frame_world_vec
+
 
 class CameraPoseCalibration:
 
     def __init__(self, camera_info, calibration_points_in_world, calibration_points_in_image):
+        self.camera_info = camera_info
         # calibration points coordinate in world space
         self.calibration_points_in_world = calibration_points_in_world
         # calibration points in image space, to be computed
@@ -47,8 +50,8 @@ class CameraPoseCalibration:
             ret_vec.append((int(point_im_image[0, 0, 0]), int(point_im_image[0, 0, 1])))
         return ret_vec
 
-    def project_image_to_world_coordinate(self, vec):
-        pass
+    def project_image_to_world_coordinate_vec(self, vec, obj_height=0):
+        return image_pixel_to_frame_world_vec(self.camera_trans_matrix, self.camera_info, vec, obj_height)
 
 
 ##############################################################################
