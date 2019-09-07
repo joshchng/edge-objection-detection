@@ -64,9 +64,20 @@ def process_camera():
 
                 if args.visualize:
                     draw_calbiration_points(sub_bgr_img)
-                detect_objects(sub_rgb_img, sub_bgr_img if args.visualize else None)
+                object_detection_results = detect_objects(sub_rgb_img, sub_bgr_img if args.visualize else None)
+                t = time.time()
+                result = []
+                for r in object_detection_results:
+                    xy = to_full_image_coord(r[:2])
+                    is_valid, coord = camera_pose.project_image_to_world_coordinate_vec([xy], obj_height=0)
+                    if is_valid[0]:
+                        coord = to_latlon_coord(coord[0])
+                        result.append([coord[0], coord[1], r[-1]])
+                print('executed in %.3fs' % (time.time() - t))
+                print(result)
                 # cv2.imwrite('test.png', sub_bgr_img)
                 # sys.exit(1)
+
 
 
     except KeyboardInterrupt:
