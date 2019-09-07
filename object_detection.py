@@ -7,6 +7,7 @@ import time
 import argparse
 import cv2
 import utm
+from kafka import KafkaProducer
 
 from mask_rcnn import detect_objects
 from utils.async_video_capture import ASyncVideoCapture
@@ -65,7 +66,7 @@ def process_camera():
                 if args.visualize:
                     draw_calbiration_points(sub_bgr_img)
                 object_detection_results = detect_objects(sub_rgb_img, sub_bgr_img if args.visualize else None)
-                t = time.time()
+                # t = time.time()
                 result = []
                 for r in object_detection_results:
                     xy = to_full_image_coord(r[:2])
@@ -73,8 +74,14 @@ def process_camera():
                     if is_valid[0]:
                         coord = to_latlon_coord(coord[0])
                         result.append([coord[0], coord[1], r[-1]])
-                print('executed in %.3fs' % (time.time() - t))
-                print(result)
+                        #print('{"type":"Feature","properties":{},"geometry": {"type":"Point","coordinates": [%f,%f]}},'
+                        #      % (coord[1], coord[0]))
+                if args.production:
+                    producer.send("%s_object_detection" % args.camera_id,
+                                  bytes(json.dumps(result), 'utf8'))
+
+                # print('executed in %.3fs' % (time.time() - t))
+                # print(result)
                 # cv2.imwrite('test.png', sub_bgr_img)
                 # sys.exit(1)
 
@@ -112,6 +119,11 @@ if __name__ == '__main__':
     camera_info = CameraInfo(width=config['width'], height=config['height'], diagonal_opening_angle=112)
     camera_pose = CameraPoseCalibration(camera_info, world_coords, img_xy_coords)
     camera_pose.calibrate()
+
+    if args.production:
+        print("Kafka bootstrap server '%s:%i'" % (args.bootstrap_server_ip, args.bootstrap_server_port))
+        brokers = '%s:%i' % (args.bootstrap_server_ip, args.bootstrap_server_port)
+        producer = KafkaProducer(bootstrap_servers=brokers)
 
     process_camera()
 
