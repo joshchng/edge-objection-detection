@@ -5,36 +5,42 @@ import sys
 import json
 import time
 import argparse
-
-import torch
-import torchvision
-
 import cv2
-import numpy as np
+import utm
 
+from mask_rcnn import detect_objects
 from utils.async_video_capture import ASyncVideoCapture
+from utils.camera_info import CameraInfo
+from utils.camera_pose_calibration import CameraPoseCalibration
 
 
-CONFIDENCE = 0.3
-CLASSES = ['person', 'bicycle', 'car', 'motorcycle', 'bus', 'truck']
-COCO_CLASSES = ['unlabeled', 'person', 'bicycle', 'car', 'motorcycle', 'airplane', 'bus', 'train', 'truck', 'boat',
-                'traffic light', 'fire hydrant', 'street sign', 'stop sign', 'parking meter', 'bench', 'bird', 'cat',
-                'dog', 'horse', 'sheep', 'cow', 'elephant', 'bear', 'zebra', 'giraffe', 'hat', 'backpack', 'umbrella',
-                'shoe', 'eye glasses', 'handbag', 'tie', 'suitcase', 'frisbee', 'skis', 'snowboard', 'sports ball',
-                'kite', 'baseball bat', 'baseball glove', 'skateboard', 'surfboard', 'tennis racket', 'bottle',
-                'plate', 'wine glass', 'cup', 'fork', 'knife', 'spoon', 'bowl', 'banana', 'apple', 'sandwich',
-                'orange', 'broccoli', 'carrot', 'hot dog', 'pizza', 'donut', 'cake', 'chair', 'couch', 'potted plant',
-                'bed', 'mirror', 'dining table', 'window', 'desk', 'toilet', 'door', 'tv', 'laptop', 'mouse',
-                'remote', 'keyboard', 'cell phone', 'microwave', 'oven', 'toaster', 'sink', 'refrigerator', 'blender',
-                'book', 'clock', 'vase', 'scissors', 'teddy bear', 'hair drier', 'toothbrush']
+def to_full_image_coord(p):
+    return p[0]+config['start_width'], p[1]+config['start_height']
+def to_sub_image_coord(p):
+    return p[0]-config['start_width'], p[1]-config['start_height']
 
-
-torch.set_grad_enabled(False)
-use_gpu = torch.cuda.is_available()
-model = torchvision.models.detection.maskrcnn_resnet50_fpn(pretrained=True)
-model = model.eval()
-if use_gpu:
-    model = model.cuda()
+utm_origin_coord = None
+def to_utm_world_coord(p, normalized=True):
+    global utm_origin_coord
+    if normalized and utm_origin_coord is None:
+        # is the first calibration point as the normalization origin
+        utm_origin_coord = utm.from_latlon(*config['calibration_xy_latlon_coords'][0][1])[:2]
+    p = utm.from_latlon(p[0], p[1])[:2]
+    if normalized:
+        p = (p[0]-utm_origin_coord[0], p[1]-utm_origin_coord[1])
+    # add 0 as z-th axis
+    return (p[0], p[1], 0)
+def to_latlon_coord(p, normalized=True):
+    p = p[:2]  # remove z-th axis
+    if normalized:
+        p = (p[0]+utm_origin_coord[0], p[1]+utm_origin_coord[1])
+    # 33-U -> Berlin
+    return utm.to_latlon(p[0], p[1], 33, 'U')
+def draw_calbiration_points(sub_img):
+    for p in img_xy_coords:
+        cv2.circle(sub_img, to_sub_image_coord(p), 20, (0, 0, 255), -1)
+    for p in camera_pose.project_world_to_image_coordinate_vec(world_coords):
+        cv2.circle(sub_img, to_sub_image_coord(p), 10, (0, 255, 0), -1)
 
 
 def process_camera():
@@ -56,21 +62,14 @@ def process_camera():
                                        config['start_width']:config['end_width'], :]
                 sub_rgb_img = cv2.cvtColor(sub_bgr_img, cv2.COLOR_BGR2RGB)
 
-                t = time.time()
-                image_tensor = torchvision.transforms.functional.to_tensor(sub_rgb_img)
-                if use_gpu:
-                    image_tensor = image_tensor.cuda()
-                output = model([image_tensor])[0]
-                print('executed in %.3fs' % (time.time() - t))
-
                 if args.visualize:
-                    for box, label, score in zip(output['boxes'], output['labels'], output['scores']):
-                        if score > CONFIDENCE and COCO_CLASSES[label] in CLASSES:
-                            color = [255, 0, 0]
-                            c1, c2 = (int(box[0]), int(box[1])), (int(box[2]), int(box[3]))
-                            cv2.rectangle(sub_bgr_img, c1, c2, color, thickness=1)
-                    cv2.imshow('Object Detection', sub_bgr_img)
-                    cv2.waitKey(1)
+                    draw_calbiration_points(sub_bgr_img)
+                t = time.time()
+                detect_objects(sub_rgb_img, sub_bgr_img if args.visualize else None)
+                print('executed in %.3fs' % (time.time() - t))
+                #cv2.imwrite('test.png', sub_bgr_img)
+                #sys.exit(1)
+
 
     except KeyboardInterrupt:
         pass
@@ -96,6 +95,14 @@ if __name__ == '__main__':
         sys.exit(1)
     config = _configs[args.camera_id]
     print(config)
+
+    world_coords, img_xy_coords = [], []
+    for calibration_entry in config['calibration_xy_latlon_coords']:
+        img_xy_coords.append(calibration_entry[0])
+        world_coords.append(to_utm_world_coord(calibration_entry[1]))
+    camera_info = CameraInfo(width=config['width'], height=config['height'], diagonal_opening_angle=112)
+    camera_pose = CameraPoseCalibration(camera_info, world_coords, img_xy_coords)
+    camera_pose.calibrate()
 
     process_camera()
 
