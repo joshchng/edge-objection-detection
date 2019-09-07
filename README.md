@@ -1,8 +1,8 @@
 # Edge Object Detection
 
 ## Requirements
-* PyTorch 1.2 on Anaconda: `conda install pytorch torchvision cudatoolkit=10.0 -c pytorch`
-* following Python libraries: `pip install utm`
+* PyTorch 1.2 with CUDA10 on Anaconda: `conda install pytorch torchvision cudatoolkit=10.0 -c pytorch`
+* following Python libraries: `pip install utm opencv-python`
 
 ## Camera Intrinsic Calibration
 
