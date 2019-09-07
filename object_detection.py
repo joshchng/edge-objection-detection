@@ -64,11 +64,9 @@ def process_camera():
 
                 if args.visualize:
                     draw_calbiration_points(sub_bgr_img)
-                t = time.time()
                 detect_objects(sub_rgb_img, sub_bgr_img if args.visualize else None)
-                print('executed in %.3fs' % (time.time() - t))
-                #cv2.imwrite('test.png', sub_bgr_img)
-                #sys.exit(1)
+                # cv2.imwrite('test.png', sub_bgr_img)
+                # sys.exit(1)
 
 
     except KeyboardInterrupt:

@@ -42,7 +42,7 @@ def detect_objects(img, result_img=None):
 
             if result_img is not None:
                 c1, c2 = (int(box[0]), int(box[1])), (int(box[2]), int(box[3]))
-                cv2.rectangle(img, c1, c2, [255, 0, 0], thickness=1)
+                cv2.rectangle(result_img, c1, c2, [255, 0, 0], thickness=1)
 
     if result_img is not None:
         cv2.imshow('Object Detection', result_img)
