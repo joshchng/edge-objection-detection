@@ -46,7 +46,10 @@ def draw_calbiration_points(sub_img):
 
 def process_camera():
     last_frame_index = 0
-    video_capture = ASyncVideoCapture(config['video_url'] if args.stream else config['stream_url'])
+    url = config['video_url']
+    if args.stream:
+        url = config['stream_url']
+    video_capture = ASyncVideoCapture(url)
     video_capture.start()
     try:
         while True:
