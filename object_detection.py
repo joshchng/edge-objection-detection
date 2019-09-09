@@ -100,9 +100,9 @@ if __name__ == '__main__':
     parser.add_argument("--bootstrap-server-port", type=int, default=int(os.environ.get('KAFKA_PORT', '9092')),
                         help='bootstrap server port')
 
-    parser.add_argument("--production", type=bool, default=False)
-    parser.add_argument("--visualize", type=bool, default=False, help="visualize the detection results.")
-    parser.add_argument("--stream", type=bool, default=False,
+    parser.add_argument("--production", action='store_true')
+    parser.add_argument("--visualize", action='store_true', help="visualize the detection results.")
+    parser.add_argument("--stream", action='store_true',
                         help="process the camera stream instead of a recorded file")
 
     parser.add_argument("--camera-id", type=str, default='H2', help='camera id')
