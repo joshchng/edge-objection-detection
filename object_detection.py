@@ -40,15 +40,19 @@ def to_latlon_coord(p, normalized=True):
 def draw_calbiration_points(sub_img):
     for p in img_xy_coords:
         cv2.circle(sub_img, to_sub_image_coord(p), 20, (0, 0, 255), -1)
-    for p in camera_pose.project_world_to_image_coordinate_vec(world_coords):
-        cv2.circle(sub_img, to_sub_image_coord(p), 10, (0, 255, 0), -1)
+
+    if camera_pose != None:
+        for p in camera_pose.project_world_to_image_coordinate_vec(world_coords):
+            cv2.circle(sub_img, to_sub_image_coord(p), 10, (0, 255, 0), -1)
 
 
 def process_camera():
     last_frame_index = 0
-    url = config['video_url']
     if args.stream:
         url = config['stream_url']
+    else:
+        url = config['video_url']
+
     video_capture = ASyncVideoCapture(url)
     video_capture.start()
     try:
@@ -73,10 +77,11 @@ def process_camera():
                 result = []
                 for r in object_detection_results:
                     xy = to_full_image_coord(r[:2])
-                    is_valid, coord = camera_pose.project_image_to_world_coordinate_vec([xy], obj_height=0)
-                    if is_valid[0]:
-                        coord = to_latlon_coord(coord[0])
-                        result.append([coord[0], coord[1], r[-1]])
+                    if camera_pose != None:
+                        is_valid, coord = camera_pose.project_image_to_world_coordinate_vec([xy], obj_height=0)
+                        if is_valid[0]:
+                            coord = to_latlon_coord(coord[0])
+                            result.append([coord[0], coord[1], r[-1]])
                         #print('{"type":"Feature","properties":{},"geometry": {"type":"Point","coordinates": [%f,%f]}},'
                         #      % (coord[1], coord[0]))
                 if args.production:
@@ -124,7 +129,11 @@ if __name__ == '__main__':
         world_coords.append(to_utm_world_coord(calibration_entry[1]))
     camera_info = CameraInfo(width=config['width'], height=config['height'], diagonal_opening_angle=112)
     camera_pose = CameraPoseCalibration(camera_info, world_coords, img_xy_coords)
-    camera_pose.calibrate()
+    try:
+        camera_pose.calibrate()
+    except Exception as e:
+        camera_pose = None
+        print("Pose estimation failed", e)
 
     if args.production:
         print("Kafka bootstrap server '%s:%i'" % (args.bootstrap_server_ip, args.bootstrap_server_port))
