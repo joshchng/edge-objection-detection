@@ -127,7 +127,8 @@ if __name__ == '__main__':
     for calibration_entry in config['calibration_xy_latlon_coords']:
         img_xy_coords.append(calibration_entry[0])
         world_coords.append(to_utm_world_coord(calibration_entry[1]))
-    camera_info = CameraInfo(width=config['width'], height=config['height'], diagonal_opening_angle=112)
+    camera_info = CameraInfo(width=config['width'], height=config['height'],
+                             diagonal_opening_angle=config['diagonal_opening_angle'])
     camera_pose = CameraPoseCalibration(camera_info, world_coords, img_xy_coords)
     try:
         camera_pose.calibrate()
