@@ -1,6 +1,7 @@
 {
   "H2": {
     "video_url": "videos/h2_190905_145933.mkv",
+    "stream_url": "rtsp://admin:admin12345@130.149.98.39:554",
     "diagonal_opening_angle": 112,
     "width": 2688,
     "height": 1520,

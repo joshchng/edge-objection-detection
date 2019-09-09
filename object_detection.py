@@ -46,7 +46,7 @@ def draw_calbiration_points(sub_img):
 
 def process_camera():
     last_frame_index = 0
-    video_capture = ASyncVideoCapture(config['video_url'])
+    video_capture = ASyncVideoCapture(config['video_url'] if args.video else config['stream_url'])
     video_capture.start()
     try:
         while True:
@@ -101,7 +101,8 @@ if __name__ == '__main__':
                         help='bootstrap server port')
     parser.add_argument("--production", type=bool, default=False)
 
-    parser.add_argument("--visualize", type=bool, default=True)
+    parser.add_argument("--visualize", type=bool, default=True, help="visualize the detection results.")
+    parser.add_argument("--video", type=bool, default=True, help="process a recorded file instead of the camera stream")
     parser.add_argument("--camera-id", type=str, default='H2', help='camera id')
     args = parser.parse_args()
 
