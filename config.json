@@ -16,5 +16,149 @@
       [[1591, 1306], [52.51283,  13.3269]],
       [[1214, 1356], [52.512817, 13.326663]]
     ]
+  },
+  "TEL1": {
+    "stream_url": "rtsp://admin:Wsok!4321@172.31.30.20:554",
+    "diagonal_opening_angle": 112,
+    "width": 1280,
+    "height": 1024,
+    "start_width": 0,
+    "start_height": 0,
+    "end_width": 1280,
+    "end_height": 1024,
+    "calibration_xy_latlon_coords": [
+    ]
+  },
+  "TEL2": {
+    "stream_url": "rtsp://admin:Wsok!1234@172.31.30.21:554",
+    "diagonal_opening_angle": 112,
+    "width": 1920,
+    "height": 1080,
+    "start_width": 0,
+    "start_height": 0,
+    "end_width": 1920,
+    "end_height": 1080,
+    "calibration_xy_latlon_coords": []
+  },
+  "TEL3": {
+    "stream_url": "rtsp://admin:Wsok!2345@172.31.30.22:554",
+    "diagonal_opening_angle": 112,
+    "width": 1920,
+    "height": 1080,
+    "start_width": 0,
+    "start_height": 0,
+    "end_width": 1920,
+    "end_height": 1080,
+    "calibration_xy_latlon_coords": []
+  },
+  "TEL4": {
+    "stream_url": "rtsp://admin:Wsok2587@172.31.30.23:554",
+    "diagonal_opening_angle": 112,
+    "width": 2688,
+    "height": 1520,
+    "start_width": 0,
+    "start_height": 0,
+    "end_width": 2688,
+    "end_height": 1520,
+    "calibration_xy_latlon_coords": []
+  },
+  "A1": {
+    "stream_url": "rtsp://admin:Wsok!3456@172.31.28.20:554?UNREACHABLE",
+    "diagonal_opening_angle": 112,
+    "width": 1280,
+    "height": 720,
+    "start_width": 0,
+    "start_height": 0,
+    "end_width": 1280,
+    "end_height": 720,
+    "calibration_xy_latlon_coords": []
+  },
+  "A2": {
+    "stream_url": "rtsp://admin:Wsok!4567@172.31.28.21:554?UNREACHABLE",
+    "diagonal_opening_angle": 112,
+    "width": 1280,
+    "height": 720,
+    "start_width": 0,
+    "start_height": 0,
+    "end_width": 1280,
+    "end_height": 720,
+    "calibration_xy_latlon_coords": []
+  },
+  "A3": {
+    "stream_url": "rtsp://admin:Wsok!5678@172.31.28.22:554?UNREACHABLE",
+    "diagonal_opening_angle": 112,
+    "width": 1280,
+    "height": 720,
+    "start_width": 0,
+    "start_height": 0,
+    "end_width": 1280,
+    "end_height": 720,
+    "calibration_xy_latlon_coords": []
+  },
+  "A4": {
+    "stream_url": "rtsp://admin:Wsok!6789@172.31.28.23:554?UNREACHABLE",
+    "diagonal_opening_angle": 112,
+    "width": 1280,
+    "height": 720,
+    "start_width": 0,
+    "start_height": 0,
+    "end_width": 1280,
+    "end_height": 720,
+    "calibration_xy_latlon_coords": []
+  },
+  "EB1": {
+    "stream_url": "rtsp://admin:Wsok!7890@172.31.29.20:554?UNREACHABLE",
+    "diagonal_opening_angle": 112,
+    "width": 1280,
+    "height": 720,
+    "start_width": 0,
+    "start_height": 0,
+    "end_width": 1280,
+    "end_height": 720,
+    "calibration_xy_latlon_coords": []
+  },
+  "EB2": {
+    "stream_url": "rtsp://admin:Wsok!4123@172.31.29.21:554?UNREACHABLE",
+    "diagonal_opening_angle": 112,
+    "width": 1920,
+    "height": 1080,
+    "start_width": 0,
+    "start_height": 0,
+    "end_width": 1920,
+    "end_height": 1080,
+    "calibration_xy_latlon_coords": []
+  },
+  "BHN1": {
+    "stream_url": "rtsp://admin:Wsok!0012@172.31.29.22:554?UNREACHABLE",
+    "diagonal_opening_angle": 112,
+    "width": 1280,
+    "height": 720,
+    "start_width": 0,
+    "start_height": 0,
+    "end_width": 1280,
+    "end_height": 720,
+    "calibration_xy_latlon_coords": []
+  },
+  "BHN2": {
+    "stream_url": "rtsp://admin:Wsok!0013@172.31.29.23:554?UNREACHABLE",
+    "diagonal_opening_angle": 112,
+    "width": 1280,
+    "height": 720,
+    "start_width": 0,
+    "start_height": 0,
+    "end_width": 1280,
+    "end_height": 720,
+    "calibration_xy_latlon_coords": []
+  },
+  "BHN3": {
+    "stream_url": "rtsp://admin:Wsok!0014@172.31.29.24:554?UNREACHABLE",
+    "diagonal_opening_angle": 112,
+    "width": 1280,
+    "height": 720,
+    "start_width": 0,
+    "start_height": 0,
+    "end_width": 1280,
+    "end_height": 720,
+    "calibration_xy_latlon_coords": []
   }
 }
