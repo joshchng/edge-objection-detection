@@ -1,4 +1,16 @@
 {
+  "H1": {
+    "stream_url": "rtsp://admin:admin12345@130.149.98.38:554",
+    "diagonal_opening_angle": 112,
+    "width": 2688,
+    "height": 1520,
+    "start_width": 0,
+    "start_height": 0,
+    "end_width": 2688,
+    "end_height": 1520,
+    "calibration_xy_latlon_coords": [
+    ]
+  },
   "H2": {
     "video_url": "videos/h2_190905_145933.mkv",
     "stream_url": "rtsp://admin:admin12345@130.149.98.39:554",
@@ -63,7 +75,7 @@
     "calibration_xy_latlon_coords": []
   },
   "A1": {
-    "stream_url": "rtsp://admin:Wsok!3456@172.31.28.20:554?UNREACHABLE",
+    "stream_url": "rtsp://admin:Wsok!3456@172.31.28.20:554",
     "diagonal_opening_angle": 112,
     "width": 1280,
     "height": 720,
@@ -74,7 +86,7 @@
     "calibration_xy_latlon_coords": []
   },
   "A2": {
-    "stream_url": "rtsp://admin:Wsok!4567@172.31.28.21:554?UNREACHABLE",
+    "stream_url": "rtsp://admin:Wsok!4567@172.31.28.21:554",
     "diagonal_opening_angle": 112,
     "width": 1280,
     "height": 720,
@@ -85,7 +97,7 @@
     "calibration_xy_latlon_coords": []
   },
   "A3": {
-    "stream_url": "rtsp://admin:Wsok!5678@172.31.28.22:554?UNREACHABLE",
+    "stream_url": "rtsp://admin:Wsok!5678@172.31.28.22:554",
     "diagonal_opening_angle": 112,
     "width": 1280,
     "height": 720,
@@ -96,7 +108,7 @@
     "calibration_xy_latlon_coords": []
   },
   "A4": {
-    "stream_url": "rtsp://admin:Wsok!6789@172.31.28.23:554?UNREACHABLE",
+    "stream_url": "rtsp://admin:Wsok!6789@172.31.28.23:554",
     "diagonal_opening_angle": 112,
     "width": 1280,
     "height": 720,
@@ -107,7 +119,7 @@
     "calibration_xy_latlon_coords": []
   },
   "EB1": {
-    "stream_url": "rtsp://admin:Wsok!7890@172.31.29.20:554?UNREACHABLE",
+    "stream_url": "rtsp://admin:Wsok!7890@172.31.29.20:554",
     "diagonal_opening_angle": 112,
     "width": 1280,
     "height": 720,
@@ -118,7 +130,7 @@
     "calibration_xy_latlon_coords": []
   },
   "EB2": {
-    "stream_url": "rtsp://admin:Wsok!4123@172.31.29.21:554?UNREACHABLE",
+    "stream_url": "rtsp://admin:Wsok!4123@172.31.29.21:554",
     "diagonal_opening_angle": 112,
     "width": 1920,
     "height": 1080,
@@ -129,7 +141,7 @@
     "calibration_xy_latlon_coords": []
   },
   "BHN1": {
-    "stream_url": "rtsp://admin:Wsok!0012@172.31.29.22:554?UNREACHABLE",
+    "stream_url": "rtsp://admin:Wsok!0012@172.31.29.22:554",
     "diagonal_opening_angle": 112,
     "width": 1280,
     "height": 720,
@@ -140,7 +152,7 @@
     "calibration_xy_latlon_coords": []
   },
   "BHN2": {
-    "stream_url": "rtsp://admin:Wsok!0013@172.31.29.23:554?UNREACHABLE",
+    "stream_url": "rtsp://admin:Wsok!0013@172.31.29.23:554",
     "diagonal_opening_angle": 112,
     "width": 1280,
     "height": 720,
@@ -151,7 +163,7 @@
     "calibration_xy_latlon_coords": []
   },
   "BHN3": {
-    "stream_url": "rtsp://admin:Wsok!0014@172.31.29.24:554?UNREACHABLE",
+    "stream_url": "rtsp://admin:Wsok!0014@172.31.29.24:554",
     "diagonal_opening_angle": 112,
     "width": 1280,
     "height": 720,
