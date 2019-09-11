@@ -1,14 +1,19 @@
 {
   "H1": {
     "stream_url": "rtsp://admin:admin12345@130.149.98.38:554",
-    "diagonal_opening_angle": 112,
+    "diagonal_opening_angle": 100,
     "width": 2688,
     "height": 1520,
     "start_width": 0,
-    "start_height": 0,
-    "end_width": 2688,
-    "end_height": 1520,
+    "start_height": 620,
+    "end_width": 2480,
+    "end_height": 1400,
     "calibration_xy_latlon_coords": [
+      [[ 1080, 810], [52.513013, 13.325646]],
+      [[2242, 966], [ 52.513054, 13.326212 ]],
+      [[2422, 1286], [52.512891, 13.326353]],
+      [[1070, 1370], [52.512710, 13.325948]],
+      [[99, 886], [52.512814, 13.325099]]
     ]
   },
   "H2": {
@@ -77,35 +82,40 @@
   "A1": {
     "stream_url": "rtsp://admin:Wsok!3456@172.31.28.20:554",
     "diagonal_opening_angle": 112,
-    "width": 1280,
-    "height": 720,
+    "width": 1920,
+    "height": 1080,
     "start_width": 0,
     "start_height": 0,
-    "end_width": 1280,
-    "end_height": 720,
+    "end_width": 1920,
+    "end_height": 1080,
     "calibration_xy_latlon_coords": []
   },
   "A2": {
     "stream_url": "rtsp://admin:Wsok!4567@172.31.28.21:554",
     "diagonal_opening_angle": 112,
-    "width": 1280,
-    "height": 720,
+    "width": 1920,
+    "height": 1080,
     "start_width": 0,
     "start_height": 0,
-    "end_width": 1280,
-    "end_height": 720,
+    "end_width": 1920,
+    "end_height": 1080,
     "calibration_xy_latlon_coords": []
   },
   "A3": {
     "stream_url": "rtsp://admin:Wsok!5678@172.31.28.22:554",
-    "diagonal_opening_angle": 112,
-    "width": 1280,
-    "height": 720,
+    "diagonal_opening_angle": 85,
+    "width": 1920,
+    "height": 1080,
     "start_width": 0,
-    "start_height": 0,
-    "end_width": 1280,
-    "end_height": 720,
-    "calibration_xy_latlon_coords": []
+    "start_height": 505,
+    "end_width": 1600,
+    "end_height": 1080,
+    "calibration_xy_latlon_coords": [
+      [[ 30, 552], [52.512512,13.3202718]],
+      [[1458, 630], [52.513239,13.3183723]],
+      [[818, 1043], [52.513330, 13.321846]],
+      [[262, 867], [52.513095,13.3194633]]
+    ]
   },
   "A4": {
     "stream_url": "rtsp://admin:Wsok!6789@172.31.28.23:554",
@@ -120,14 +130,19 @@
   },
   "EB1": {
     "stream_url": "rtsp://admin:Wsok!7890@172.31.29.20:554",
-    "diagonal_opening_angle": 112,
-    "width": 1280,
-    "height": 720,
-    "start_width": 0,
+    "diagonal_opening_angle": 80,
+    "width": 1920,
+    "height": 1080,
+    "start_width": 400,
     "start_height": 0,
-    "end_width": 1280,
-    "end_height": 720,
-    "calibration_xy_latlon_coords": []
+    "end_width": 1920,
+    "end_height": 830,
+    "calibration_xy_latlon_coords": [
+      [[ 343, 82], [52.512441,13.3214748]],
+      [[1140, 30], [52.512741, 13.322604]],
+      [[1810, 710], [52.512466, 13.323436]],
+      [[757, 515], [52.512386, 13.323151]]
+    ]
   },
   "EB2": {
     "stream_url": "rtsp://admin:Wsok!4123@172.31.29.21:554",
@@ -142,14 +157,20 @@
   },
   "BHN1": {
     "stream_url": "rtsp://admin:Wsok!0012@172.31.29.22:554",
-    "diagonal_opening_angle": 112,
-    "width": 1280,
-    "height": 720,
+    "diagonal_opening_angle": 80,
+    "width": 1920,
+    "height": 1080,
     "start_width": 0,
-    "start_height": 0,
-    "end_width": 1280,
-    "end_height": 720,
-    "calibration_xy_latlon_coords": []
+    "start_height": 700,
+    "end_width": 1550,
+    "end_height": 1080,
+    "calibration_xy_latlon_coords": [
+      [[ 327, 748], [52.511732, 13.321273]],
+      [[969, 700], [52.512230, 13.320785]],
+      [[1275, 700], [52.512510, 13.320933]],
+      [[1491, 922], [52.512105, 13.322232]],
+      [[407, 990], [52.511820, 13.322215]]
+    ]
   },
   "BHN2": {
     "stream_url": "rtsp://admin:Wsok!0013@172.31.29.23:554",
@@ -164,6 +185,17 @@
   },
   "BHN3": {
     "stream_url": "rtsp://admin:Wsok!0014@172.31.29.24:554",
+    "diagonal_opening_angle": 112,
+    "width": 1280,
+    "height": 720,
+    "start_width": 0,
+    "start_height": 0,
+    "end_width": 1280,
+    "end_height": 720,
+    "calibration_xy_latlon_coords": []
+  },
+  "TEL1410": {
+    "stream_url": "rtsp://admin:Test1234@192.168.254.46:88/videoMain",
     "diagonal_opening_angle": 112,
     "width": 1280,
     "height": 720,
