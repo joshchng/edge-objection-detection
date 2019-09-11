@@ -80,8 +80,11 @@ def process_camera():
                     if camera_pose != None:
                         is_valid, coord = camera_pose.project_image_to_world_coordinate_vec([xy], obj_height=0)
                         if is_valid[0]:
-                            coord = to_latlon_coord(coord[0])
-                            result.append([coord[0], coord[1], r[-1]])
+                            try:
+                                coord = to_latlon_coord(coord[0])
+                                result.append([coord[0], coord[1], r[-1]])
+                            except:
+                                print("can' convert UTM coordinate (%f,%f" % (coord[0][0], coord[0][1]))
                         #print('{"type":"Feature","properties":{},"geometry": {"type":"Point","coordinates": [%f,%f]}},'
                         #      % (coord[1], coord[0]))
                 if args.production:
