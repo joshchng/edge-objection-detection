@@ -60,7 +60,8 @@ def process_camera():
         while True:
             ret, frame_index, full_img = video_capture.read()
             if not ret:
-                break
+                time.sleep(5)
+                continue
 
             if frame_index > last_frame_index:
                 if frame_index - last_frame_index > 1:
@@ -154,6 +155,5 @@ if __name__ == '__main__':
         brokers = '%s:%i' % (args.bootstrap_server_ip, args.bootstrap_server_port)
         producer = KafkaProducer(bootstrap_servers=brokers)
 
-    tracker = MultiClassTrackerSort(max_age=1, min_hits=0)
+    tracker = MultiClassTrackerSort(max_age=2, min_hits=1)
     process_camera()
-

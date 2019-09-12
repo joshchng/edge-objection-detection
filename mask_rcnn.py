@@ -4,7 +4,7 @@ import torch
 import torchvision
 
 
-CONFIDENCE = 0.5
+CONFIDENCE = 0.4
 CLASSES = ['person', 'bicycle', 'car', 'motorcycle', 'bus', 'truck']
 COCO_CLASSES = ['unlabeled', 'person', 'bicycle', 'car', 'motorcycle', 'airplane', 'bus', 'train', 'truck', 'boat',
                 'traffic light', 'fire hydrant', 'street sign', 'stop sign', 'parking meter', 'bench', 'bird', 'cat',
