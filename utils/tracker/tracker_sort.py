@@ -1,5 +1,9 @@
+#
+# This code is copied from our DAI Efffeu repo.
+#
+
 import numpy as np
-from efffeu_mot.sort import Sort
+from .sort import Sort
 
 
 class MultiClassTrackerSort(object):
