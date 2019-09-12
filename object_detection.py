@@ -79,13 +79,16 @@ def process_camera():
                     draw_calbiration_points(sub_bgr_img)
                 object_detection_results = detect_objects(sub_rgb_img, sub_bgr_img if args.visualize else None)
 
-                tracker_results = tracker.track(object_detection_results)
-                # convert to same format as without tracker
-                object_detection_results = []
-                for object_type, objects in tracker_results.items():
-                    for obj in objects:
-                        # bottom mid point
-                        object_detection_results.append([int((obj[0] + obj[2])*0.5), int(obj[3]), object_type])
+                if args.disable_tracker:
+                    object_detection_results = [[int((obj[0] + obj[2])*0.5), int(obj[3]), obj[-1]]
+                                                for obj in object_detection_results]
+                else:
+                    tracker_results = tracker.track(object_detection_results)
+                    object_detection_results = []
+                    for object_type, objects in tracker_results.items():
+                        for obj in objects:
+                            # bottom mid point
+                            object_detection_results.append([int((obj[0] + obj[2])*0.5), int(obj[3]), object_type])
 
                 # t = time.time()
                 result = []
@@ -129,6 +132,8 @@ if __name__ == '__main__':
     parser.add_argument("--visualize", action='store_true', help="visualize the detection results.")
     parser.add_argument("--stream", action='store_true',
                         help="process the camera stream instead of a recorded file")
+    parser.add_argument("--disable-tracker", action='store_true',
+                        help="disable the multi object tracker")
 
     parser.add_argument("--camera-id", type=str, default='H2', help='camera id')
     args = parser.parse_args()
