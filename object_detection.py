@@ -49,6 +49,8 @@ def draw_calbiration_points(sub_img):
 
 
 def process_camera():
+    global tracking_history
+
     last_frame_index = 0
     if args.stream:
         url = config['stream_url']
@@ -100,7 +102,7 @@ def process_camera():
                 for r in object_detection_results:
                     xy = to_full_image_coord(r[:2])
                     tracked_id, object_type = r[-2], r[-1]
-                    if camera_pose != None:
+                    if camera_pose is not None:
                         is_valid, coord = camera_pose.project_image_to_world_coordinate_vec([xy], obj_height=0)
                         is_valid, coord = is_valid[0], coord[0]
                         if is_valid:
