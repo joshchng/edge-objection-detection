@@ -60,8 +60,11 @@ def process_camera():
         while True:
             ret, frame_index, full_img = video_capture.read()
             if not ret:
-                time.sleep(5)
-                continue
+                if args.stream:
+                    time.sleep(5)
+                    continue
+                else:
+                    break
 
             if frame_index > last_frame_index:
                 if frame_index - last_frame_index > 1:
