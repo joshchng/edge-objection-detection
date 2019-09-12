@@ -158,5 +158,6 @@ if __name__ == '__main__':
         brokers = '%s:%i' % (args.bootstrap_server_ip, args.bootstrap_server_port)
         producer = KafkaProducer(bootstrap_servers=brokers)
 
-    tracker = MultiClassTrackerSort(max_age=2, min_hits=1)
+    tracker = MultiClassTrackerSort(max_age=config['tracker_max_age'],
+                                    min_hits=config['tracker_min_hits'])
     process_camera()
