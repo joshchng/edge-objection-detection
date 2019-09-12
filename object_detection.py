@@ -121,6 +121,8 @@ def process_camera():
                                                 object_type = len(CLASSES)
                                     else:
                                         tracking_history[tracked_id] = [time.time(), coord[:2]]
+
+                                coord = [coord[0] + config['utm_dx'], coord[1] + config['utm_dy'], coord[3]]
                                 coord = to_latlon_coord(coord)
                                 result.append([coord[0], coord[1], object_type])
                             except:
