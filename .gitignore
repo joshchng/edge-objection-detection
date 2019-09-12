@@ -4,3 +4,4 @@ __pycache__
 videos/
 .ipynb_checkpoints/
 test.png
+nohup.out
