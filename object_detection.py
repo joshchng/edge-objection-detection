@@ -122,11 +122,11 @@ def process_camera():
                                     else:
                                         tracking_history[tracked_id] = [time.time(), coord[:2]]
 
-                                coord = [coord[0] + config['utm_dx'], coord[1] + config['utm_dy'], coord[3]]
+                                coord = [coord[0] + config['utm_dx'], coord[1] + config['utm_dy']]
                                 coord = to_latlon_coord(coord)
                                 result.append([coord[0], coord[1], object_type])
                             except:
-                                print("can' convert UTM coordinate (%f,%f" % (coord[0], coord[1]))
+                                print("can' convert UTM coordinate (%f,%f)" % (coord[0], coord[1]))
                         #print('{"type":"Feature","properties":{},"geometry": {"type":"Point","coordinates": [%f,%f]}},'
                         #      % (coord[1], coord[0]))
 
