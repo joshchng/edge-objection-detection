@@ -7,6 +7,7 @@ import time
 import argparse
 import cv2
 import utm
+import math
 from kafka import KafkaProducer
 
 from mask_rcnn import detect_objects
@@ -85,25 +86,45 @@ def process_camera():
                     for object_type, objects in tracker_results.items():
                         for obj in objects:
                             # bottom mid point
-                            object_detection_results.append([int((obj[0] + obj[2]) * 0.5), int(obj[3]), object_type])
+                            object_detection_results.append([int((obj[0] + obj[2]) * 0.5), int(obj[3]),
+                                                             int(obj[4]),  # tracked id
+                                                             object_type])
                 else:
-                    object_detection_results = [[int((obj[0] + obj[2]) * 0.5), int(obj[3]), obj[-1]]
-                                                                                for obj in object_detection_results]
+                    object_detection_results = [[int((obj[0] + obj[2]) * 0.5), int(obj[3]),
+                                                 -1,  # no tracked id
+                                                 obj[-1]] for obj in object_detection_results]
 
                 # t = time.time()
                 result = []
+                current_tracked_ids = []
                 for r in object_detection_results:
                     xy = to_full_image_coord(r[:2])
+                    tracked_id, object_type = r[-2], r[-1]
                     if camera_pose != None:
                         is_valid, coord = camera_pose.project_image_to_world_coordinate_vec([xy], obj_height=0)
-                        if is_valid[0]:
+                        is_valid, coord = is_valid[0], coord[0]
+                        if is_valid:
                             try:
-                                coord = to_latlon_coord(coord[0])
-                                result.append([coord[0], coord[1], r[-1]])
+                                # find out parked cars
+                                if tracked_id >= 0:
+                                    current_tracked_ids.append(tracked_id)
+                                    if tracked_id in tracking_history:
+                                        start_t, start_coord = tracking_history[tracked_id]
+                                        if time.time() - start_t > 1:
+                                            distance = math.sqrt((start_coord[0]-coord[0])**2
+                                                                 + (start_coord[1]-coord[1])**2)
+                                            if distance < 5:
+                                                object_type = 0
+                                    else:
+                                        tracking_history[tracked_id] = [time.time(), coord[:2]]
+                                coord = to_latlon_coord(coord)
+                                result.append([coord[0], coord[1], object_type])
                             except:
-                                print("can' convert UTM coordinate (%f,%f" % (coord[0][0], coord[0][1]))
+                                print("can' convert UTM coordinate (%f,%f" % (coord[0], coord[1]))
                         #print('{"type":"Feature","properties":{},"geometry": {"type":"Point","coordinates": [%f,%f]}},'
                         #      % (coord[1], coord[0]))
+
+
                 if args.production:
                     producer.send("%s_object_detection" % args.camera_id,
                                   bytes(json.dumps(result), 'utf8'))
@@ -163,6 +184,7 @@ if __name__ == '__main__':
         brokers = '%s:%i' % (args.bootstrap_server_ip, args.bootstrap_server_port)
         producer = KafkaProducer(bootstrap_servers=brokers)
 
+    tracking_history = {}
     tracker = MultiClassTrackerSort(max_age=config['tracker_max_age'],
                                     min_hits=config['tracker_min_hits'])
     process_camera()
