@@ -38,7 +38,8 @@ def detect_objects(img, result_img=None):
     for box, label, score in zip(output['boxes'], output['labels'], output['scores']):
         if score > CONFIDENCE and COCO_CLASSES[label] in CLASSES:
             # bottom mid point
-            result.append([int((box[0] + box[2])*0.5), int(box[3]), CLASSES.index(COCO_CLASSES[label])])
+            # result.append([int((box[0] + box[2])*0.5), int(box[3]), CLASSES.index(COCO_CLASSES[label])])
+            result.append([box[0], box[1], box[2], box[3], score, CLASSES.index(COCO_CLASSES[label])])
 
             if result_img is not None:
                 c1, c2 = (int(box[0]), int(box[1])), (int(box[2]), int(box[3]))

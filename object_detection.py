@@ -13,6 +13,7 @@ from mask_rcnn import detect_objects
 from utils.async_video_capture import ASyncVideoCapture
 from utils.camera_info import CameraInfo
 from utils.camera_pose_calibration import CameraPoseCalibration
+from utils.tracker.tracker_sort import MultiClassTrackerSort
 
 
 def to_full_image_coord(p):
@@ -73,6 +74,15 @@ def process_camera():
                 if args.visualize:
                     draw_calbiration_points(sub_bgr_img)
                 object_detection_results = detect_objects(sub_rgb_img, sub_bgr_img if args.visualize else None)
+
+                tracker_results = tracker.track(object_detection_results)
+                # convert to same format as without tracker
+                object_detection_results = []
+                for object_type, objects in tracker_results.items():
+                    for obj in objects:
+                        # bottom mid point
+                        object_detection_results.append([int((obj[0] + obj[2])*0.5), int(obj[3]), object_type])
+
                 # t = time.time()
                 result = []
                 for r in object_detection_results:
@@ -144,5 +154,6 @@ if __name__ == '__main__':
         brokers = '%s:%i' % (args.bootstrap_server_ip, args.bootstrap_server_port)
         producer = KafkaProducer(bootstrap_servers=brokers)
 
+    tracker = MultiClassTrackerSort(max_age=1, min_hits=0)
     process_camera()
 
