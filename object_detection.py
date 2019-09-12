@@ -162,8 +162,8 @@ if __name__ == '__main__':
 
     parser.add_argument("--camera-id", type=str, default='H2', help='camera id')
 
-    parser.add_argument("--parking-min-duration", type=int, default=30, help='parking min duration in seconds')
-    parser.add_argument("--parking-max-distance", type=int, default=5, help='parking max distance error in meter')
+    parser.add_argument("--parking-min-duration", type=int, default=10, help='parking min duration in seconds')
+    parser.add_argument("--parking-max-distance", type=int, default=3, help='parking max distance error in meter')
 
     args = parser.parse_args()
 
