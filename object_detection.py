@@ -10,7 +10,7 @@ import utm
 import math
 from kafka import KafkaProducer
 
-from mask_rcnn import detect_objects
+from mask_rcnn import detect_objects, CLASSES
 from utils.async_video_capture import ASyncVideoCapture
 from utils.camera_info import CameraInfo
 from utils.camera_pose_calibration import CameraPoseCalibration
@@ -96,7 +96,7 @@ def process_camera():
 
                 # t = time.time()
                 result = []
-                current_tracked_ids = []
+                tracked_ids = []
                 for r in object_detection_results:
                     xy = to_full_image_coord(r[:2])
                     tracked_id, object_type = r[-2], r[-1]
@@ -107,14 +107,14 @@ def process_camera():
                             try:
                                 # find out parked cars
                                 if tracked_id >= 0:
-                                    current_tracked_ids.append(tracked_id)
+                                    tracked_ids.append(tracked_id)
                                     if tracked_id in tracking_history:
                                         start_t, start_coord = tracking_history[tracked_id]
-                                        if time.time() - start_t > 1:
+                                        if time.time() - start_t > args.parking_min_duration:
                                             distance = math.sqrt((start_coord[0]-coord[0])**2
                                                                  + (start_coord[1]-coord[1])**2)
-                                            if distance < 5:
-                                                object_type = 0
+                                            if distance < args.parking_max_distance:
+                                                object_type = len(CLASSES)
                                     else:
                                         tracking_history[tracked_id] = [time.time(), coord[:2]]
                                 coord = to_latlon_coord(coord)
@@ -124,7 +124,7 @@ def process_camera():
                         #print('{"type":"Feature","properties":{},"geometry": {"type":"Point","coordinates": [%f,%f]}},'
                         #      % (coord[1], coord[0]))
 
-
+                tracking_history = {k: v for k, v in tracking_history.items() if k in tracked_ids}
                 if args.production:
                     producer.send("%s_object_detection" % args.camera_id,
                                   bytes(json.dumps(result), 'utf8'))
@@ -157,6 +157,10 @@ if __name__ == '__main__':
                         help="enable the multi object tracker")
 
     parser.add_argument("--camera-id", type=str, default='H2', help='camera id')
+
+    parser.add_argument("--parking-min-duration", type=int, default=30, help='parking min duration in seconds')
+    parser.add_argument("--parking-max-distance", type=int, default=5, help='parking max distance error in meter')
+
     args = parser.parse_args()
 
     _configs = json.load(open(os.path.join(os.path.dirname(__file__), 'config.json')))
