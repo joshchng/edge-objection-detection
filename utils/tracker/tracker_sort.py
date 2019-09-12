@@ -4,6 +4,7 @@
 
 import numpy as np
 from .sort import Sort
+import warnings
 
 
 class MultiClassTrackerSort(object):
@@ -35,13 +36,15 @@ class MultiClassTrackerSort(object):
             class2detections[class_name].append(bbox_with_confidence)
 
         all_tracked_objects = {}
-        for class_name in self.trackers:
-            class_tracker = self.trackers[class_name]
-            if class_name in class2detections:
-                class_detections = class2detections[class_name]
-                all_tracked_objects[class_name] = class_tracker.update(np.array(class_detections, dtype=np.float32))
-            else:
-                class_tracker.update(np.array([], dtype=np.float32))
+        with warnings.catch_warnings():
+            warnings.filterwarnings("ignore",category=DeprecationWarning)
+            for class_name in self.trackers:
+                class_tracker = self.trackers[class_name]
+                if class_name in class2detections:
+                    class_detections = class2detections[class_name]
+                    all_tracked_objects[class_name] = class_tracker.update(np.array(class_detections, dtype=np.float32))
+                else:
+                    class_tracker.update(np.array([], dtype=np.float32))
 
         return all_tracked_objects
 
