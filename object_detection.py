@@ -108,7 +108,9 @@ def process_camera():
                         if is_valid:
                             try:
                                 # find out parked cars
-                                if tracked_id >= 0:
+                                if tracked_id >= 0 and object_type > 1:
+                                    # only if tracked and not person=0 and bicycle=1
+
                                     tracked_ids.append(tracked_id)
                                     if tracked_id in tracking_history:
                                         start_t, start_coord = tracking_history[tracked_id]
