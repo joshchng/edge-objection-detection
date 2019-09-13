@@ -57,17 +57,15 @@ def process_camera():
     else:
         url = config['video_url']
 
+    is_canceled = False
+
     video_capture = ASyncVideoCapture(url)
     video_capture.start()
     try:
         while True:
             ret, frame_index, full_img = video_capture.read()
             if not ret:
-                if args.stream:
-                    time.sleep(5)
-                    continue
-                else:
-                    break
+                return is_canceled
 
             if frame_index > last_frame_index:
                 if frame_index - last_frame_index > 1:
@@ -139,12 +137,10 @@ def process_camera():
                 # print(result)
                 # cv2.imwrite('test.png', sub_bgr_img)
                 # sys.exit(1)
-
-
-
     except KeyboardInterrupt:
-        pass
+        is_canceled = True
     video_capture.stop()
+    return is_canceled
 
 
 if __name__ == '__main__':
@@ -194,7 +190,14 @@ if __name__ == '__main__':
         brokers = '%s:%i' % (args.bootstrap_server_ip, args.bootstrap_server_port)
         producer = KafkaProducer(bootstrap_servers=brokers)
 
-    tracking_history = {}
-    tracker = MultiClassTrackerSort(max_age=config['tracker_max_age'],
-                                    min_hits=config['tracker_min_hits'])
-    process_camera()
+    while True:
+        tracking_history = {}
+        tracker = MultiClassTrackerSort(max_age=config['tracker_max_age'],
+                                        min_hits=config['tracker_min_hits'])
+
+        is_canceled_by_interrupt = process_camera()
+        if is_canceled_by_interrupt:
+            break
+        else:
+            print("process_camera interrupted, start again!")
+            time.sleep(10)
