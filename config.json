@@ -17,6 +17,7 @@
     ],
     "utm_dx": 0,
     "utm_dy": 7,
+    "utm_rotation": 0,
     "tracker_min_hits": 0,
     "tracker_max_age": 1
   },
@@ -38,7 +39,8 @@
       [[1214, 1356], [52.512817, 13.326663]]
     ],
     "utm_dx": 0,
-    "utm_dy": 0,
+    "utm_dy": 2,
+    "utm_rotation": -2,
     "tracker_min_hits": 1,
     "tracker_max_age": 2
   },
@@ -55,6 +57,7 @@
     ],
     "utm_dx": 0,
     "utm_dy": 0,
+    "utm_rotation": 0,
     "tracker_min_hits": 0,
     "tracker_max_age": 1
   },
@@ -70,6 +73,7 @@
     "calibration_xy_latlon_coords": [],
     "utm_dx": 0,
     "utm_dy": 0,
+    "utm_rotation": 0,
     "tracker_min_hits": 0,
     "tracker_max_age": 1
   },
@@ -85,6 +89,7 @@
     "calibration_xy_latlon_coords": [],
     "utm_dx": 0,
     "utm_dy": 0,
+    "utm_rotation": 0,
     "tracker_min_hits": 0,
     "tracker_max_age": 1
   },
@@ -100,6 +105,7 @@
     "calibration_xy_latlon_coords": [],
     "utm_dx": 0,
     "utm_dy": 0,
+    "utm_rotation": 0,
     "tracker_min_hits": 0,
     "tracker_max_age": 1
   },
@@ -115,6 +121,7 @@
     "calibration_xy_latlon_coords": [],
     "utm_dx": 0,
     "utm_dy": 0,
+    "utm_rotation": 0,
     "tracker_min_hits": 0,
     "tracker_max_age": 1
   },
@@ -130,6 +137,7 @@
     "calibration_xy_latlon_coords": [],
     "utm_dx": 0,
     "utm_dy": 0,
+    "utm_rotation": 0,
     "tracker_min_hits": 0,
     "tracker_max_age": 1
   },
@@ -150,6 +158,7 @@
     ],
     "utm_dx": 0,
     "utm_dy": 0,
+    "utm_rotation": 0,
     "tracker_min_hits": 0,
     "tracker_max_age": 1
   },
@@ -165,6 +174,7 @@
     "calibration_xy_latlon_coords": [],
     "utm_dx": 0,
     "utm_dy": 0,
+    "utm_rotation": 0,
     "tracker_min_hits": 0,
     "tracker_max_age": 1
   },
@@ -185,6 +195,7 @@
     ],
     "utm_dx": 0,
     "utm_dy": 0,
+    "utm_rotation": 0,
     "tracker_min_hits": 0,
     "tracker_max_age": 1
   },
@@ -200,6 +211,7 @@
     "calibration_xy_latlon_coords": [],
     "utm_dx": 0,
     "utm_dy": 0,
+    "utm_rotation": 0,
     "tracker_min_hits": 0,
     "tracker_max_age": 1
   },
@@ -221,6 +233,7 @@
     ],
     "utm_dx": 0,
     "utm_dy": 0,
+    "utm_rotation": 0,
     "tracker_min_hits": 0,
     "tracker_max_age": 1
   },
@@ -236,6 +249,7 @@
     "calibration_xy_latlon_coords": [],
     "utm_dx": 0,
     "utm_dy": 0,
+    "utm_rotation": 0,
     "tracker_min_hits": 0,
     "tracker_max_age": 1
   },
@@ -251,6 +265,7 @@
     "calibration_xy_latlon_coords": [],
     "utm_dx": 0,
     "utm_dy": 0,
+    "utm_rotation": 0,
     "tracker_min_hits": 0,
     "tracker_max_age": 1
   },
@@ -266,6 +281,7 @@
     "calibration_xy_latlon_coords": [],
     "utm_dx": 0,
     "utm_dy": 0,
+    "utm_rotation": 0,
     "tracker_min_hits": 0,
     "tracker_max_age": 1
   }

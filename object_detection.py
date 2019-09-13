@@ -120,11 +120,10 @@ def process_camera():
                                     else:
                                         tracking_history[tracked_id] = [time.time(), coord[:2]]
 
-                                import numpy as np
-                                angle = -10
-                                angle = np.deg2rad(angle)
-                                coord = [np.cos(angle)*coord[0] - np.sin(angle)*coord[1],
-                                         np.sin(angle)*coord[0] + np.cos(angle)*coord[1]]
+                                if config['utm_rotation'] != 0:
+                                    angle = math.radians(config['utm_rotation'])
+                                    coord = [math.cos(angle)*coord[0] - math.sin(angle)*coord[1],
+                                             math.sin(angle)*coord[0] + math.cos(angle)*coord[1]]
                                 coord = [coord[0] + config['utm_dx'], coord[1] + config['utm_dy']]
                                 coord = to_latlon_coord(coord)
                                 result.append([coord[0], coord[1], object_type])
