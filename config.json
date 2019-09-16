@@ -25,12 +25,12 @@
   "H2": {
     "video_url": "videos/h2_190905_145933.mkv",
     "stream_url": "rtsp://admin:admin12345@130.149.98.39:554",
-    "diagonal_opening_angle": 112,
+    "diagonal_opening_angle": 80,
     "width": 2688,
     "height": 1520,
     "start_width": 750,
     "start_height": 912,
-    "end_width": 2538,
+    "end_width": 2100,
     "end_height": 1370,
     "calibration_xy_latlon_coords": [
       [[ 823, 1243], [52.512901, 13.32642]],
@@ -43,8 +43,8 @@
       [[1214, 1356], [52.512817, 13.326663]]
     ],
     "utm_dx": 0,
-    "utm_dy": 6,
-    "utm_rotation": -5,
+    "utm_dy": 1,
+    "utm_rotation": -1,
     "tracker_min_hits": 1,
     "tracker_max_age": 2
   },
