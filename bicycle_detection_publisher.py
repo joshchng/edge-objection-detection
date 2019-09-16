@@ -3,7 +3,7 @@ from mask_rcnn import CLASSES
 
 BICYCLE_OBJECT_TYPE = CLASSES.index("bicycle")
 TOPIC_NAME = 'TrafficAnalyzerc899af1a-0235-491c-9ddc-93222b48112b.events'
-MIN_INTERVAL = 3
+MIN_INTERVAL = 4
 
 
 class BicycleDetectionPublisher(object):
