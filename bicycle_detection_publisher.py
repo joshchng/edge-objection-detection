@@ -19,4 +19,8 @@ class BicycleDetectionPublisher(object):
                 if time.time() - self.last_time > MIN_INTERVAL:
                     self.last_time = t
                     print("bicycle detected")
-                    break
+                    if self.kafka_producer is not None:
+                        self.kafka_producer.send(TOPIC_NAME,
+                                                 '{"direction": "1-1",'
+                                                 '"source": "Source 0",'
+                                                 '"destination": "Destination 0", "category": "BIKE", "velocity": 5}')
