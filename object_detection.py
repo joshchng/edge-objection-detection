@@ -145,7 +145,7 @@ def process_camera():
                 # sys.exit(1)
             else:
                 print(frame_index)
-                time.sleep(1)
+                # time.sleep(1)
     except KeyboardInterrupt:
         is_canceled = True
     video_capture.stop()
