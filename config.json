@@ -17,7 +17,7 @@
       [[124, 745], [52.512918, 13.325051]]
     ],
     "utm_dx": 0,
-    "utm_dy": 0,
+    "utm_dy": 1,
     "utm_rotation": 0,
     "tracker_min_hits": 0,
     "tracker_max_age": 1
