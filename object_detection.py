@@ -71,8 +71,8 @@ def process_camera():
                 return is_canceled
 
             if frame_index > last_frame_index:
-                if frame_index - last_frame_index > 1:
-                    print("missed frames: %d" % (frame_index - last_frame_index))
+                # if frame_index - last_frame_index > 1:
+                #    print("missed frames: %d" % (frame_index - last_frame_index))
                 last_frame_index = frame_index
 
                 sub_bgr_img = full_img[config['start_height']:config['end_height'],
@@ -147,8 +147,9 @@ def process_camera():
                 # cv2.imwrite('test.png', sub_bgr_img)
                 # sys.exit(1)
             else:
-                print(frame_index)
+                # print(frame_index)
                 # time.sleep(1)
+                pass
     except KeyboardInterrupt:
         is_canceled = True
     video_capture.stop()
