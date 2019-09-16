@@ -11,6 +11,7 @@ import math
 from kafka import KafkaProducer
 
 from mask_rcnn import detect_objects, CLASSES
+from bicycle_detection_publisher import BicycleDetectionPublisher
 from utils.async_video_capture import ASyncVideoCapture
 from utils.camera_info import CameraInfo
 from utils.camera_pose_calibration import CameraPoseCalibration
@@ -135,6 +136,8 @@ def process_camera():
                         #      % (coord[1], coord[0]))
 
                 tracking_history = {k: v for k, v in tracking_history.items() if k in tracked_ids}
+                if args.bicycle:
+                    bicycle_detection_publisher.publish_detection(result)
                 if args.production:
                     producer.send("%s_object_detection" % args.camera_id,
                                   bytes(json.dumps(result), 'utf8'))
@@ -164,8 +167,8 @@ if __name__ == '__main__':
     parser.add_argument("--visualize", action='store_true', help="visualize the detection results.")
     parser.add_argument("--stream", action='store_true',
                         help="process the camera stream instead of a recorded file")
-    parser.add_argument("--tracker", action='store_true',
-                        help="enable the multi object tracker")
+    parser.add_argument("--tracker", action='store_true', help="enable the multi object tracker")
+    parser.add_argument("--bicycle", action='store_true', help="publish the bicycle detection result for DENM")
 
     parser.add_argument("--camera-id", type=str, default='H2', help='camera id')
 
@@ -198,6 +201,9 @@ if __name__ == '__main__':
         print("Kafka bootstrap server '%s:%i'" % (args.bootstrap_server_ip, args.bootstrap_server_port))
         brokers = '%s:%i' % (args.bootstrap_server_ip, args.bootstrap_server_port)
         producer = KafkaProducer(bootstrap_servers=brokers)
+    else:
+        producer = None
+    bicycle_detection_publisher = BicycleDetectionPublisher(producer) if args.bicycle else None
 
     while True:
         tracking_history = {}
