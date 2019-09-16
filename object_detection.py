@@ -203,7 +203,11 @@ if __name__ == '__main__':
         producer = KafkaProducer(bootstrap_servers=brokers)
     else:
         producer = None
-    bicycle_detection_publisher = BicycleDetectionPublisher(producer) if args.bicycle else None
+    if args.bicycle:
+        assert args.camera_id == 'H1bicycle'
+        bicycle_detection_publisher = BicycleDetectionPublisher(producer)
+    else:
+        bicycle_detection_publisher = None
 
     while True:
         tracking_history = {}

@@ -22,7 +22,7 @@
     "tracker_min_hits": 0,
     "tracker_max_age": 1
   },
-  "H1bike": {
+  "H1bicycle": {
     "stream_url": "rtsp://admin:admin12345@130.149.98.38:554",
     "diagonal_opening_angle": 50,
     "width": 2688,
