@@ -66,6 +66,8 @@ def process_camera():
             ret, frame_index, full_img = video_capture.read()
             if not ret:
                 return is_canceled
+            if full_img is None:
+                return is_canceled
 
             if frame_index > last_frame_index:
                 if frame_index - last_frame_index > 1:
@@ -141,6 +143,9 @@ def process_camera():
                 # print(result)
                 # cv2.imwrite('test.png', sub_bgr_img)
                 # sys.exit(1)
+            else:
+                print(frame_index)
+                time.sleep(1)
     except KeyboardInterrupt:
         is_canceled = True
     video_capture.stop()
@@ -201,6 +206,7 @@ if __name__ == '__main__':
 
         is_canceled_by_interrupt = process_camera()
         if is_canceled_by_interrupt:
+            print("process_camera interrupted, exiting...")
             break
         else:
             print("process_camera interrupted, start again!")
