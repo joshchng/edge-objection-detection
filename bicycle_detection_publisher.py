@@ -21,6 +21,7 @@ class BicycleDetectionPublisher(object):
                     print("bicycle detected")
                     if self.kafka_producer is not None:
                         self.kafka_producer.send(TOPIC_NAME,
-                                                 '{"direction": "1-1",'
-                                                 '"source": "Source 0",'
-                                                 '"destination": "Destination 0", "category": "BIKE", "velocity": 5}')
+                                                 bytes('{"direction": "1-1",'
+                                                       '"source": "Source 0",'
+                                                       '"destination": "Destination 0",'
+                                                       '"category": "BIKE", "velocity": 5}', "utf8"))
