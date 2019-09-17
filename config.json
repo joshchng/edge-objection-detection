@@ -194,8 +194,8 @@
     "width": 1920,
     "height": 1080,
     "start_width": 0,
-    "start_height": 0,
-    "end_width": 1920,
+    "start_height": 145,
+    "end_width": 1420,
     "end_height": 1080,
     "calibration_xy_latlon_coords": [
       [[  49, 597], [52.513343, 13.322647]],
