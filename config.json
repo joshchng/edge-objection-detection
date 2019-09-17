@@ -310,5 +310,107 @@
     "utm_rotation": 0,
     "tracker_min_hits": 0,
     "tracker_max_age": 1
+  },
+  "Bach1": {
+    "stream_url": "rtsp://admin:admin12345@130.149.98.81:554",
+    "diagonal_opening_angle": 50,
+    "width": 2688,
+    "height": 1520,
+    "start_width": 0,
+    "start_height": 0,
+    "end_width": 2688,
+    "end_height": 1520,
+    "calibration_xy_latlon_coords": [
+    ],
+    "utm_dx": 0,
+    "utm_dy": 1,
+    "utm_rotation": 0,
+    "tracker_min_hits": 1,
+    "tracker_max_age": 1
+  },
+  "Bach2": {
+    "stream_url": "rtsp://admin:admin12345@130.149.98.82:554",
+    "diagonal_opening_angle": 50,
+    "width": 2688,
+    "height": 1520,
+    "start_width": 0,
+    "start_height": 0,
+    "end_width": 2688,
+    "end_height": 1520,
+    "calibration_xy_latlon_coords": [
+    ],
+    "utm_dx": 0,
+    "utm_dy": 1,
+    "utm_rotation": 0,
+    "tracker_min_hits": 1,
+    "tracker_max_age": 1
+  },
+  "Alt1": {
+    "stream_url": "rtsp://admin:admin12345@130.149.98.83:554",
+    "diagonal_opening_angle": 50,
+    "width": 2688,
+    "height": 1520,
+    "start_width": 0,
+    "start_height": 0,
+    "end_width": 2688,
+    "end_height": 1520,
+    "calibration_xy_latlon_coords": [
+    ],
+    "utm_dx": 0,
+    "utm_dy": 1,
+    "utm_rotation": 0,
+    "tracker_min_hits": 1,
+    "tracker_max_age": 1
+  },
+  "Alt2": {
+    "stream_url": "rtsp://admin:admin12345@130.149.98.84:554",
+    "diagonal_opening_angle": 50,
+    "width": 2688,
+    "height": 1520,
+    "start_width": 0,
+    "start_height": 0,
+    "end_width": 2688,
+    "end_height": 1520,
+    "calibration_xy_latlon_coords": [
+    ],
+    "utm_dx": 0,
+    "utm_dy": 1,
+    "utm_rotation": 0,
+    "tracker_min_hits": 1,
+    "tracker_max_age": 1
+  },
+  "GS1": {
+    "stream_url": "rtsp://admin:admin12345@130.149.98.85:554",
+    "diagonal_opening_angle": 50,
+    "width": 2688,
+    "height": 1520,
+    "start_width": 0,
+    "start_height": 0,
+    "end_width": 2688,
+    "end_height": 1520,
+    "calibration_xy_latlon_coords": [
+    ],
+    "utm_dx": 0,
+    "utm_dy": 1,
+    "utm_rotation": 0,
+    "tracker_min_hits": 1,
+    "tracker_max_age": 1
+  },
+  "GS2": {
+    "stream_url": "rtsp://admin:admin12345@130.149.98.86:554",
+    "diagonal_opening_angle": 50,
+    "width": 2688,
+    "height": 1520,
+    "start_width": 0,
+    "start_height": 0,
+    "end_width": 2688,
+    "end_height": 1520,
+    "calibration_xy_latlon_coords": [
+    ],
+    "utm_dx": 0,
+    "utm_dy": 1,
+    "utm_rotation": 0,
+    "tracker_min_hits": 1,
+    "tracker_max_age": 1
   }
 }
