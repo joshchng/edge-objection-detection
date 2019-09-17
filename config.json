@@ -351,7 +351,7 @@
   },
   "Alt1": {
     "stream_url": "rtsp://admin:admin12345@130.149.98.83:554",
-    "diagonal_opening_angle": 50,
+    "diagonal_opening_angle": 85,
     "width": 2688,
     "height": 1520,
     "start_width": 0,
@@ -359,11 +359,15 @@
     "end_width": 2688,
     "end_height": 1520,
     "calibration_xy_latlon_coords": [
+      [[  841, 727], [52.515266, 13.348030]],
+      [[ 1243, 518], [52.515494, 13.347790]],
+      [[ 1862, 852], [52.515399, 13.348242]],
+      [[ 1598, 1477], [52.515218, 13.348349]]
     ],
     "utm_dx": 0,
-    "utm_dy": 1,
+    "utm_dy": 0,
     "utm_rotation": 0,
-    "tracker_min_hits": 1,
+    "tracker_min_hits": 0,
     "tracker_max_age": 1
   },
   "Alt2": {
