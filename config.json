@@ -354,8 +354,8 @@
     "diagonal_opening_angle": 85,
     "width": 2688,
     "height": 1520,
-    "start_width": 0,
-    "start_height": 0,
+    "start_width": 812,
+    "start_height": 453,
     "end_width": 2688,
     "end_height": 1520,
     "calibration_xy_latlon_coords": [
