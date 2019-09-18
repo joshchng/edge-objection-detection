@@ -423,7 +423,7 @@
   },
   "GS2": {
     "stream_url": "rtsp://admin:admin12345@130.149.98.86:554",
-    "diagonal_opening_angle": 50,
+    "diagonal_opening_angle": 60,
     "width": 2688,
     "height": 1520,
     "start_width": 0,
@@ -431,11 +431,17 @@
     "end_width": 2688,
     "end_height": 1520,
     "calibration_xy_latlon_coords": [
+      [[ 232, 1200], [52.514490, 13.351704]],
+      [[ 483, 683], [52.514656, 13.350932]],
+      [[ 922, 729], [52.514828, 13.350791]],
+      [[ 1509, 801], [52.515101, 13.350728]],
+      [[ 2121, 1341], [52.514638, 13.351768]]
+
     ],
     "utm_dx": 0,
-    "utm_dy": 1,
+    "utm_dy": 0,
     "utm_rotation": 0,
-    "tracker_min_hits": 1,
+    "tracker_min_hits": 0,
     "tracker_max_age": 1
   }
 }
