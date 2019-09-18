@@ -400,7 +400,7 @@
   },
   "GS1": {
     "stream_url": "rtsp://admin:admin12345@130.149.98.85:554",
-    "diagonal_opening_angle": 65,
+    "diagonal_opening_angle": 52,
     "width": 2688,
     "height": 1520,
     "start_width": 0,
