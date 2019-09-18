@@ -400,12 +400,12 @@
   },
   "GS1": {
     "stream_url": "rtsp://admin:admin12345@130.149.98.85:554",
-    "diagonal_opening_angle": 52,
+    "diagonal_opening_angle": 59,
     "width": 2688,
     "height": 1520,
     "start_width": 0,
-    "start_height": 250,
-    "end_width": 2688,
+    "start_height": 350,
+    "end_width": 1950,
     "end_height": 1520,
     "calibration_xy_latlon_coords": [
       [[ 271, 256],  [52.514164, 13.350740]],
