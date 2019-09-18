@@ -69,6 +69,8 @@ def process_camera():
                 return is_canceled
             if full_img is None:
                 return is_canceled
+            if full_img.shape[:2] != (config['height'],config['width']):
+                return is_canceled
 
             if frame_index > last_frame_index:
                 # if frame_index - last_frame_index > 1:
