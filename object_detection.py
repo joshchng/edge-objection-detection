@@ -223,7 +223,7 @@ if __name__ == '__main__':
     is_canceled_by_interrupt = process_camera()
     if is_canceled_by_interrupt:
         print("process_camera interrupted, exiting...")
-        sys.exit(0)
+        os._exit(0)
     else:
         print("process_camera interrupted, will start again!")
-        sys.exit(1)
+        os._exit(1)
