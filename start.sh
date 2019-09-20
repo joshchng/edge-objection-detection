@@ -10,6 +10,7 @@ CAMERA=$1
 export CUDA_VISIBLE_DEVICES="0"
 case $CAMERA in
 
+  # daigpu5
   H1)
     COMMAND="python object_detection.py --stream --production --camera-id $CAMERA --tracker"
     ;;
@@ -21,8 +22,18 @@ case $CAMERA in
     ;;
 
 
+  # daigpu4
+  A3 | A4 | EB1 )
+    COMMAND="python object_detection.py --stream --production --camera-id $CAMERA --tracker"
+    ;;
+  BHN1 | Alt1 | Alt2 )
+    export CUDA_VISIBLE_DEVICES="1"
+    COMMAND="python object_detection.py --stream --production --camera-id $CAMERA"
+    ;;
 
-  GS1)
+
+  # edgepc
+  Bach2 | GS1 | GS2 )
     COMMAND="python object_detection.py --stream --production --camera-id $CAMERA"
     ;;
 
