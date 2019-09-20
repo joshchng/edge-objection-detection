@@ -53,12 +53,14 @@ def process_camera():
     global tracking_history
 
     last_frame_index = 0
+    last_frame_index_time = time.time()
     if args.stream:
         url = config['stream_url']
     else:
         url = config['video_url']
 
     is_canceled = False
+
 
     video_capture = ASyncVideoCapture(url)
     video_capture.start()
@@ -76,6 +78,7 @@ def process_camera():
                 # if frame_index - last_frame_index > 1:
                 #    print("missed frames: %d" % (frame_index - last_frame_index))
                 last_frame_index = frame_index
+                last_frame_index_time = time.time()
 
                 sub_bgr_img = full_img[config['start_height']:config['end_height'],
                                        config['start_width']:config['end_width'], :]
@@ -149,12 +152,12 @@ def process_camera():
                 # cv2.imwrite('test.png', sub_bgr_img)
                 # sys.exit(1)
             else:
-                # print(frame_index)
-                # time.sleep(1)
-                pass
+                if time.time() - last_frame_index_time > 30:
+                    print("no new frame received for 30 seconds")
+                    return is_canceled
     except KeyboardInterrupt:
         is_canceled = True
-    video_capture.stop()
+    # video_capture.stop()  # we will kill anyway the process
     return is_canceled
 
 
@@ -212,15 +215,15 @@ if __name__ == '__main__':
     else:
         bicycle_detection_publisher = None
 
-    while True:
-        tracking_history = {}
-        tracker = MultiClassTrackerSort(max_age=config['tracker_max_age'],
-                                        min_hits=config['tracker_min_hits'])
+    # while True:
+    tracking_history = {}
+    tracker = MultiClassTrackerSort(max_age=config['tracker_max_age'],
+                                    min_hits=config['tracker_min_hits'])
 
-        is_canceled_by_interrupt = process_camera()
-        if is_canceled_by_interrupt:
-            print("process_camera interrupted, exiting...")
-            break
-        else:
-            print("process_camera interrupted, start again!")
-            time.sleep(10)
+    is_canceled_by_interrupt = process_camera()
+    if is_canceled_by_interrupt:
+        print("process_camera interrupted, exiting...")
+        sys.exit(0)
+    else:
+        print("process_camera interrupted, will start again!")
+        sys.exit(1)
