@@ -1,7 +1,7 @@
 kind: "DeploymentConfig"
 apiVersion: "v1"
 metadata:
-  name: "obj-a3"
+  name: "obj-gs1"
   namespace: edge
   labels:
     app: object-detection
@@ -30,7 +30,7 @@ spec:
           image: "edge/object-detection"
           env:
             - name: CAMERA
-              value: A3
+              value: GS1
             - name: NVIDIA_VISIBLE_DEVICES
               value: all
             - name: NVIDIA_DRIVER_CAPABILITIES

@@ -32,7 +32,7 @@ def detect_objects(img, result_img=None):
     if use_gpu:
         image_tensor = image_tensor.cuda()
     output = model([image_tensor])[0]
-    print('executed in %.3fs' % (time.time() - t))
+    #print('executed in %.3fs' % (time.time() - t))
 
     result = []
     for box, label, score in zip(output['boxes'], output['labels'], output['scores']):
