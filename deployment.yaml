@@ -1,0 +1,63 @@
+kind: "DeploymentConfig"
+apiVersion: "v1"
+metadata:
+  name: "obj-a3"
+  namespace: edge
+  labels:
+    app: object-detection
+spec:
+  template: 
+    metadata:
+      labels:
+        app: "object-detection"
+    spec:
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution: 
+            nodeSelectorTerms:
+            - matchExpressions:
+              - key: edge
+                operator: In 
+                values:
+                - "0"
+      tolerations:
+      - key: "edge"
+        operator: "Equal"
+        value: "0"
+        effect: "NoSchedule"
+      containers:
+        - name: "object-detection"
+          image: "edge/object-detection"
+          env:
+            - name: CAMERA
+              value: A3
+            - name: NVIDIA_VISIBLE_DEVICES
+              value: all
+            - name: NVIDIA_DRIVER_CAPABILITIES
+              value: "compute,utility"
+            - name: NVIDIA_REQUIRE_CUDA  
+              value: "cuda>=10.0"
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
+            seLinuxOptions:
+              type: nvidia_container_t
+          resources:
+            limits:
+            nvidia.com/gpu: 1 
+  replicas: 1
+  triggers:
+    - type: "ConfigChange" 
+    - type: "ImageChange" 
+      imageChangeParams:
+        automatic: true
+        containerNames:
+          - "object-detection"
+        from:
+          kind: "ImageStreamTag"
+          name: "object-detection:latest"
+          namespace: edge
+  strategy: 
+    type: "Rolling"
+

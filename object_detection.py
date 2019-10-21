@@ -23,6 +23,9 @@ def to_full_image_coord(p):
 def to_sub_image_coord(p):
     return p[0]-config['start_width'], p[1]-config['start_height']
 
+def str2bool(v):
+  return v.lower() in ("yes", "true", "t", "1")
+
 utm_origin_coord = None
 def to_utm_world_coord(p, normalized=True):
     global utm_origin_coord
@@ -169,14 +172,16 @@ if __name__ == '__main__':
     parser.add_argument("--bootstrap-server-port", type=int, default=int(os.environ.get('KAFKA_PORT', '9092')),
                         help='bootstrap server port')
 
-    parser.add_argument("--production", action='store_true')
+    parser.add_argument("--production", action='store_true', default=str2bool(os.environ.get('PRODUCTION', 'False')))
     parser.add_argument("--visualize", action='store_true', help="visualize the detection results.")
-    parser.add_argument("--stream", action='store_true',
+    parser.add_argument("--stream", action='store_true', default=str2bool(os.environ.get('STREAM', 'False')),
                         help="process the camera stream instead of a recorded file")
-    parser.add_argument("--tracker", action='store_true', help="enable the multi object tracker")
-    parser.add_argument("--bicycle", action='store_true', help="publish the bicycle detection result for DENM")
+    parser.add_argument("--tracker", action='store_true', default=str2bool(os.environ.get('TRACKER', 'False')),
+                        help="enable the multi object tracker")
+    parser.add_argument("--bicycle", action='store_true', default=str2bool(os.environ.get('BICYCLE', 'False')),
+                        help="publish the bicycle detection result for DENM")
 
-    parser.add_argument("--camera-id", type=str, default='H2', help='camera id')
+    parser.add_argument("--camera-id", type=str, default=os.environ.get('CAMERA', 'H2'), help='camera id')
 
     parser.add_argument("--parking-min-duration", type=int, default=10, help='parking min duration in seconds')
     parser.add_argument("--parking-max-distance", type=int, default=3, help='parking max distance error in meter')
