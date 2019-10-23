@@ -26,6 +26,15 @@ def to_sub_image_coord(p):
 def str2bool(v):
   return v.lower() in ("yes", "true", "t", "1")
 
+last_check = 0
+def touch(path):
+    """ Update timestamp on file every 10 seconds """
+    global last_check
+    if last_check + 10 < time.time():
+        with open(path, 'a'):
+            os.utime(path, None)
+        last_check = time.time()
+
 utm_origin_coord = None
 def to_utm_world_coord(p, normalized=True):
     global utm_origin_coord
@@ -149,6 +158,8 @@ def process_camera():
                 if args.production:
                     producer.send("%s_object_detection" % args.camera_id,
                                   bytes(json.dumps(result), 'utf8'))
+                if args.health:
+                    touch(args.health)
 
                 # print('executed in %.3fs' % (time.time() - t))
                 # print(result)
@@ -182,6 +193,7 @@ if __name__ == '__main__':
                         help="publish the bicycle detection result for DENM")
 
     parser.add_argument("--camera-id", type=str, default=os.environ.get('CAMERA', 'H2'), help='camera id')
+    parser.add_argument("--health", type=str, default="healthy")
 
     parser.add_argument("--parking-min-duration", type=int, default=10, help='parking min duration in seconds')
     parser.add_argument("--parking-max-distance", type=int, default=3, help='parking max distance error in meter')
@@ -219,6 +231,9 @@ if __name__ == '__main__':
         bicycle_detection_publisher = BicycleDetectionPublisher(producer)
     else:
         bicycle_detection_publisher = None
+
+    if args.health:
+        touch(args.health)
 
     # while True:
     tracking_history = {}

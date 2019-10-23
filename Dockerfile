@@ -10,6 +10,7 @@ RUN wget https://download.pytorch.org/models/maskrcnn_resnet50_fpn_coco-bf2d0c1e
 COPY utils/ /app/utils/
 COPY *.py /app/
 COPY *.json /app/
+COPY *.sh /app/
 
 WORKDIR /app
 
