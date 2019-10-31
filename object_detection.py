@@ -201,10 +201,10 @@ if __name__ == '__main__':
     args = parser.parse_args()
 
     _configs = json.load(open(os.path.join(os.path.dirname(__file__), 'config.json')))
-    if args.camera_id not in _configs:
+    if args.camera_id.upper() not in _configs:
         print("'%s' doesn't exist! available camera IDs are %s" % (args.camera_id, list(_configs.keys())))
         sys.exit(1)
-    config = _configs[args.camera_id]
+    config = _configs[args.camera_id.upper()]
     print(config)
 
     world_coords, img_xy_coords = [], []
