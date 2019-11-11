@@ -10,6 +10,6 @@ test:
   coverage: '/rated at \d+.\d+/'
   script:
     - pip3 install setuptools nose pylint
-    - python3 setup.py build && python3 setup.py install
+    - pip3 install -r requirements.txt
     - pushd tests/ && nosetests -v .
     - popd && pylint *.py utils --ignore=utils/tracker || exit 0
