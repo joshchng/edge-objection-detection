@@ -11,8 +11,8 @@ test:
   coverage: '/rated at \d+.\d+/'
   script:
     # this lines needed to install opencv
-    - apt-get update
-    - apt-get install -y libsm6 libxext6 libxrender-dev
+    - sudo apt-get update
+    - sudo apt-get install -y libsm6 libxext6 libxrender-dev
     # install dependencies and test
     - pip install setuptools nose pylint
     - pip install -r requirements.txt

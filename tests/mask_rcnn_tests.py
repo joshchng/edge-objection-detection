@@ -12,7 +12,7 @@ from mask_rcnn import detect_objects, CLASSES
 class TesMaskRCNN(unittest.TestCase):
 
     def test_car_detection(self):
-        bgr_img = cv2.imread('car.jpg')
+        bgr_img = cv2.imread(os.path.join(os.path.dirname(__file__), 'car.jpg'))
         rgb_img = cv2.cvtColor(bgr_img, cv2.COLOR_BGR2RGB)
         results = detect_objects(rgb_img)
         self.assertEqual(len(results), 1, "only a car must be detected!")
