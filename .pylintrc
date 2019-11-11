@@ -1,0 +1,18 @@
+[FORMAT]
+
+# Maximum number of characters on a single line.
+max-line-length=140
+
+[BASIC]
+
+# Naming style matching correct constant names.
+const-naming-style=any
+
+[REPORTS]
+
+# Python expression which should return a note less than 10 (10 is the highest
+# note). You have access to the variables errors warning, statement which
+# respectively contain the number of errors / warnings messages and the total
+# number of statements analyzed. This is used by the global evaluation report
+# (RP0004).
+evaluation=(10.0 - ((float(5 * error + warning + refactor + convention) / statement) * 10))*10
