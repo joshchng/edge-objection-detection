@@ -12,7 +12,7 @@ test:
   script:
     # this lines needed to install opencv
     - sudo apt-get update
-    - sudo apt-get install -y libsm6 libxext6 libxrender-dev
+    - sudo apt-get install -y libsm6 libxext6 libxrender-dev ca-certificates
     # install dependencies and test
     - pip install setuptools nose pylint
     - pip install -r requirements.txt
