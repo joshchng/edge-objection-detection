@@ -1,5 +1,5 @@
-import cv2
 import threading
+import cv2
 
 
 class ASyncVideoCapture(object):

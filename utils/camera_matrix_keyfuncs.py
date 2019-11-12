@@ -1,8 +1,12 @@
 """From DAINamite github repo."""
 
-import numpy as np
 from math import cos, sin
+import numpy as np
 from .camera_info import CameraInfo
+
+
+# allow rotation matrix naming conventions
+# pylint: disable=invalid-name
 
 
 def trans_matrix(x, y, z, wx, wy, wz):

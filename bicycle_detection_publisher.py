@@ -12,12 +12,12 @@ class BicycleDetectionPublisher(object):
         self.kafka_producer = kafka_producer
         self.last_time = time.time()
 
-    def publish_detection(self, result):
-        for r in result:
-            if r[-1] == BICYCLE_OBJECT_TYPE:
-                t = time.time()
+    def publish_detection(self, results):
+        for result in results:
+            if result[-1] == BICYCLE_OBJECT_TYPE:
+                current_time = time.time()
                 if time.time() - self.last_time > MIN_INTERVAL:
-                    self.last_time = t
+                    self.last_time = current_time
                     print("bicycle detected")
                     if self.kafka_producer is not None:
                         self.kafka_producer.send(TOPIC_NAME,

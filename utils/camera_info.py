@@ -1,9 +1,11 @@
 """From DAINamite github repo."""
 
-import numpy as np
 from math import pi, sqrt, tan
+import numpy as np
 
 
+# allow rotation matrix naming conventions
+# pylint: disable=invalid-name
 class CameraInfo:
     """Basic information about capture properties.
     like: width, height, and opening angles (-> focal length)

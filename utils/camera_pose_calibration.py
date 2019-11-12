@@ -1,3 +1,5 @@
+"""From DAINamite github repo."""
+
 import math
 
 import cv2
@@ -6,7 +8,10 @@ import numpy as np
 from .camera_matrix_keyfuncs import image_pixel_to_frame_world_vec
 
 
+# allow rotation matrix naming conventions
+# pylint: disable=invalid-name
 class CameraPoseCalibration:
+    """Camera external pose calibration."""
 
     def __init__(self, camera_info, calibration_points_in_world, calibration_points_in_image):
         self.camera_info = camera_info
