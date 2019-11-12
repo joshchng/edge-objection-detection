@@ -1,8 +1,11 @@
+"""Grab the camera images in a asynchronous manner."""
+
 import threading
 import cv2
 
 
-class ASyncVideoCapture(object):
+class ASyncVideoCapture:
+    """An asynchronous camera capture class wrapping cv2.VideoCapture."""
 
     def __init__(self, video_url):
         self.video_url = video_url
@@ -15,6 +18,7 @@ class ASyncVideoCapture(object):
         self.frame_index = 0
 
     def start(self):
+        """Starts the thread to capture the frames."""
         if self.started:
             print('[!] Asynchronous video capturing has already been started.')
             return None
@@ -32,6 +36,7 @@ class ASyncVideoCapture(object):
         return self
 
     def update(self):
+        """Captures frames."""
         while self.started:
             grabbed, frame = self.video_capture.read()
             with self.read_lock:
@@ -41,6 +46,7 @@ class ASyncVideoCapture(object):
                 self.frame = frame
 
     def read(self):
+        """Works like cv2.VideoCapture.read() but returns also the frame index."""
         with self.read_lock:
             frame_index = self.frame_index
             frame = self.frame
