@@ -5,7 +5,7 @@ variables:
   PIP_CACHE_DIR: "$CI_PROJECT_DIR/.cache/pip"
 
 before_script:
-  - mkdir sonar-scanner && wget -nc https://binaries.sonarsource.com/Distribution/sonar-scanner-cli/sonar-scanner-cli-4.2.0.1873-linux.zip -O sonar-scanner/dl.zip
+  - mkdir sonar-scanner && curl https://binaries.sonarsource.com/Distribution/sonar-scanner-cli/sonar-scanner-cli-4.2.0.1873-linux.zip --output sonar-scanner/dl.zip
   - unzip sonar-scanner/dl.zip -d sonar-scanner
   - pip3 install setuptools nose pylint coverage
 
