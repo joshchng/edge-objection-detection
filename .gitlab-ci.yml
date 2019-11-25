@@ -46,4 +46,4 @@ test:
       -Dsonar.python.coverage.reportPath=coverage.xml
       -Dsonar.python.xunit.reportPath=nosetests.xml
       -Dsonar.sources=.
-      -Dsonar.exclusions=utils/tracker/**
+      -Dsonar.exclusions=utils/tracker/**,coverage.xml,nosetests.xml
