@@ -37,7 +37,7 @@ test:
     # install dependencies and test
     - pip install -r requirements.txt
     - pushd tests/
-    - nosetests -v --with-xunit --with-coverage --cover-package=. utils/*.py tests/
+    - nosetests -v --with-xunit --with-coverage --cover-package=. utils/*.py tests
     - coverage xml
     - pylint *.py utils --ignore=utils/tracker || true
     - ./sonar-scanner/*/bin/sonar-scanner
