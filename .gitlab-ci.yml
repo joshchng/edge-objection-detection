@@ -37,15 +37,13 @@ test:
     # install dependencies and test
     - pip install -r requirements.txt
     - pushd tests/
-    - nosetests -v --with-xunit --with-coverage --cover-package=../ .
+    - nosetests -v --with-xunit --with-coverage --cover-package=. utils/*.py tests/
     - coverage xml
-    - mv nosetests.xml coverage.xml ../
-    - popd && pylint *.py utils --ignore=utils/tracker || true
+    - pylint *.py utils --ignore=utils/tracker || true
     - ./sonar-scanner/*/bin/sonar-scanner
       -Dsonar.projectKey=edge_object_detection
-      -Dsonar.sources=.
       -Dsonar.host.url=http://sonar.apps.diginet-ps.dai-lab.de
       -Dsonar.login=29d0cb177185ddfc9664a81e9cf8205351678287
       -Dsonar.python.coverage.reportPath=coverage.xml
       -Dsonar.python.xunit.reportPath=nosetests.xml
-      -Dsonar.sources=..
+      -Dsonar.sources=.

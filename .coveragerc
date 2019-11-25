@@ -1,0 +1,4 @@
+[run]
+omit =
+    # third party code
+    utils/tracker/*.py
