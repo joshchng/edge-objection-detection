@@ -1,6 +1,21 @@
 #image: python:3.7
 image: anibali/pytorch:no-cuda
 
+variables:
+  PIP_CACHE_DIR: "$CI_PROJECT_DIR/.cache/pip"
+
+before_script:
+  - mkdir sonar-scanner && wget -nc https://binaries.sonarsource.com/Distribution/sonar-scanner-cli/sonar-scanner-cli-4.2.0.1873-linux.zip -O sonar-scanner/dl.zip
+  - unzip sonar-scanner/dl.zip -d sonar-scanner
+  - pip3 install setuptools nose pylint coverage
+
+#cache:
+#  key: ${CI_COMMIT_REF_SLUG}
+#  policy: push
+#  paths:
+#    - sonar-scanner/
+#    - .cache/pip
+
 stages:
   - test
 
@@ -8,13 +23,23 @@ test:
   stage: test
   tags:
     - docker
-  coverage: '/rated at \d+.\d+/'
+  coverage: '/TOTAL.*\s+(\d+%)$/'
   script:
     # this lines needed to install opencv
     - sudo apt-get update
     - sudo apt-get install -y libsm6 libxext6 libxrender-dev ca-certificates
     # install dependencies and test
-    - pip install setuptools nose pylint
     - pip install -r requirements.txt
-    - pushd tests/ && nosetests -v .
-    - popd && pylint *.py utils --ignore=utils/tracker || exit 0
+    - pushd tests/
+    - nosetests -v --with-xunit --with-coverage --cover-package=../ .
+    - coverage xml
+    - mv nosetests.xml coverage.xml ../
+    - popd && pylint *.py utils --ignore=utils/tracker || true
+    - ./sonar-scanner/*/bin/sonar-scanner
+      -Dsonar.projectKey=edge_object_detection
+      -Dsonar.sources=.
+      -Dsonar.host.url=http://sonar.apps.diginet-ps.dai-lab.de
+      -Dsonar.login=29d0cb177185ddfc9664a81e9cf8205351678287
+      -Dsonar.python.coverage.reportPath=coverage.xml
+      -Dsonar.python.xunit.reportPath=nosetests.xml
+      -Dsonar.sources=..
