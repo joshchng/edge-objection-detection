@@ -32,7 +32,7 @@ test:
 
     # install sonar
     - mkdir sonar-scanner && wget -nc https://binaries.sonarsource.com/Distribution/sonar-scanner-cli/sonar-scanner-cli-4.2.0.1873-linux.zip -O sonar-scanner/dl.zip
-    - unzip sonar-scanner/dl.zip -d sonar-scanner
+    - unzip -n sonar-scanner/dl.zip -d sonar-scanner
     - pip install setuptools nose pylint coverage
 
     # install dependencies and test
