@@ -72,13 +72,13 @@ def frame_camera_to_frame_world(camera_matrix, pixel, obj_height):
 
 def image_pixel_to_frame_camera(camera_info, pixel):
     '''
-    >>> camera_info = CameraInfo()
+    >>> camera_info = CameraInfo(width=640, height=480, diagonal_opening_angle=72.6)
     >>> print(image_pixel_to_frame_camera(camera_info, camera_info.optical_center))
-    [ 0.  0.]
-    >>> print image_pixel_to_frame_camera(camera_info, [0, 0])
-    [ 0.58765846  0.44074383]
+    [0. 0.]
+    >>> print(image_pixel_to_frame_camera(camera_info, [0, 0]))
+    [0.58765846 0.44074383]
     >>> print(image_pixel_to_frame_camera(camera_info, [[0, 0]]))
-    [[ 0.58765846  0.44074383]]
+    [[0.58765846 0.44074383]]
     '''
     # (camera_info.optical_center - pixel) / camera_info.focal_length
     points_in_camera_frame = np.empty_like(pixel, dtype=np.float64)
@@ -92,7 +92,7 @@ def image_pixel_to_frame_world_vec(camera_matrix, camera_info, pixels, obj_heigh
     '''
     >>> camera_matrix = trans_matrix(0, 0, 0.5, 0, 0, 0)
     >>> print(image_pixel_to_frame_world_vec(camera_matrix, CameraInfo(), [[0, 4000]], 0.1))
-    (array([ True], dtype=bool), array([[ 0.05792915,  0.03404255]], dtype=float64))
+    (array([True]), array([[ 0.05792915, 0.03404255]]))
     '''
     pixel_vector = image_pixel_to_frame_camera(camera_info, pixels)
     return frame_camera_to_frame_world_vec(camera_matrix, pixel_vector, obj_height)

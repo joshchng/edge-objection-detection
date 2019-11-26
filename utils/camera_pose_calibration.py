@@ -163,7 +163,7 @@ def euler_from_matrix(matrix, axes='sxyz'):
     >>> for axes in _AXES2TUPLE.keys():
     ...    R0 = euler_matrix(axes=axes, *angles)
     ...    R1 = euler_matrix(axes=axes, *euler_from_matrix(R0, axes))
-    ...    if not numpy.allclose(R0, R1): print axes, "failed"
+    ...    if not numpy.allclose(R0, R1): print(axes, "failed")
 
     """
     try:
