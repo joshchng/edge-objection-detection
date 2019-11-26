@@ -14,6 +14,7 @@ cache:
   key: ${CI_COMMIT_REF_SLUG}
   paths:
     - sonar-scanner/
+    - .cache/pip
     - .cache/torch
 
 stages:
