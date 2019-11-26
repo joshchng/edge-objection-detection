@@ -73,11 +73,11 @@ def frame_camera_to_frame_world(camera_matrix, pixel, obj_height):
 def image_pixel_to_frame_camera(camera_info, pixel):
     '''
     >>> camera_info = CameraInfo()
-    >>> print image_pixel_to_frame_camera(camera_info, camera_info.optical_center)
+    >>> print(image_pixel_to_frame_camera(camera_info, camera_info.optical_center))
     [ 0.  0.]
     >>> print image_pixel_to_frame_camera(camera_info, [0, 0])
     [ 0.58765846  0.44074383]
-    >>> print image_pixel_to_frame_camera(camera_info, [[0, 0]])
+    >>> print(image_pixel_to_frame_camera(camera_info, [[0, 0]]))
     [[ 0.58765846  0.44074383]]
     '''
     # (camera_info.optical_center - pixel) / camera_info.focal_length
@@ -91,7 +91,7 @@ def image_pixel_to_frame_camera(camera_info, pixel):
 def image_pixel_to_frame_world_vec(camera_matrix, camera_info, pixels, obj_height):
     '''
     >>> camera_matrix = trans_matrix(0, 0, 0.5, 0, 0, 0)
-    >>> print image_pixel_to_frame_world_vec(camera_matrix, CameraInfo(), [[0, 4000]], 0.1)
+    >>> print(image_pixel_to_frame_world_vec(camera_matrix, CameraInfo(), [[0, 4000]], 0.1))
     (array([ True], dtype=bool), array([[ 0.05792915,  0.03404255]], dtype=float64))
     '''
     pixel_vector = image_pixel_to_frame_camera(camera_info, pixels)
