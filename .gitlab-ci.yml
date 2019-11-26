@@ -3,7 +3,7 @@ image: anibali/pytorch:no-cuda
 
 variables:
   PIP_CACHE_DIR: "$CI_PROJECT_DIR/.cache/pip"
-  TORCH_MODEL_ZOO: "$CI_PROJECT_DIR/.cache/torch"
+  TORCH_HOME: "$CI_PROJECT_DIR/.cache/torch"
 
 #before_script:
 #  - mkdir sonar-scanner && wget -nc https://binaries.sonarsource.com/Distribution/sonar-scanner-cli/sonar-scanner-cli-4.2.0.1873-linux.zip -O sonar-scanner/dl.zip
