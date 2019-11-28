@@ -13,7 +13,7 @@ ssl._create_default_https_context = ssl._create_unverified_context
 from mask_rcnn import detect_objects, CLASSES
 
 
-class TesMaskRCNN(unittest.TestCase):
+class MaskRCNNTest(unittest.TestCase):
 
     def test_car_detection(self):
         bgr_img = cv2.imread(os.path.join(os.path.dirname(__file__), 'car.jpg'))
