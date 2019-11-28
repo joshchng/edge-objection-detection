@@ -54,8 +54,44 @@ class ASyncVideoCapture:
         return grabbed, frame_index, frame
 
     def stop(self):
+        """Stops the async thread."""
         self.started = False
         self.thread.join()
 
     def __exit__(self, exec_type, exc_value, traceback):
         self.video_capture.release()
+
+
+class SyncVideoCapture:
+    """Normal video capture but with the same methods as the ASyncVideoCapture."""
+
+    def __init__(self, video_url):
+        self.video_capture = cv2.VideoCapture()
+        self.video_url = video_url
+        self.started = False
+        self.frame_index = 0
+
+    def start(self):
+        """Initializes the video capture."""
+        if self.started:
+            print('[!] Asynchronous like video capturing has already been started.')
+            return None
+        if not self.video_capture.open(self.video_url):
+            return None
+
+        return self
+
+    def read(self):
+        """ASyncVideoCapture.update()"""
+        grabbed, frame = self.video_capture.read()
+        if grabbed:
+            self.frame_index += 1
+        return grabbed, self.frame_index, frame
+
+    def update(self):
+        """ASyncVideoCapture.update() like method."""
+        pass
+
+    def stop(self):
+        """Mocks ASyncVideoCapture.stop() like method."""
+        self.started = False
