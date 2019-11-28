@@ -12,7 +12,7 @@ from kafka import KafkaProducer
 
 from mask_rcnn import detect_objects, CLASSES
 from bicycle_detection_publisher import BicycleDetectionPublisher
-from utils.async_video_capture import ASyncVideoCapture
+from utils.async_video_capture import ASyncVideoCapture, SyncVideoCapture
 from utils.camera_info import CameraInfo
 from utils.camera_pose_calibration import CameraPoseCalibration
 from utils.tracker.tracker_sort import MultiClassTrackerSort
@@ -68,13 +68,12 @@ def process_camera():
     last_frame_index_time = time.time()
     if args.stream:
         url = config['stream_url']
+        video_capture = ASyncVideoCapture(url)
     else:
         url = config['video_url']
+        video_capture = SyncVideoCapture(url)
 
     is_canceled = False
-
-
-    video_capture = ASyncVideoCapture(url)
     video_capture.start()
     try:
         while True:
