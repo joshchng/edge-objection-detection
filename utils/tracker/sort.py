@@ -271,7 +271,9 @@ class Sort(object):
     i = len(self.trackers)
     for trk in reversed(self.trackers):
         d = trk.get_state()[0]
-        if((trk.time_since_update < 1) and (trk.hit_streak >= self.min_hits or self.frame_count <= self.min_hits)):
+        # TUGULDUR: sort doesn't return the predicted positions! changing it so that it returns it!
+        # if((trk.time_since_update < 1) and (trk.hit_streak >= self.min_hits or self.frame_count <= self.min_hits)):
+        if trk.hits >= self.min_hits:
           trk_error = trk.get_error()
           confidence = np.exp(-trk_error*self.confidence_factor)
           ret.append(np.concatenate((d,[trk.id+1, confidence])).reshape(1,-1)) # +1 as MOT benchmark requires positive
