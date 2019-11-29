@@ -4,3 +4,4 @@ kafka-python
 filterpy
 numba
 scikit-image
+scikit-learn
