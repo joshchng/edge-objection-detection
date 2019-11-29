@@ -44,7 +44,7 @@ class MultiClassTrackerSort(object):
                     class_detections = class2detections[class_name]
                     all_tracked_objects[class_name] = class_tracker.update(np.array(class_detections, dtype=np.float32))
                 else:
-                    class_tracker.update(np.array([], dtype=np.float32))
+                    all_tracked_objects[class_name] = class_tracker.update(np.array([], dtype=np.float32))
 
         return all_tracked_objects
 
