@@ -2,3 +2,4 @@ utm
 opencv-python
 kafka-python
 filterpy
+numba
