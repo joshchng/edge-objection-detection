@@ -2,7 +2,7 @@ import numpy as np
 from .tracker.sort import iou
 
 
-def merge_car_detections(detections, iou_threshold=0.9, vehicle_types=(2, 4, 5)):
+def merge_car_detections(detections, iou_threshold=0.95, vehicle_types=(2, 4, 5)):
     """We want merge the car(2), truck(4) and bus(5) detections together to avoid blinking effect in the visualization.
     Duplicated detections are also filtered by the overlapping IoUs.
     """
