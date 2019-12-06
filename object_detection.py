@@ -15,6 +15,7 @@ from bicycle_detection_publisher import BicycleDetectionPublisher
 from utils.async_video_capture import ASyncVideoCapture, SyncVideoCapture
 from utils.camera_info import CameraInfo
 from utils.camera_pose_calibration import CameraPoseCalibration
+from utils.post_processing import merge_car_detections
 from utils.tracker.tracker_sort import MultiClassTrackerSort
 
 
@@ -98,6 +99,7 @@ def process_camera():
                 if args.visualize:
                     draw_calbiration_points(sub_bgr_img)
                 object_detection_results = detect_objects(sub_rgb_img, sub_bgr_img if args.visualize else None)
+                object_detection_results = merge_car_detections(object_detection_results)
 
                 if args.tracker:
                     tracker_results = tracker.track(object_detection_results)

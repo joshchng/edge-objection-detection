@@ -49,6 +49,5 @@ def detect_objects(img, result_img=None):
     if result_img is not None:
         cv2.imshow('Object Detection', result_img)
         cv2.waitKey(1)
-    print(result)
     return result
 
