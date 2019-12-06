@@ -6,3 +6,6 @@ videos/
 test.png
 nohup.out
 healthy
+nosetests.xml
+.coverage
+coverage.xml
