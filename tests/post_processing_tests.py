@@ -22,8 +22,8 @@ class PostProcessingTest(unittest.TestCase):
         self.assertEqual(merge_car_detections(detections, iou_threshold=1), detections)
 
     def test_merged_detections(self):
-        detections = [[0, 0, 1, 1, 1, 0], [4, 4, 5, 5, 0.76, 2], [4, 4, 5.1, 5, 1, 4]]
-        merged_detections = [[0, 0, 1, 1, 1, 0], [4, 4, 5.1, 5, 1, 2]]
+        detections = [[0, 0, 1, 1, 1, 0], [4, 4, 5, 5, 0.76, 2], [4, 4, 5.01, 5, 1, 4]]
+        merged_detections = [[0, 0, 1, 1, 1, 0], [4, 4, 5.01, 5, 1, 2]]
         self.assertEqual(merge_car_detections(detections), merged_detections)
         self.assertEqual(merge_car_detections(detections, iou_threshold=1), detections)
 
