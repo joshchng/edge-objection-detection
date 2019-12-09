@@ -77,7 +77,7 @@ def process_camera():
                 if args.tracker:
                     tracker_results = tracker.track(object_detection_results)
                     if args.visualize:
-                        draw_tracker_results(sub_bgr_img, tracker_results)
+                        draw_tracker_results(sub_bgr_img, tracker_results, tracking_history)
 
                     object_detection_results = []
                     for object_type, objects in tracker_results.items():
@@ -95,7 +95,8 @@ def process_camera():
                 result = []
                 tracked_ids = []
                 for r in object_detection_results:
-                    xy = to_full_image_coord(r[:2], config)
+                    sub_xy = r[:2]
+                    xy = to_full_image_coord(sub_xy, config)
                     tracked_id, object_type = r[-2], r[-1]
                     if camera_pose is not None:
                         is_valid, coord = camera_pose.project_image_to_world_coordinate_vec([xy], obj_height=0)
@@ -108,14 +109,14 @@ def process_camera():
 
                                     tracked_ids.append(tracked_id)
                                     if tracked_id in tracking_history:
-                                        start_t, start_coord = tracking_history[tracked_id]
+                                        start_t, start_coord, _ = tracking_history[tracked_id]
                                         if time.time() - start_t > args.parking_min_duration:
                                             distance = math.sqrt((start_coord[0] - coord[0]) ** 2
                                                                  + (start_coord[1] - coord[1]) ** 2)
                                             if distance < args.parking_max_distance:
                                                 object_type = len(CLASSES)
                                     else:
-                                        tracking_history[tracked_id] = [time.time(), coord[:2]]
+                                        tracking_history[tracked_id] = [time.time(), coord[:2], sub_xy]
 
                                 if config['utm_rotation'] != 0:
                                     angle = math.radians(config['utm_rotation'])

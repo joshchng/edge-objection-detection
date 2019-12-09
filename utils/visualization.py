@@ -10,7 +10,7 @@ def draw_object_detection_results(img, object_detection_results):
         cv2.rectangle(img, c1, c2, [255, 0, 0], thickness=1)
 
 
-def draw_tracker_results(img, tracker_results):
+def draw_tracker_results(img, tracker_results, tracking_history):
     """Draw tracker results with id."""
     for object_type, objects in tracker_results.items():
         for obj in objects:
@@ -18,6 +18,12 @@ def draw_tracker_results(img, tracker_results):
             tracked_id = int(obj[4])
             cv2.rectangle(img, c1, c2, [0, 255, 0], thickness=3)
             cv2.putText(img, '%d' % tracked_id, c1, cv2.FONT_HERSHEY_SIMPLEX, 1, [0, 0, 255], 2, cv2.LINE_AA)
+
+            if tracked_id in tracking_history:
+                _, _, start_xy = tracking_history[tracked_id]
+                start_xy = (int(start_xy[0]), int(start_xy[1]))
+                box_mid_xy = (int((obj[0] + obj[2]) / 2), int(obj[3]))
+                cv2.line(img, start_xy, box_mid_xy, [0, 0, 255], thickness=1)
 
 
 def draw_calbiration_points(img, config, camera_pose):
