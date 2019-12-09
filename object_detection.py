@@ -17,7 +17,7 @@ from utils.camera_info import CameraInfo
 from utils.camera_pose_calibration import CameraPoseCalibration
 from utils.post_processing import merge_car_detections
 from utils.tracker.tracker_sort import MultiClassTrackerSort
-from utils.visualization import show_result_image, draw_object_detection_results
+from utils.visualization import show_result_image, draw_object_detection_results, draw_tracker_results
 
 
 def to_full_image_coord(p):
@@ -107,6 +107,9 @@ def process_camera():
 
                 if args.tracker:
                     tracker_results = tracker.track(object_detection_results)
+                    if args.visualize:
+                        draw_tracker_results(sub_bgr_img, tracker_results)
+
                     object_detection_results = []
                     for object_type, objects in tracker_results.items():
                         for obj in objects:
