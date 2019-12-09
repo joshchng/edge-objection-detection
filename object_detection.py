@@ -17,18 +17,18 @@ from utils.camera_info import CameraInfo
 from utils.camera_pose_calibration import CameraPoseCalibration
 from utils.post_processing import merge_car_detections
 from utils.tracker.tracker_sort import MultiClassTrackerSort
-from utils.visualization import show_result_image, draw_object_detection_results, draw_tracker_results
+from utils.misc import to_full_image_coord
+from utils.visualization import show_result_image, draw_object_detection_results, draw_tracker_results, \
+    draw_calbiration_points
 
-
-def to_full_image_coord(p):
-    return p[0]+config['start_width'], p[1]+config['start_height']
-def to_sub_image_coord(p):
-    return p[0]-config['start_width'], p[1]-config['start_height']
 
 def str2bool(v):
-  return v.lower() in ("yes", "true", "t", "1")
+    return v.lower() in ("yes", "true", "t", "1")
+
 
 last_check = 0
+
+
 def touch(path):
     """ Update timestamp on file every 10 seconds """
     global last_check
@@ -37,7 +37,10 @@ def touch(path):
             os.utime(path, None)
         last_check = time.time()
 
+
 utm_origin_coord = None
+
+
 def to_utm_world_coord(p, normalized=True):
     global utm_origin_coord
     if normalized and utm_origin_coord is None:
@@ -45,22 +48,17 @@ def to_utm_world_coord(p, normalized=True):
         utm_origin_coord = utm.from_latlon(*config['calibration_xy_latlon_coords'][0][1])[:2]
     p = utm.from_latlon(p[0], p[1])[:2]
     if normalized:
-        p = (p[0]-utm_origin_coord[0], p[1]-utm_origin_coord[1])
+        p = (p[0] - utm_origin_coord[0], p[1] - utm_origin_coord[1])
     # add 0 as z-th axis
     return (p[0], p[1], 0)
+
+
 def to_latlon_coord(p, normalized=True):
     p = p[:2]  # remove z-th axis
     if normalized:
-        p = (p[0]+utm_origin_coord[0], p[1]+utm_origin_coord[1])
+        p = (p[0] + utm_origin_coord[0], p[1] + utm_origin_coord[1])
     # 33-U -> Berlin
     return utm.to_latlon(p[0], p[1], 33, 'U')
-def draw_calbiration_points(sub_img):
-    for p in img_xy_coords:
-        cv2.circle(sub_img, to_sub_image_coord(p), 20, (0, 0, 255), -1)
-
-    if camera_pose != None:
-        for p in camera_pose.project_world_to_image_coordinate_vec(world_coords):
-            cv2.circle(sub_img, to_sub_image_coord(p), 10, (0, 255, 0), -1)
 
 
 def process_camera():
@@ -84,7 +82,7 @@ def process_camera():
                 return is_canceled
             if full_img is None:
                 return is_canceled
-            if full_img.shape[:2] != (config['height'],config['width']):
+            if full_img.shape[:2] != (config['height'], config['width']):
                 return is_canceled
 
             if frame_index > last_frame_index:
@@ -94,11 +92,11 @@ def process_camera():
                 last_frame_index_time = time.time()
 
                 sub_bgr_img = full_img[config['start_height']:config['end_height'],
-                                       config['start_width']:config['end_width'], :]
+                              config['start_width']:config['end_width'], :]
                 sub_rgb_img = cv2.cvtColor(sub_bgr_img, cv2.COLOR_BGR2RGB)
 
                 if args.visualize:
-                    draw_calbiration_points(sub_bgr_img)
+                    draw_calbiration_points(sub_bgr_img, img_xy_coords, world_coords, camera_pose, config)
 
                 object_detection_results = detect_objects(sub_rgb_img)
                 object_detection_results = merge_car_detections(object_detection_results)
@@ -126,7 +124,7 @@ def process_camera():
                 result = []
                 tracked_ids = []
                 for r in object_detection_results:
-                    xy = to_full_image_coord(r[:2])
+                    xy = to_full_image_coord(r[:2], config)
                     tracked_id, object_type = r[-2], r[-1]
                     if camera_pose is not None:
                         is_valid, coord = camera_pose.project_image_to_world_coordinate_vec([xy], obj_height=0)
@@ -141,8 +139,8 @@ def process_camera():
                                     if tracked_id in tracking_history:
                                         start_t, start_coord = tracking_history[tracked_id]
                                         if time.time() - start_t > args.parking_min_duration:
-                                            distance = math.sqrt((start_coord[0]-coord[0])**2
-                                                                 + (start_coord[1]-coord[1])**2)
+                                            distance = math.sqrt((start_coord[0] - coord[0]) ** 2
+                                                                 + (start_coord[1] - coord[1]) ** 2)
                                             if distance < args.parking_max_distance:
                                                 object_type = len(CLASSES)
                                     else:
@@ -150,14 +148,14 @@ def process_camera():
 
                                 if config['utm_rotation'] != 0:
                                     angle = math.radians(config['utm_rotation'])
-                                    coord = [math.cos(angle)*coord[0] - math.sin(angle)*coord[1],
-                                             math.sin(angle)*coord[0] + math.cos(angle)*coord[1]]
+                                    coord = [math.cos(angle) * coord[0] - math.sin(angle) * coord[1],
+                                             math.sin(angle) * coord[0] + math.cos(angle) * coord[1]]
                                 coord = [coord[0] + config['utm_dx'], coord[1] + config['utm_dy']]
                                 coord = to_latlon_coord(coord)
                                 result.append([coord[0], coord[1], object_type])
                             except:
                                 print("can' convert UTM coordinate (%f,%f)" % (coord[0], coord[1]))
-                        #print('{"type":"Feature","properties":{},"geometry": {"type":"Point","coordinates": [%f,%f]}},'
+                        # print('{"type":"Feature","properties":{},"geometry": {"type":"Point","coordinates": [%f,%f]}},'
                         #      % (coord[1], coord[0]))
 
                 if args.visualize:
