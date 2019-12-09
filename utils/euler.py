@@ -6,6 +6,9 @@ import math
 import numpy
 import numpy as np
 
+# allow rotation matrix naming conventions
+# pylint: disable=invalid-name
+
 # epsilon for testing whether a number is close to zero
 _EPS = np.finfo(float).eps * 4.0
 

@@ -6,25 +6,19 @@ import json
 import time
 import argparse
 import cv2
-import utm
 import math
 from kafka import KafkaProducer
 
 from mask_rcnn import detect_objects, CLASSES
 from bicycle_detection_publisher import BicycleDetectionPublisher
 from utils.async_video_capture import ASyncVideoCapture, SyncVideoCapture
-from utils.camera_info import CameraInfo
+
 from utils.camera_pose_calibration import CameraPoseCalibration
 from utils.post_processing import merge_car_detections
 from utils.tracker.tracker_sort import MultiClassTrackerSort
 from utils.misc import to_full_image_coord
 from utils.visualization import show_result_image, draw_object_detection_results, draw_tracker_results, \
     draw_calbiration_points
-
-
-def str2bool(v):
-    return v.lower() in ("yes", "true", "t", "1")
-
 
 last_check = 0
 
@@ -36,29 +30,6 @@ def touch(path):
         with open(path, 'a'):
             os.utime(path, None)
         last_check = time.time()
-
-
-utm_origin_coord = None
-
-
-def to_utm_world_coord(p, normalized=True):
-    global utm_origin_coord
-    if normalized and utm_origin_coord is None:
-        # is the first calibration point as the normalization origin
-        utm_origin_coord = utm.from_latlon(*config['calibration_xy_latlon_coords'][0][1])[:2]
-    p = utm.from_latlon(p[0], p[1])[:2]
-    if normalized:
-        p = (p[0] - utm_origin_coord[0], p[1] - utm_origin_coord[1])
-    # add 0 as z-th axis
-    return (p[0], p[1], 0)
-
-
-def to_latlon_coord(p, normalized=True):
-    p = p[:2]  # remove z-th axis
-    if normalized:
-        p = (p[0] + utm_origin_coord[0], p[1] + utm_origin_coord[1])
-    # 33-U -> Berlin
-    return utm.to_latlon(p[0], p[1], 33, 'U')
 
 
 def process_camera():
@@ -96,7 +67,7 @@ def process_camera():
                 sub_rgb_img = cv2.cvtColor(sub_bgr_img, cv2.COLOR_BGR2RGB)
 
                 if args.visualize:
-                    draw_calbiration_points(sub_bgr_img, img_xy_coords, world_coords, camera_pose, config)
+                    draw_calbiration_points(sub_bgr_img, config, camera_pose)
 
                 object_detection_results = detect_objects(sub_rgb_img)
                 object_detection_results = merge_car_detections(object_detection_results)
@@ -151,7 +122,7 @@ def process_camera():
                                     coord = [math.cos(angle) * coord[0] - math.sin(angle) * coord[1],
                                              math.sin(angle) * coord[0] + math.cos(angle) * coord[1]]
                                 coord = [coord[0] + config['utm_dx'], coord[1] + config['utm_dy']]
-                                coord = to_latlon_coord(coord)
+                                coord = camera_pose.to_latlon_coord(coord)
                                 result.append([coord[0], coord[1], object_type])
                             except:
                                 print("can' convert UTM coordinate (%f,%f)" % (coord[0], coord[1]))
@@ -185,6 +156,10 @@ def process_camera():
 
 
 if __name__ == '__main__':
+    def str2bool(v):
+        return v.lower() in ("yes", "true", "t", "1")
+
+
     parser = argparse.ArgumentParser(description='Object detection using Mask RCNN',
                                      formatter_class=argparse.ArgumentDefaultsHelpFormatter)
     parser.add_argument("--bootstrap-server-ip", type=str, default=os.environ.get('KAFKA_HOST', '130.149.154.210'),
@@ -216,13 +191,7 @@ if __name__ == '__main__':
     config = _configs[args.camera_id.upper()]
     print(config)
 
-    world_coords, img_xy_coords = [], []
-    for calibration_entry in config['calibration_xy_latlon_coords']:
-        img_xy_coords.append(calibration_entry[0])
-        world_coords.append(to_utm_world_coord(calibration_entry[1]))
-    camera_info = CameraInfo(width=config['width'], height=config['height'],
-                             diagonal_opening_angle=config['diagonal_opening_angle'])
-    camera_pose = CameraPoseCalibration(camera_info, world_coords, img_xy_coords)
+    camera_pose = CameraPoseCalibration(config)
     try:
         camera_pose.calibrate()
     except Exception as e:

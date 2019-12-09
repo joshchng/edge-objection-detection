@@ -20,13 +20,13 @@ def draw_tracker_results(img, tracker_results):
             cv2.putText(img, '%d' % tracked_id, c1, cv2.FONT_HERSHEY_SIMPLEX, 1, [0, 0, 255], 2, cv2.LINE_AA)
 
 
-def draw_calbiration_points(img, img_xy_coords, world_coords, camera_pose, config):
+def draw_calbiration_points(img, config, camera_pose):
     """Draw camera calibration."""
-    for p in img_xy_coords:
+    for p in camera_pose.calibration_points_in_image:
         cv2.circle(img, to_sub_image_coord(p, config), 20, (0, 0, 255), -1)
 
     if camera_pose is not None:
-        for p in camera_pose.project_world_to_image_coordinate_vec(world_coords):
+        for p in camera_pose.project_world_to_image_coordinate_vec(camera_pose.calibration_points_in_world):
             cv2.circle(img, to_sub_image_coord(p, config), 10, (0, 255, 0), -1)
 
 
