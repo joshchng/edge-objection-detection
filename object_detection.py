@@ -17,6 +17,7 @@ from utils.camera_info import CameraInfo
 from utils.camera_pose_calibration import CameraPoseCalibration
 from utils.post_processing import merge_car_detections
 from utils.tracker.tracker_sort import MultiClassTrackerSort
+from utils.visualization import show_result_image, draw_object_detection_results
 
 
 def to_full_image_coord(p):
@@ -98,8 +99,11 @@ def process_camera():
 
                 if args.visualize:
                     draw_calbiration_points(sub_bgr_img)
-                object_detection_results = detect_objects(sub_rgb_img, sub_bgr_img if args.visualize else None)
+
+                object_detection_results = detect_objects(sub_rgb_img)
                 object_detection_results = merge_car_detections(object_detection_results)
+                if args.visualize:
+                    draw_object_detection_results(sub_bgr_img, object_detection_results)
 
                 if args.tracker:
                     tracker_results = tracker.track(object_detection_results)
@@ -152,6 +156,9 @@ def process_camera():
                                 print("can' convert UTM coordinate (%f,%f)" % (coord[0], coord[1]))
                         #print('{"type":"Feature","properties":{},"geometry": {"type":"Point","coordinates": [%f,%f]}},'
                         #      % (coord[1], coord[0]))
+
+                if args.visualize:
+                    show_result_image(sub_bgr_img)
 
                 tracking_history = {k: v for k, v in tracking_history.items() if k in tracked_ids}
                 if args.bicycle:

@@ -1,5 +1,4 @@
 import time
-import cv2
 import torch
 import torchvision
 
@@ -26,13 +25,13 @@ if use_gpu:
     model = model.cuda()
 
 
-def detect_objects(img, result_img=None):
+def detect_objects(img):
     t = time.time()
     image_tensor = torchvision.transforms.functional.to_tensor(img)
     if use_gpu:
         image_tensor = image_tensor.cuda()
     output = model([image_tensor])[0]
-    #print('executed in %.3fs' % (time.time() - t))
+    # print('executed in %.3fs' % (time.time() - t))
 
     result = []
     for box, label, score in zip(output['boxes'], output['labels'], output['scores']):
@@ -42,12 +41,5 @@ def detect_objects(img, result_img=None):
             box, score = box.cpu().numpy(), score.cpu().numpy()
             result.append([box[0], box[1], box[2], box[3], float(score), CLASSES.index(COCO_CLASSES[label])])
 
-            if result_img is not None:
-                c1, c2 = (int(box[0]), int(box[1])), (int(box[2]), int(box[3]))
-                cv2.rectangle(result_img, c1, c2, [255, 0, 0], thickness=1)
-
-    if result_img is not None:
-        cv2.imshow('Object Detection', result_img)
-        cv2.waitKey(1)
     return result
 
