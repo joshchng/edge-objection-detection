@@ -428,8 +428,8 @@
   "GS2": {
     "stream_url": "rtsp://admin:admin12345@130.149.98.86:554",
     "diagonal_opening_angle": 60,
-    "width": 2688,
-    "height": 1520,
+    "width": 1920,
+    "height": 1080,
     "start_width": 897,
     "start_height": 497,
     "end_width": 1379,
