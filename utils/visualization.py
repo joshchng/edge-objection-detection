@@ -1,5 +1,6 @@
 """Visualization methods."""
 import cv2
+import math
 from .misc import to_sub_image_coord
 
 
@@ -24,6 +25,12 @@ def draw_tracker_results(img, tracker_results, tracking_history):
                 start_xy = (int(start_xy[0]), int(start_xy[1]))
                 box_mid_xy = (int((obj[0] + obj[2]) / 2), int(obj[3]))
                 cv2.line(img, start_xy, box_mid_xy, [0, 0, 255], thickness=1)
+
+
+def draw_speed(img, x, y, x_vel, y_vel):
+    speed = math.sqrt(x_vel ** 2 + y_vel ** 2)
+    cv2.putText(img, '%.1f' % speed, (x, y), cv2.FONT_HERSHEY_SIMPLEX, 0.5, [0, 255, 255], 2, cv2.LINE_AA)
+    cv2.line(img, (x, y), (x + int(20 * x_vel), y + int(20 * y_vel)), [255, 0, 255], thickness=2)
 
 
 def draw_calbiration_points(img, config, camera_pose):
