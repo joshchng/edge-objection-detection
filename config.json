@@ -22,7 +22,7 @@
     "tracker_min_hits": 1,
     "tracker_max_age": 2
   },
-  "H1bicycle": {
+  "H1BICYCLE": {
     "stream_url": "rtsp://admin:admin12345@130.149.98.38:554",
     "diagonal_opening_angle": 50,
     "width": 2688,
@@ -322,7 +322,7 @@
     "tracker_min_hits": 0,
     "tracker_max_age": 1
   },
-  "Bach1": {
+  "BACH1": {
     "stream_url": "rtsp://admin:admin12345@130.149.98.81:554",
     "diagonal_opening_angle": 50,
     "width": 2688,
@@ -339,7 +339,7 @@
     "tracker_min_hits": 0,
     "tracker_max_age": 1
   },
-  "Bach2": {
+  "BACH2": {
     "stream_url": "rtsp://admin:admin12345@130.149.98.82:554",
     "diagonal_opening_angle": 60,
     "width": 1920,
@@ -360,7 +360,7 @@
     "tracker_min_hits": 0,
     "tracker_max_age": 1
   },
-  "Alt1": {
+  "ALT1": {
     "stream_url": "rtsp://admin:admin12345@130.149.98.83:554",
     "diagonal_opening_angle": 85,
     "width": 2688,
@@ -381,7 +381,7 @@
     "tracker_min_hits": 0,
     "tracker_max_age": 1
   },
-  "Alt2": {
+  "ALT2": {
     "stream_url": "rtsp://admin:admin12345@130.149.98.84:554",
     "diagonal_opening_angle": 55,
     "width": 1920,
