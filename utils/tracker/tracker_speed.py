@@ -32,7 +32,7 @@ class KalmanFilterSpeed:
         kf.F = np.array([
             [1, 0, dt, 0],
             [0, 1, 0, dt],
-            [1, 0, 1, 0],
+            [0, 0, 1, 0],
             [0, 0, 0, 1]
         ])
         # kf.F[0, 2] = kf.F[1, 3] = dt
@@ -100,4 +100,4 @@ class SpeedTracker:
                             time_difference=30  # remove trackers older than 30s
                             ):
         now = time.time()
-        self.trackers = {k: v for k, v in self.trackers.items() if k in now - v.prev_t < time_difference}
+        self.trackers = {k: v for k, v in self.trackers.items() if now - v.prev_t < time_difference}
