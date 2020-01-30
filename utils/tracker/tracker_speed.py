@@ -51,7 +51,7 @@ class KalmanFilterSpeed:
         self.prev_t = -1
         self.initial_utm_position = None
 
-    def update(self, latitude, longitude):
+    def update(self, latitude, longitude, future_dt):
         # convert latitute and longitude to the UTM so we can track in m and m/s
         utm_position = utm.from_latlon(latitude, longitude)[:2]
 
@@ -80,8 +80,13 @@ class KalmanFilterSpeed:
         y = self.kf.x[1] + self.initial_utm_position[1]
         latlon = utm.to_latlon(x, y, 33, 'U')
 
+        # predicted location in future_dt
+        x = x + future_dt * self.kf.x[2]
+        y = y + future_dt * self.kf.x[3]
+        future_latlon = utm.to_latlon(x, y, 33, 'U')
+
         # latitude, longitude, x velocity, y velocity
-        return (latlon[0], latlon[1], self.kf.x[2], self.kf.x[3])
+        return latlon[0], latlon[1], self.kf.x[2], self.kf.x[3], future_latlon[0], future_latlon[1]
 
 
 class SpeedTracker:
@@ -89,12 +94,13 @@ class SpeedTracker:
     def __init__(self):
         self.trackers = {}
 
-    def track(self, latitude, longitude, tracked_id):
+    def track(self, latitude, longitude, tracked_id, future_dt=1):
         if tracked_id not in self.trackers:
             self.trackers[tracked_id] = KalmanFilterSpeed()
-            self.trackers[tracked_id].update(latitude, longitude)
+            self.trackers[tracked_id].update(latitude, longitude, future_dt)
+            return None
         else:
-            return self.trackers[tracked_id].update(latitude, longitude)
+            return self.trackers[tracked_id].update(latitude, longitude, future_dt)
 
     def remove_old_trackers(self,
                             time_difference=30  # remove trackers older than 30s

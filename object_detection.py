@@ -126,15 +126,21 @@ def process_camera():
                                 coord = camera_pose.to_latlon_coord(coord)
 
                                 if args.tracker:
-                                    orientation, speed = 0, 0
                                     speed_result = speed_tracker.track(coord[0], coord[1], tracked_id)
                                     if speed_result is not None:
                                         x_speed, y_speed = speed_result[2], speed_result[3]
+                                        future_lat, future_lon = speed_result[4], speed_result[5]
                                         speed = math.sqrt(x_speed**2 + y_speed**2)
                                         orientation = (math.atan2(y_speed, x_speed) + math.pi) * 180 / math.pi
-                                    result.append([coord[0], coord[1], object_type, tracked_id, orientation, speed])
+                                        result.append([coord[0], coord[1], object_type,
+                                                       tracked_id, orientation, speed,
+                                                       future_lat, future_lon])
+                                    else:
+                                        result.append([coord[0], coord[1], object_type,
+                                                       tracked_id, 0, 0, coord[0], coord[1]])
+                                    # print(result[-1])
                                 else:
-                                    result.append([coord[0], coord[1], object_type, -1, 0, 0])
+                                    result.append([coord[0], coord[1], object_type, -1, 0, 0, coord[0], coord[1]])
                             except:
                                 print("can' convert UTM coordinate (%f,%f)" % (coord[0], coord[1]))
                         # print('{"type":"Feature","properties":{},"geometry": {"type":"Point","coordinates": [%f,%f]}},'
