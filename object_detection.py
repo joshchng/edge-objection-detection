@@ -7,6 +7,7 @@ import time
 import argparse
 import cv2
 import math
+import itertools
 from kafka import KafkaProducer
 
 from mask_rcnn import detect_objects, CLASSES
@@ -109,14 +110,17 @@ def process_camera():
 
                                     tracked_ids.append(tracked_id)
                                     if tracked_id in tracking_history:
-                                        start_t, start_coord, _ = tracking_history[tracked_id]
+                                        start_t, start_coord, _, _ = tracking_history[tracked_id][0]
                                         if time.time() - start_t > args.parking_min_duration:
                                             distance = math.sqrt((start_coord[0] - coord[0]) ** 2
                                                                  + (start_coord[1] - coord[1]) ** 2)
                                             if distance < args.parking_max_distance:
                                                 object_type = len(CLASSES)
+
                                     else:
-                                        tracking_history[tracked_id] = [time.time(), coord[:2], sub_xy]
+                                        tracking_history[tracked_id] = []
+                                    tracking_history[tracked_id].append([time.time(), coord[:2], sub_xy,
+                                                                         camera_pose.to_latlon_coord(coord[:2])])
 
                                 if config['utm_rotation'] != 0:
                                     angle = math.radians(config['utm_rotation'])
@@ -138,10 +142,24 @@ def process_camera():
                                     else:
                                         result.append([coord[0], coord[1], object_type,
                                                        tracked_id, 0, 0, coord[0], coord[1]])
-                                    # print(result[-1])
+
+                                    # last 3 history points
+                                    last_coordinates = []
+                                    if tracked_id in tracking_history:
+                                        last_coordinates = [e[3] for e in tracking_history[tracked_id][-3:]]
+                                    last_coordinates.extend([[coord[0], coord[1]]] * (3 - len(last_coordinates)))
+                                    flattened_last_coordinates = []
+                                    for last_coordinate in last_coordinates:
+                                        flattened_last_coordinates.append(last_coordinate[0])
+                                        flattened_last_coordinates.append(last_coordinate[1])
+                                    result[-1].extend(flattened_last_coordinates)
                                 else:
                                     result.append([coord[0], coord[1], object_type, -1, 0, 0, coord[0], coord[1]])
+                                    result[-1].extend([coord[0], coord[1]]*3)  # last 3 history
                             except:
+                                import traceback
+                                traceback.print_exc()
+
                                 print("can' convert UTM coordinate (%f,%f)" % (coord[0], coord[1]))
                         # print('{"type":"Feature","properties":{},"geometry": {"type":"Point","coordinates": [%f,%f]}},'
                         #      % (coord[1], coord[0]))

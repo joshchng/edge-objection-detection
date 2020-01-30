@@ -21,7 +21,7 @@ def draw_tracker_results(img, tracker_results, tracking_history):
             cv2.putText(img, '%d' % tracked_id, c1, cv2.FONT_HERSHEY_SIMPLEX, 1, [0, 0, 255], 2, cv2.LINE_AA)
 
             if tracked_id in tracking_history:
-                _, _, start_xy = tracking_history[tracked_id]
+                _, _, start_xy, _ = tracking_history[tracked_id][0]
                 start_xy = (int(start_xy[0]), int(start_xy[1]))
                 box_mid_xy = (int((obj[0] + obj[2]) / 2), int(obj[3]))
                 cv2.line(img, start_xy, box_mid_xy, [0, 0, 255], thickness=1)
