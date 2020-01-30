@@ -124,7 +124,17 @@ def process_camera():
                                              math.sin(angle) * coord[0] + math.cos(angle) * coord[1]]
                                 coord = [coord[0] + config['utm_dx'], coord[1] + config['utm_dy']]
                                 coord = camera_pose.to_latlon_coord(coord)
-                                result.append([coord[0], coord[1], object_type])
+
+                                if args.tracker:
+                                    orientation, speed = 0, 0
+                                    speed_result = speed_tracker.track(coord[0], coord[1], tracked_id)
+                                    if speed_result is not None:
+                                        x_speed, y_speed = speed_result[2], speed_result[3]
+                                        speed = math.sqrt(x_speed**2 + y_speed**2)
+                                        orientation = (math.atan2(y_speed, x_speed) + math.pi) * 180 / math.pi
+                                    result.append([coord[0], coord[1], object_type, tracked_id, orientation, speed])
+                                else:
+                                    result.append([coord[0], coord[1], object_type, -1, 0, 0])
                             except:
                                 print("can' convert UTM coordinate (%f,%f)" % (coord[0], coord[1]))
                         # print('{"type":"Feature","properties":{},"geometry": {"type":"Point","coordinates": [%f,%f]}},'
@@ -214,10 +224,12 @@ if __name__ == '__main__':
     if args.health:
         touch(args.health)
 
-    # while True:
     tracking_history = {}
     tracker = MultiClassTrackerSort(max_age=config['tracker_max_age'],
                                     min_hits=config['tracker_min_hits'])
+
+    from utils.tracker.tracker_speed import SpeedTracker
+    speed_tracker = SpeedTracker()
 
     is_canceled_by_interrupt = process_camera()
     if is_canceled_by_interrupt:
