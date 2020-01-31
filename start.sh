@@ -30,14 +30,14 @@ case $CAMERA in
     ;;
   BHN1 | Alt1 | Alt2 )
     export CUDA_VISIBLE_DEVICES="1"
-    COMMAND="python object_detection.py --stream --production --camera-id $CAMERA"
+    COMMAND="python object_detection.py --stream --production --camera-id $CAMERA --tracker"
     ;;
 
 
   # edgepc
   Bach2 | GS1 | GS2 )
     export CUDA_VISIBLE_DEVICES="1"
-    COMMAND="python object_detection.py --stream --production --camera-id $CAMERA"
+    COMMAND="python object_detection.py --stream --production --camera-id $CAMERA --tracker"
     ;;
 
   *)
