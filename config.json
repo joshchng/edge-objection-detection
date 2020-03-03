@@ -517,6 +517,29 @@
     "tracker_min_hits": 0,
     "tracker_max_age": 1
   },
+   "GS4": {
+    "stream_url": "rtsp://admin:admin12345@130.149.98.11:554",
+    "diagonal_opening_angle": 52,
+    "width": 1920,
+    "height": 1080,
+    "start_width": 62,
+    "start_height": 537,
+    "end_width": 1920,
+    "end_height": 1080,
+    "calibration_xy_latlon_coords": [
+      [[953, 1010], [52.514579, 13.348941]],
+      [[878, 567], [52.514934, 13.349134]],
+      [[105, 627], [52.514814, 13.348852]],
+      [[447, 543], [52.514990, 13.348985]],
+      [[1786, 616], [52.514874, 13.349476]]
+
+    ],
+    "utm_dx": 0,
+    "utm_dy": 0,
+    "utm_rotation": 0,
+    "tracker_min_hits": 0,
+    "tracker_max_age": 1
+  },
    "YR1": {
     "stream_url": "rtsp://admin:admin12345@130.149.98.88:554",
     "diagonal_opening_angle": 60,
