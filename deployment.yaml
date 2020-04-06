@@ -89,4 +89,6 @@ objects:
             namespace: edge
     strategy: 
       type: "Rolling"
+      rollingParams:
+        timeoutSeconds: 10000
 
