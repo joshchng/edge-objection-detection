@@ -361,7 +361,7 @@
     "tracker_max_age": 1
   },
   "ALT1": {
-    "stream_url": "rtsp://admin:admin12345@130.149.98.83:554",
+    "stream_url": "rtsp://admin:admin12345@192.168.213.19:554",
     "diagonal_opening_angle": 85,
     "width": 2688,
     "height": 1520,
@@ -382,7 +382,7 @@
     "tracker_max_age": 1
   },
   "ALT2": {
-    "stream_url": "rtsp://admin:admin12345@130.149.98.84:554",
+    "stream_url": "rtsp://admin:admin12345@192.168.213.20:554",
     "diagonal_opening_angle": 55,
     "width": 1920,
     "height": 1080,
@@ -404,7 +404,7 @@
     "tracker_max_age": 1
   },
   "GS1": {
-    "stream_url": "rtsp://admin:admin12345@130.149.98.85:554",
+    "stream_url": "rtsp://admin:admin12345@192.168.213.21:554",
     "diagonal_opening_angle": 59,
     "width": 1920,
     "height": 1080,
@@ -426,7 +426,7 @@
     "tracker_max_age": 1
   },
   "GS2": {
-    "stream_url": "rtsp://admin:admin12345@130.149.98.86:554",
+    "stream_url": "rtsp://admin:admin12345@192.168.213.22:554",
     "diagonal_opening_angle": 60,
     "width": 1920,
     "height": 1080,
@@ -449,7 +449,7 @@
     "tracker_max_age": 1
   },
   "BT1": {
-    "stream_url": "rtsp://admin:admin12345@130.149.98.87:554",
+    "stream_url": "rtsp://admin:admin12345@192.168.213.25:554",
     "diagonal_opening_angle": 85,
     "width": 1920,
     "height": 1080,
@@ -472,7 +472,7 @@
     "tracker_max_age": 1
   },
   "HJA1": {
-    "stream_url": "rtsp://admin:admin12345@130.149.98.90:554",
+    "stream_url": "rtsp://admin:admin12345@192.168.213.15:554",
     "diagonal_opening_angle": 60,
     "width": 1920,
     "height": 1080,
@@ -495,7 +495,7 @@
     "tracker_max_age": 1
   },
   "HJA2": {
-    "stream_url": "rtsp://admin:admin12345@130.149.98.91:554",
+    "stream_url": "rtsp://admin:admin12345@192.168.213.16:554",
     "diagonal_opening_angle": 58,
     "width": 1920,
     "height": 1080,
@@ -518,7 +518,7 @@
     "tracker_max_age": 1
   },
    "GS4": {
-    "stream_url": "rtsp://admin:admin12345@130.149.98.11:554",
+    "stream_url": "rtsp://admin:admin12345@192.168.213.14:554",
     "diagonal_opening_angle": 52,
     "width": 1920,
     "height": 1080,
@@ -541,7 +541,7 @@
     "tracker_max_age": 1
   },
    "YR1": {
-    "stream_url": "rtsp://admin:admin12345@130.149.98.88:554",
+    "stream_url": "rtsp://admin:admin12345@192.168.213.28:554",
     "diagonal_opening_angle": 60,
     "width": 1920,
     "height": 1080,
@@ -564,7 +564,7 @@
     "tracker_max_age": 1
   },
   "YR2": {
-    "stream_url": "rtsp://admin:admin12345@130.149.98.89:554",
+    "stream_url": "rtsp://admin:admin12345@192.168.213.24:554",
     "diagonal_opening_angle": 60,
     "width": 1920,
     "height": 1080,
@@ -587,7 +587,7 @@
     "tracker_max_age": 1
   },
   "SW1": {
-    "stream_url": "rtsp://admin:admin12345@130.149.98.92:554",
+    "stream_url": "rtsp://admin:admin12345@192.168.213.17:554",
     "diagonal_opening_angle": 60,
     "width": 1920,
     "height": 1080,
@@ -610,7 +610,7 @@
     "tracker_max_age": 1
   },
   "SW2": {
-    "stream_url": "rtsp://admin:admin12345@130.149.98.93:554",
+    "stream_url": "rtsp://admin:admin12345@192.168.213.18:554",
     "diagonal_opening_angle": 57,
     "width": 1920,
     "height": 1080,
