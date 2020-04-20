@@ -9,7 +9,6 @@ import cv2
 import math
 from kafka import KafkaProducer
 
-from mask_rcnn import detect_objects, CLASSES
 from bicycle_detection_publisher import BicycleDetectionPublisher
 from utils.async_video_capture import ASyncVideoCapture, SyncVideoCapture
 
@@ -199,6 +198,10 @@ if __name__ == '__main__':
     parser.add_argument("--parking-min-duration", type=int, default=10, help='parking min duration in seconds')
     parser.add_argument("--parking-max-distance", type=int, default=3, help='parking max distance error in meter')
 
+    parser.add_argument("--detection-algorithm", choices=['mask-rcnn', 'efficient-det'],
+                        default=os.environ.get('DETECTION', 'mask-rcnn'),
+                        help='Object detection algorithm')
+
     args = parser.parse_args()
 
     _configs = json.load(open(os.path.join(os.path.dirname(__file__), 'config.json')))
@@ -214,6 +217,14 @@ if __name__ == '__main__':
     except Exception as e:
         camera_pose = None
         print("Pose estimation failed", e)
+
+    if args.detection_algorithm == 'mask-rcnn':
+        from mask_rcnn import detect_objects, CLASSES
+    elif args.detection_algorithm == 'efficient-det':
+        from efficient_detection import detect_objects, CLASSES
+    else:
+        print("unknown detection algorithm:", args.detection_algorithm)
+        sys.exit(1)
 
     if args.production:
         print("Kafka bootstrap server '%s:%i'" % (args.bootstrap_server_ip, args.bootstrap_server_port))
