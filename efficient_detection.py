@@ -1,7 +1,7 @@
 from os.path import *
 import sys
 
-sys.path.append(join(dirname(realpath(__file__)), 'Yet-Another-EfficientDet-Pytorch'))
+sys.path.append(join(dirname(realpath(__file__)), 'yet-another-efficient-det'))
 
 import cv2
 import numpy as np
