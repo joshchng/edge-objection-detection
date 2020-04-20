@@ -41,7 +41,7 @@ input_size = input_sizes[COMPOUND_COEF] if force_input_size is None else force_i
 
 # load model
 model = EfficientDetBackbone(compound_coef=COMPOUND_COEF, num_classes=len(obj_list))
-model.load_state_dict(torch.load(f'Yet-Another-EfficientDet-Pytorch/weights/efficientdet-d{COMPOUND_COEF}.pth'))
+model.load_state_dict(torch.load(expanduser(f'~/.cache/torch/checkpoints/efficientdet-d{COMPOUND_COEF}.pth')))
 model.requires_grad_(False)
 model.eval()
 
