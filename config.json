@@ -541,7 +541,7 @@
     "tracker_max_age": 1
   },
    "YR1": {
-    "stream_url": "rtsp://admin:admin12345@192.168.213.28:554",
+    "stream_url": "rtsp://admin:admin12345@192.168.213.23:554",
     "diagonal_opening_angle": 60,
     "width": 1920,
     "height": 1080,
