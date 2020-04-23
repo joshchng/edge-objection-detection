@@ -16,8 +16,8 @@ COPY *.sh /app/
 # copy efficient-det code
 RUN mkdir /app/yet-another-efficient-det/
 COPY yet-another-efficient-det/backbone.py /app/yet-another-efficient-det/
-COPY yet-another-efficient-det/efficientdet /app/yet-another-efficient-det/
-COPY yet-another-efficient-det/efficientnet /app/yet-another-efficient-det/
+ADD yet-another-efficient-det/efficientdet /app/yet-another-efficient-det/efficientdet
+ADD yet-another-efficient-det/efficientnet /app/yet-another-efficient-det/efficientnet
 # RUN mkdir /app/videos/
 # COPY videos/h2_190905_145933.mkv /app/videos/
 
