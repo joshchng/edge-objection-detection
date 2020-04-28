@@ -27,3 +27,12 @@ and paste into...
 * Run: `make` and `make deploy`
 * Adapt the `deployment.yaml` and run `oc create -f deployment.yaml`
 * Make sure the node labels and pod taints match so the pod is deployed on the correct node
+* if the GPU is not used by the object detection, execute locally on edgePCs:
+```
+semodule -i nvidia-container.pp
+nvidia-container-cli -k list | restorecon -v -f -
+restorecon -Rv /dev
+restorecon -Rv /var/lib/kubelet
+docker run --user 1000:1000 --security-opt=no-new-privileges --cap-drop=ALL --security-opt label=type:nvidia_container_t docker.io/mirrorgooglecontainers/cuda-vector-add:v0.1
+
+```
