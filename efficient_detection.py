@@ -7,6 +7,7 @@ import cv2
 import numpy as np
 import time
 import torch
+from torchvision import transforms
 from torchvision.ops import nms
 from typing import Union
 
@@ -53,17 +54,19 @@ regressBoxes = BBoxTransform()
 clipBoxes = ClipBoxes()
 
 
-def detect_objects(bgr_img):
+def detect_objects(rgb_img):
     t = time.time()
     # frame preprocessing
-    ori_imgs, framed_imgs, framed_metas = preprocess(bgr_img, max_size=input_size)
+    ori_imgs, framed_imgs, framed_metas = preprocess(rgb_img, max_size=input_size)
 
+    assert len(framed_imgs) == 1
+    x = torch.from_numpy(framed_imgs[0])
     if use_cuda:
-        x = torch.stack([torch.from_numpy(fi).cuda() for fi in framed_imgs], 0)
-    else:
-        x = torch.stack([torch.from_numpy(fi) for fi in framed_imgs], 0)
-
-    x = x.to(torch.float32).permute(0, 3, 1, 2)
+        x = x.cuda()
+    x = x.permute(2, 0, 1)
+    x = transforms.functional.normalize(x, mean=(255 * 0.485, 255 * 0.456, 255 * 0.406),
+                                        std=(255 * 0.229, 255 * 0.224, 255 * 0.225), inplace=True)
+    x = x.unsqueeze(0)
 
     features, regression, classification, anchors = model(x)
     out = postprocess(x,
@@ -125,9 +128,9 @@ def aspectaware_resize_padding(image, width, height, interpolation=None, means=N
     return canvas, new_w, new_h, old_w, old_h, padding_w, padding_h,
 
 
-def preprocess(*rgb_frame_from_video, max_size=512, mean=(0.485, 0.456, 0.406), std=(0.229, 0.224, 0.225)):
+def preprocess(*rgb_frame_from_video, max_size=512):  # , mean=(0.485, 0.456, 0.406), std=(0.229, 0.224, 0.225)):
     ori_imgs = rgb_frame_from_video
-    normalized_imgs = [(img / 255 - mean) / std for img in ori_imgs]
+    normalized_imgs = ori_imgs  # [(img / 255 - mean) / std for img in ori_imgs]
     imgs_meta = [aspectaware_resize_padding(img, max_size, max_size,
                                             means=None) for img in normalized_imgs]
     framed_imgs = [img_meta[0] for img_meta in imgs_meta]
