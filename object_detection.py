@@ -47,6 +47,7 @@ def process_camera():
     video_capture.start()
     try:
         while True:
+            t = time.time()
             ret, frame_index, full_img = video_capture.read()
             if not ret:
                 return is_canceled
@@ -165,6 +166,8 @@ def process_camera():
                 if time.time() - last_frame_index_time > 30:
                     print("no new frame received for 30 seconds")
                     return is_canceled
+            if args.verbose:
+                print("%.3fs" % (time.time()-t))
     except KeyboardInterrupt:
         is_canceled = True
     # video_capture.stop()  # we will kill anyway the process
@@ -201,6 +204,9 @@ if __name__ == '__main__':
     parser.add_argument("--detection-algorithm", choices=['mask-rcnn', 'efficient-det'],
                         default=os.environ.get('DETECTION', 'mask-rcnn'),
                         help='Object detection algorithm')
+
+    parser.add_argument("--verbose", action='store_true', default=str2bool(os.environ.get('VERBOSE', 'False')),
+                        help="print more information")
 
     args = parser.parse_args()
 
