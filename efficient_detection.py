@@ -20,7 +20,7 @@ use_float16 = True
 torch.backends.cudnn.fastest = True
 torch.backends.cudnn.benchmark = True
 
-COMPOUND_COEF = 4
+COMPOUND_COEF = 3
 CONFIDENCE = 0.2
 IOU_THRESHOLD = 0.2
 
