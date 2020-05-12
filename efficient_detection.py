@@ -54,19 +54,19 @@ regressBoxes = BBoxTransform()
 clipBoxes = ClipBoxes()
 
 
+def normalize_mean_std(x):
+    return transforms.functional.normalize(x,
+                                           mean=(255 * 0.485, 255 * 0.456, 255 * 0.406),
+                                           std=(255 * 0.229, 255 * 0.224, 255 * 0.225), inplace=True)
+
+
 def detect_objects(rgb_img):
     t = time.time()
     # frame preprocessing
     ori_imgs, framed_imgs, framed_metas = preprocess(rgb_img, max_size=input_size)
-
-    assert len(framed_imgs) == 1
-    x = torch.from_numpy(framed_imgs[0])
-    if use_cuda:
-        x = x.cuda()
-    x = x.permute(2, 0, 1)
-    x = transforms.functional.normalize(x, mean=(255 * 0.485, 255 * 0.456, 255 * 0.406),
-                                        std=(255 * 0.229, 255 * 0.224, 255 * 0.225), inplace=True)
-    x = x.unsqueeze(0)
+    device = torch.device('cuda' if use_cuda else 'cpu')
+    x = torch.stack([normalize_mean_std(torch.from_numpy(framed_imgs[0]).to(device=device).permute(2, 0, 1))
+                     for x in framed_imgs], 0)
 
     features, regression, classification, anchors = model(x)
     out = postprocess(x,
