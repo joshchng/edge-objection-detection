@@ -16,6 +16,7 @@ from efficientdet.utils import BBoxTransform, ClipBoxes
 
 torch.set_grad_enabled(False)
 use_cuda = torch.cuda.is_available()
+use_float16 = True
 torch.backends.cudnn.fastest = True
 torch.backends.cudnn.benchmark = True
 
@@ -48,6 +49,8 @@ model.eval()
 
 if use_cuda:
     model = model.cuda()
+if use_float16:
+    model = model.half()
 
 # Box
 regressBoxes = BBoxTransform()
@@ -65,8 +68,9 @@ def detect_objects(rgb_img):
     # frame preprocessing
     ori_imgs, framed_imgs, framed_metas = preprocess(rgb_img, max_size=input_size)
     device = torch.device('cuda' if use_cuda else 'cpu')
-    x = torch.stack([normalize_mean_std(torch.from_numpy(framed_imgs[0]).to(device=device).permute(2, 0, 1))
-                     for x in framed_imgs], 0)
+    x = torch.stack([normalize_mean_std(torch.from_numpy(framed_imgs[0])
+                                        .to(device=device, dtype=torch.float32 if not use_float16 else torch.float16)
+                                        .permute(2, 0, 1)) for x in framed_imgs], 0)
 
     features, regression, classification, anchors = model(x)
     out = postprocess(x,
