@@ -324,13 +324,13 @@
   },
   "BACH1": {
     "stream_url": "rtsp://admin:admin12345@192.168.213.11:554",
-    "diagonal_opening_angle": 85,
-    "width": 2688,
-    "height": 1520,
+    "diagonal_opening_angle": 60,
+    "width": 1920,
+    "height": 1080,
     "start_width": 0,
     "start_height": 500,
     "end_width": 1570,
-    "end_height": 1520,
+    "end_height": 1080,
     "calibration_xy_latlon_coords": [
       [[ 246, 983 ], [52.513628, 13.335800 ]],
       [[ 182, 853 ], [52.513547, 13.335846]],
