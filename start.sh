@@ -12,7 +12,7 @@ cd "$(dirname "$0")"
 export CUDA_VISIBLE_DEVICES="0"
 case $CAMERA in
 
-  # daigpu5
+  # GPU1
   H1)
     COMMAND="python object_detection.py --stream --production --camera-id $CAMERA --tracker"
     ;;
@@ -22,20 +22,13 @@ case $CAMERA in
   H1bicycle)
     COMMAND="python object_detection.py --stream --production --camera-id $CAMERA --bicycle --tracker"
     ;;
-
-
-  # daigpu4
-  A3 | A4 | EB1 )
-    COMMAND="python object_detection.py --stream --production --camera-id $CAMERA --tracker"
-    ;;
-  BHN1 | Alt1 | Alt2 )
-    export CUDA_VISIBLE_DEVICES="1"
+  A4)
     COMMAND="python object_detection.py --stream --production --camera-id $CAMERA --tracker"
     ;;
 
 
-  # edgepc
-  Bach2 | GS1 | GS2 )
+  # GPU2
+  A3 | EB1 | BHN1)
     export CUDA_VISIBLE_DEVICES="1"
     COMMAND="python object_detection.py --stream --production --camera-id $CAMERA --tracker"
     ;;
