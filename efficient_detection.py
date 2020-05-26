@@ -88,6 +88,9 @@ def detect_objects(rgb_img):
         score = float(output['scores'][j])
 
         if score > CONFIDENCE and label in CLASSES:
+            w, h = box[2] - box[0], box[3] - box[1]
+            if w < 2 or h < 2:
+                continue
             result.append([box[0], box[1], box[2], box[3], float(score), CLASSES.index(label)])
 
     return result
