@@ -8,6 +8,7 @@ WORKDIR /root/.cache/torch/checkpoints/
 RUN wget https://download.pytorch.org/models/maskrcnn_resnet50_fpn_coco-bf2d0c1e.pth
 RUN wget https://github.com/zylo117/Yet-Another-Efficient-Pytorch/releases/download/1.0/efficientdet-d4.pth
 RUN wget https://github.com/zylo117/Yet-Another-Efficient-Pytorch/releases/download/1.0/efficientdet-d3.pth
+RUN wget https://github.com/zylo117/Yet-Another-Efficient-Pytorch/releases/download/1.0/efficientdet-d2.pth
 
 COPY utils/ /app/utils/
 COPY *.py /app/
@@ -26,7 +27,7 @@ WORKDIR /app
 
 ENV PRODUCTION=true
 ENV STREAM=true
-ENV TRACKER=false
+ENV TRACKER=true
 ENV BICYCLE=false
 
 CMD ["python", "-u", "object_detection.py"]
