@@ -68,6 +68,7 @@ def process_camera():
 
                 if args.visualize:
                     draw_calbiration_points(sub_bgr_img, config, camera_pose)
+                    traffic_analyzer.visualize_img(sub_bgr_img)
 
                 object_detection_results = detect_objects(sub_rgb_img)
                 object_detection_results = merge_car_detections(object_detection_results)
@@ -253,6 +254,9 @@ if __name__ == '__main__':
 
     from utils.tracker.tracker_speed import SpeedTracker
     speed_tracker = SpeedTracker()
+
+    from utils.traffic_analyzer import TrafficAnalyzer
+    traffic_analyzer = TrafficAnalyzer(config, camera_pose)
 
     is_canceled_by_interrupt = process_camera()
     if is_canceled_by_interrupt:

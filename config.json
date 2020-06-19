@@ -68,7 +68,7 @@
     "utm_rotation": -1,
     "tracker_min_hits": 1,
     "tracker_max_age": 2,
-    "traffic_analyzer": [
+    "traffic_analyzers": [
       [[52.512957, 13.326932], [52.513040, 13.326916], [52.513067, 13.327372], [52.512989, 13.327395]]
     ]
   },
