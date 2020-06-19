@@ -19,6 +19,10 @@ from utils.misc import to_full_image_coord
 from utils.visualization import show_result_image, draw_object_detection_results, draw_tracker_results, \
     draw_calbiration_points
 
+
+import warnings
+warnings.simplefilter(action='ignore', category=FutureWarning)
+
 last_check = 0
 
 
@@ -95,6 +99,7 @@ def process_camera():
                 # t = time.time()
                 result = []
                 tracked_ids = []
+                result_for_analyzer = []
                 for r in object_detection_results:
                     sub_xy = r[:2]
                     xy = to_full_image_coord(sub_xy, config)
@@ -136,6 +141,9 @@ def process_camera():
                                         result.append([coord[0], coord[1], object_type,
                                                        tracked_id, orientation, speed,
                                                        future_lat, future_lon])
+                                        if object_type >= 2:
+                                            # not pedestrian and not bicycle
+                                            result_for_analyzer.append([coord[0], coord[1], x_speed, y_speed])
                                     else:
                                         result.append([coord[0], coord[1], object_type,
                                                        tracked_id, 0, 0, coord[0], coord[1]])
@@ -149,6 +157,10 @@ def process_camera():
 
                 if args.visualize:
                     show_result_image(sub_bgr_img)
+
+                if args.tracker:
+                    # traffic analyzer should run only if there is a speed tracker
+                    traffic_analyzer.analyze(result_for_analyzer)
 
                 tracking_history = {k: v for k, v in tracking_history.items() if k in tracked_ids}
                 if args.bicycle:
