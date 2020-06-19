@@ -72,7 +72,6 @@ def process_camera():
 
                 if args.visualize:
                     draw_calbiration_points(sub_bgr_img, config, camera_pose)
-                    traffic_analyzer.visualize_img(sub_bgr_img)
 
                 object_detection_results = detect_objects(sub_rgb_img)
                 object_detection_results = merge_car_detections(object_detection_results)
@@ -82,7 +81,8 @@ def process_camera():
                 if args.tracker:
                     tracker_results = tracker.track(object_detection_results)
                     if args.visualize:
-                        draw_tracker_results(sub_bgr_img, tracker_results, tracking_history)
+                        # draw_tracker_results(sub_bgr_img, tracker_results, tracking_history)
+                        pass
 
                     object_detection_results = []
                     for object_type, objects in tracker_results.items():
@@ -155,12 +155,14 @@ def process_camera():
                         # print('{"type":"Feature","properties":{},"geometry": {"type":"Point","coordinates": [%f,%f]}},'
                         #      % (coord[1], coord[0]))
 
-                if args.visualize:
-                    show_result_image(sub_bgr_img)
-
                 if args.tracker:
                     # traffic analyzer should run only if there is a speed tracker
-                    traffic_analyzer.analyze(result_for_analyzer)
+                    analyzer_results = traffic_analyzer.analyze(result_for_analyzer)
+                    if args.visualize:
+                        traffic_analyzer.visualize_img(sub_bgr_img, analyzer_results)
+
+                if args.visualize:
+                    show_result_image(sub_bgr_img)
 
                 tracking_history = {k: v for k, v in tracking_history.items() if k in tracked_ids}
                 if args.bicycle:
