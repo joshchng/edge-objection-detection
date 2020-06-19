@@ -34,6 +34,8 @@ class TrafficAnalyzer:
         # print(cv2.pointPolygonTest(np.array([[0, 0], [100, 0], [100, 100], [0, 100]], np.float32), (150, 50), False))
 
     def analyze(self, tracker_results):
+        final_results = []
+
         results = [[]] * len(self.analyzer_bboxes)
         for lat, lon, speed_x, speed_y in tracker_results:
             utm_point = self.camera_pose.to_utm_world_coord((lat, lon))[:2]
@@ -49,5 +51,9 @@ class TrafficAnalyzer:
                 speed = np.array(result).mean(0)  # average per x and y
                 x_speed, y_speed = speed[0], speed[1]
                 speed = np.sqrt(x_speed ** 2 + y_speed ** 2)
-            print(speed)
+            final_results.append(speed)
+
+        print(final_results)
+        return final_results
+
 
