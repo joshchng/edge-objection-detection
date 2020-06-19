@@ -28,7 +28,7 @@ class TrafficAnalyzer:
     def visualize_img(self, img):
         """Draw analyzer bounding boxes in the image space"""
         for image_bbox in self.analyzer_img_bboxes:
-            cv2.polylines(img, [image_bbox], True, (0, 255, 0), 2)
+            cv2.polylines(img, [image_bbox], True, (255, 0, 0), 3)
 
         # print(cv2.pointPolygonTest(np.array([[0, 0], [100, 0], [100, 100], [0, 100]], np.float32), (50, 50), False))
         # print(cv2.pointPolygonTest(np.array([[0, 0], [100, 0], [100, 100], [0, 100]], np.float32), (150, 50), False))
@@ -36,17 +36,18 @@ class TrafficAnalyzer:
     def analyze(self, tracker_results):
         final_results = []
 
-        results = [[]] * len(self.analyzer_bboxes)
+        results = [[] for _ in range(len(self.analyzer_bboxes))]
         for lat, lon, speed_x, speed_y in tracker_results:
             utm_point = self.camera_pose.to_utm_world_coord((lat, lon))[:2]
             for i, bbox in enumerate(self.analyzer_bboxes):
+                # print(i, bbox)
                 if cv2.pointPolygonTest(bbox, utm_point, False) > 0:
                     # the car is inside of the defined bounding box
                     results[i].append((speed_x, speed_y))
 
         # now average speed and report
         for result in results:
-            speed = 13.8889  # assuming 50km/h
+            speed = 40 * 1000/3600.0  # assuming 40km/h
             if len(result) > 0:
                 speed = np.array(result).mean(0)  # average per x and y
                 x_speed, y_speed = speed[0], speed[1]
