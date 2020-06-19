@@ -67,7 +67,10 @@
     "utm_dy": 1,
     "utm_rotation": -1,
     "tracker_min_hits": 1,
-    "tracker_max_age": 2
+    "tracker_max_age": 2,
+    "traffic_analyzer": [
+      [[52.512957, 13.326932], [52.513040, 13.326916], [52.513067, 13.327372], [52.512989, 13.327395]]
+    ]
   },
   "TEL1": {
     "stream_url": "rtsp://admin:Wsok!4321@172.31.30.20:554",
