@@ -25,13 +25,15 @@ class TrafficAnalyzer:
             self.analyzer_bboxes.append(np.array(utm_points, dtype=np.float32))
             self.analyzer_img_bboxes.append(np.array(img_points, dtype=np.int32))
 
-    def visualize_img(self, img):
+    def visualize_img(self, img, results=None):
         """Draw analyzer bounding boxes in the image space"""
         for image_bbox in self.analyzer_img_bboxes:
             cv2.polylines(img, [image_bbox], True, (255, 0, 0), 3)
 
-        # print(cv2.pointPolygonTest(np.array([[0, 0], [100, 0], [100, 100], [0, 100]], np.float32), (50, 50), False))
-        # print(cv2.pointPolygonTest(np.array([[0, 0], [100, 0], [100, 100], [0, 100]], np.float32), (150, 50), False))
+        if results is not None:
+            for img_bbox, speed in zip(self.analyzer_img_bboxes, results):
+                cv2.putText(img, '%.1f m/s' % speed, tuple(img_bbox[0, :].astype(np.int32)),
+                            cv2.FONT_HERSHEY_SIMPLEX, 1.2, [255, 0, 255], 3, cv2.LINE_AA)
 
     def analyze(self, tracker_results):
         final_results = []
