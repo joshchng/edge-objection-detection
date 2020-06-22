@@ -160,12 +160,7 @@ def process_camera():
                     analyzer_results = traffic_analyzer.analyze(result_for_analyzer)
                     if args.visualize:
                         traffic_analyzer.visualize_img(sub_bgr_img, analyzer_results)
-                    if args.production:
-                        producer.send("traffic_analyzer",
-                                      bytes(json.dumps({
-                                          'camera_id': args.camera_id,
-                                          'result': analyzer_results
-                                      }), 'utf8'))
+                    traffic_analyzer.average_and_produce(analyzer_results, producer)
 
                 if args.visualize:
                     show_result_image(sub_bgr_img)
@@ -276,7 +271,7 @@ if __name__ == '__main__':
     speed_tracker = SpeedTracker()
 
     from utils.traffic_analyzer import TrafficAnalyzer
-    traffic_analyzer = TrafficAnalyzer(config, camera_pose)
+    traffic_analyzer = TrafficAnalyzer(args.camera_id, config, camera_pose)
 
     is_canceled_by_interrupt = process_camera()
     if is_canceled_by_interrupt:

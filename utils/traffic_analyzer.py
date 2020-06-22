@@ -1,3 +1,4 @@
+import json
 import cv2
 import numpy as np
 from .misc import to_sub_image_coord
@@ -5,10 +6,12 @@ from .misc import to_sub_image_coord
 
 class TrafficAnalyzer:
 
-    def __init__(self, config, camera_pose):
+    def __init__(self, camera_id, config, camera_pose):
+        self.camera_id = camera_id
         self.config = config
         self.camera_pose = camera_pose
 
+        self.result_history = []
         self.analyzer_bboxes = []
         self.analyzer_img_bboxes = []
 
@@ -58,5 +61,21 @@ class TrafficAnalyzer:
             final_results.append(speed)
 
         return final_results
+
+    def average_and_produce(self, analyzer_results, producer=None):
+        result_count = 10
+        if len(self.result_history) < result_count:
+            self.result_history.append(analyzer_results)
+
+        if len(self.result_history) >= result_count:
+            mean_result = list(np.array(self.result_history).mean(0))
+            self.result_history = []
+
+            producer.send("traffic_analyzer",
+                          bytes(json.dumps({
+                              'camera_id': self.camera_id,
+                              'result': mean_result
+                          }), 'utf8'))
+
 
 
