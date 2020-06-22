@@ -160,6 +160,12 @@ def process_camera():
                     analyzer_results = traffic_analyzer.analyze(result_for_analyzer)
                     if args.visualize:
                         traffic_analyzer.visualize_img(sub_bgr_img, analyzer_results)
+                    if args.production:
+                        producer.send("traffic_analyzer",
+                                      bytes(json.dumps({
+                                          'camera_id': args.camera_id,
+                                          'result': analyzer_results
+                                      }), 'utf8'))
 
                 if args.visualize:
                     show_result_image(sub_bgr_img)

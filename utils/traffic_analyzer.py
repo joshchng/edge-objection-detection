@@ -57,7 +57,6 @@ class TrafficAnalyzer:
                 speed = np.sqrt(x_speed ** 2 + y_speed ** 2)
             final_results.append(speed)
 
-        print(final_results)
         return final_results
 
 
