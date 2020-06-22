@@ -12,18 +12,19 @@ class TrafficAnalyzer:
         self.analyzer_bboxes = []
         self.analyzer_img_bboxes = []
 
-        for analyzer_points in config['traffic_analyzers']:
-            utm_points = []
-            img_points = []
-            for latlon_point in analyzer_points:
-                utm_point = camera_pose.to_utm_world_coord(latlon_point)
-                utm_points.append(utm_point[:2])  # ignore last 0
+        if 'traffic_analyzers' in config:
+            for analyzer_points in config['traffic_analyzers']:
+                utm_points = []
+                img_points = []
+                for latlon_point in analyzer_points:
+                    utm_point = camera_pose.to_utm_world_coord(latlon_point)
+                    utm_points.append(utm_point[:2])  # ignore last 0
 
-                img_point = camera_pose.project_world_to_image_coordinate_vec([utm_point])[0]
-                img_points.append(to_sub_image_coord(img_point, config))
+                    img_point = camera_pose.project_world_to_image_coordinate_vec([utm_point])[0]
+                    img_points.append(to_sub_image_coord(img_point, config))
 
-            self.analyzer_bboxes.append(np.array(utm_points, dtype=np.float32))
-            self.analyzer_img_bboxes.append(np.array(img_points, dtype=np.int32))
+                self.analyzer_bboxes.append(np.array(utm_points, dtype=np.float32))
+                self.analyzer_img_bboxes.append(np.array(img_points, dtype=np.int32))
 
     def visualize_img(self, img, results=None):
         """Draw analyzer bounding boxes in the image space"""
