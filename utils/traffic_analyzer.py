@@ -74,10 +74,11 @@ class TrafficAnalyzer:
             mean_result = list(np.array(self.result_history).mean(0))
             self.result_history = []
 
-            topic_name = 'TrafficVelocityAnalyzer%s.velocities' % self.config['device_id']
+            topic_name = 'TrafficVelocityAnalyzer'
             for idx, speed in enumerate(mean_result):
                 producer.send(topic_name,
                               bytes(json.dumps({
+                                  'camera_id': self.config['device_id'],
                                   'roi': '%i' % idx,
                                   'velocity': speed
                               }), 'utf8'))
