@@ -79,7 +79,7 @@ class TrafficAnalyzer:
                 producer.send(topic_name,
                               bytes(json.dumps({
                                   'camera_id': self.config['device_id'],
-                                  'roi': '%i' % idx,
+                                  'roi': 'roi-%i' % idx,
                                   'velocity': speed
                               }), 'utf8'))
 
