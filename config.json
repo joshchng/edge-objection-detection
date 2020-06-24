@@ -46,6 +46,7 @@
     "tracker_max_age": 1
   },
   "H2": {
+    "device_id": "867be4cb-c171-459a-9420-1c41b77b79b6",
     "video_url": "videos/h2_190905_145933.mkv",
     "stream_url": "rtsp://admin:admin12345@130.149.98.39:554",
     "diagonal_opening_angle": 80,

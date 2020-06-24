@@ -63,6 +63,9 @@ class TrafficAnalyzer:
         return final_results
 
     def average_and_produce(self, analyzer_results, producer=None):
+        if len(self.analyzer_bboxes) == 0:
+            return
+
         result_count = 10
         if len(self.result_history) < result_count:
             self.result_history.append(analyzer_results)
@@ -71,11 +74,13 @@ class TrafficAnalyzer:
             mean_result = list(np.array(self.result_history).mean(0))
             self.result_history = []
 
-            producer.send("traffic_analyzer",
-                          bytes(json.dumps({
-                              'camera_id': self.camera_id,
-                              'result': mean_result
-                          }), 'utf8'))
+            topic_name = 'TrafficAnalyzer%s.velocity' % self.config['device_id']
+            for idx, speed in enumerate(mean_result):
+                producer.send(topic_name,
+                              bytes(json.dumps({
+                                  'roi': '%i' % idx,
+                                  'velocity': speed
+                              }), 'utf8'))
 
 
 
