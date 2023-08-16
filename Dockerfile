@@ -18,7 +18,7 @@ COPY start.sh /app/
 
 # copy efficient-det code
 RUN mkdir /app/yet-another-efficient-det/
-COPY yet-another-efficient-det/backbone.py /app/yet-another-efficient-det/
+COPY yet-another-efficient-det/backbone.py /app/yet-another-efficient-det/  # on fail: git submodule init & update?
 ADD yet-another-efficient-det/efficientdet /app/yet-another-efficient-det/efficientdet
 ADD yet-another-efficient-det/efficientnet /app/yet-another-efficient-det/efficientnet
 # RUN mkdir /app/videos/
