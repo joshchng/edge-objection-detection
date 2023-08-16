@@ -328,7 +328,7 @@
     "tracker_max_age": 1
   },
   "BACH1": {
-    "stream_url": "rtsp://admin:admin12345@192.168.213.11:554",
+    "stream_url": "rtsp://admin:admin12345@192.168.213.131:554",
     "diagonal_opening_angle": 60,
     "width": 1920,
     "height": 1080,
@@ -350,7 +350,7 @@
     "tracker_max_age": 1
   },
   "BACH2": {
-    "stream_url": "rtsp://admin:admin12345@192.168.213.12:554",
+    "stream_url": "rtsp://admin:admin12345@192.168.213.123:554",
     "diagonal_opening_angle": 60,
     "width": 1920,
     "height": 1080,
