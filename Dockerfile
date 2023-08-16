@@ -14,6 +14,7 @@ COPY utils/ /app/utils/
 COPY *.py /app/
 COPY *.json /app/
 COPY *.sh /app/
+COPY start.sh /app/
 
 # copy efficient-det code
 RUN mkdir /app/yet-another-efficient-det/
