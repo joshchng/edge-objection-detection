@@ -503,7 +503,7 @@
     "tracker_max_age": 1
   },
   "HJA1": {
-    "stream_url": "rtsp://admin:admin12345@192.168.213.15:554",
+    "stream_url": "rtsp://admin:admin12345@192.168.213.160:554",
     "diagonal_opening_angle": 60,
     "width": 1920,
     "height": 1080,
@@ -526,7 +526,7 @@
     "tracker_max_age": 1
   },
   "HJA2": {
-    "stream_url": "rtsp://admin:admin12345@192.168.213.16:554",
+    "stream_url": "rtsp://admin:admin12345@192.168.213.114:554",
     "diagonal_opening_angle": 58,
     "width": 1920,
     "height": 1080,
