@@ -1,7 +1,13 @@
-FROM nvcr.io/nvidia/pytorch:19.09-py3
+FROM nvcr.io/nvidia/pytorch:20.12-py3
 
 RUN pip install utm opencv-python kafka-python filterpy
 RUN mkdir /app/ && mkdir -p /root/.cache/torch/checkpoints/
+
+# set timezone, otherwise install will hang in follow. install! (tzdata dependency)
+ENV TZ=Europe/Berlin
+RUN ln -snf /usr/share/zoneinfo/$TZ /etc/localtime && echo $TZ > /etc/timezone
+# install missing cv2 deps. 'ImportError: libGL.so.1'
+RUN apt-get update && apt-get install ffmpeg libsm6 libxext6 -y 
 
 WORKDIR /root/.cache/torch/checkpoints/
 
