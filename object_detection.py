@@ -252,12 +252,19 @@ if __name__ == '__main__':
         print("unknown detection algorithm:", args.detection_algorithm)
         sys.exit(1)
 
-    if args.production:
-        print("Kafka bootstrap server '%s:%i'" % (args.bootstrap_server_ip, args.bootstrap_server_port))
-        brokers = '%s:%i' % (args.bootstrap_server_ip, args.bootstrap_server_port)
+    # check connetion / connect
+    print("Kafka bootstrap server '%s:%i'" % (args.bootstrap_server_ip, args.bootstrap_server_port))
+    brokers = '%s:%i' % (args.bootstrap_server_ip, args.bootstrap_server_port)
+    try:
         producer = KafkaProducer(bootstrap_servers=brokers)
-    else:
-        producer = None
+    except Exception as e:
+        log.error("Could not connect to Kafka broker!")
+        log.exception(e)
+        if args.production:
+            raise
+    if not args.production:
+        producer = None  # to not send messages
+    
     if args.bicycle:
         assert args.camera_id == 'H1bicycle'
         bicycle_detection_publisher = BicycleDetectionPublisher(producer)
