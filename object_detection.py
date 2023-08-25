@@ -230,7 +230,6 @@ if __name__ == '__main__':
     parser.add_argument("--compression", choices=['gzip', 'lz4', 'snappy', 'None'], 
                         default=os.environ.get('COMPRESSION', 'gzip'),
                         help="compression method used in KafkaProducer")
-
     args = parser.parse_args()
 
     _configs = json.load(open(os.path.join(os.path.dirname(__file__), 'config.json')))
@@ -259,7 +258,7 @@ if __name__ == '__main__':
     print("Kafka bootstrap server '%s:%i'" % (args.bootstrap_server_ip, args.bootstrap_server_port))
     brokers = '%s:%i' % (args.bootstrap_server_ip, args.bootstrap_server_port)
     try:
-        producer = KafkaProducer(bootstrap_servers=brokers), 
+        producer = KafkaProducer(bootstrap_servers=brokers,
                                  compression_type=args.compression if args.compression != 'None' else None)
     except Exception as e:
         log.error("Could not connect to Kafka broker!")
