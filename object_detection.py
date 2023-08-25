@@ -3,6 +3,7 @@
 import os
 import sys
 import json
+import logging
 import time
 import argparse
 import cv2
@@ -22,6 +23,9 @@ from utils.visualization import show_result_image, draw_object_detection_results
 
 import warnings
 warnings.simplefilter(action='ignore', category=FutureWarning)
+
+
+log = logging.getLogger(__name__)
 
 last_check = 0
 
