@@ -1,5 +1,6 @@
 #FROM nvcr.io/nvidia/pytorch:19.09-py3
-FROM nvcr.io/nvidia/pytorch:20.12-py3
+#FROM nvcr.io/nvidia/pytorch:20.12-py3 # same error for 3080!
+FROM nvcr.io/nvidia/pytorch:21.05-py3
 
 # added specific version scikit-learn==0.21.2 because of api-change
 RUN pip install utm opencv-python kafka-python filterpy scikit-learn==0.21.2
