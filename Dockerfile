@@ -3,7 +3,7 @@
 FROM nvcr.io/nvidia/pytorch:21.05-py3
 
 # added specific version scikit-learn==0.21.2 because of api-change, cv2=4.6.x because of a 1 year old bug?
-RUN pip install utm opencv-python==4.6.0.66 kafka-python filterpy scikit-learn==0.21.2
+RUN pip install utm opencv-python==4.5.5.64 kafka-python filterpy scikit-learn==0.21.2
 # added additional cach dir (different path in this pytorch version)
 RUN mkdir /app/ && mkdir -p /root/.cache/torch/checkpoints/ && mkdir -p /root/.cache/torch/hub/checkpoints/
 
