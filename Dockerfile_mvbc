@@ -1,0 +1,64 @@
+###
+# Merge of edge_object_detection Dockerfile (version 2023-09-20 in analyer branch)
+# and the example Dockerfile provided by MatrixVision (with some additional modifications by me) from:
+#   https://www.matrix-vision.com/manuals/mvBlueCOUGAR-X/UseCases_section_mvBC_in_docker.html
+###
+
+FROM nvcr.io/nvidia/pytorch:21.05-py3
+
+ENV LC_ALL C
+ENV DEBIAN_FRONTEND noninteractive
+ENV TERM linux
+ENV MVIMPACT_ACQUIRE_DIR /opt/mvIMPACT_Acquire
+ENV MVIMPACT_ACQUIRE_DATA_DIR /opt/mvIMPACT_Acquire/data
+ENV GENICAM_GENTL64_PATH /opt/mvIMPACT_Acquire/lib/x86_64
+ENV GENICAM_ROOT /opt/mvIMPACT_Acquire/runtime
+ENV container docker
+ENV TZ=Europe/Berlin
+
+RUN ln -snf /usr/share/zoneinfo/$TZ /etc/localtime && echo $TZ > /etc/timezone
+
+RUN pip install utm opencv-python==4.5.5.64 kafka-python filterpy scikit-learn==0.21.2
+RUN mkdir /app/ && mkdir -p /root/.cache/torch/checkpoints/ && mkdir -p /root/.cache/torch/hub/checkpoints/
+
+RUN apt-get update && apt-get install -y ffmpeg libsm6 libxext6 build-essential iproute2 python3 python3-dev
+
+WORKDIR /root/.cache/torch/checkpoints/
+RUN wget https://download.pytorch.org/models/maskrcnn_resnet50_fpn_coco-bf2d0c1e.pth 
+
+WORKDIR /root/.cache/torch/hub/checkpoints/
+RUN ln -s ../../checkpoints/maskrcnn_resnet50_fpn_coco-bf2d0c1e.pth maskrcnn_resnet50_fpn_coco-bf2d0c1e.pth
+
+COPY utils/ /app/utils/
+COPY *.py /app/
+COPY *.json /app/
+COPY *.sh /app/
+COPY start.sh /app/
+
+RUN mkdir /app/yet-another-efficient-det/
+COPY yet-another-efficient-det/backbone.py /app/yet-another-efficient-det/
+
+ADD Yet-Another-EfficientDet-Pytorch/efficientdet /app/yet-another-efficient-det/efficientdet
+ADD Yet-Another-EfficientDet-Pytorch/efficientnet /app/yet-another-efficient-det/efficientnet
+# RUN mkdir /app/videos/
+# COPY videos/h2_190905_145933.mkv /app/videos/
+
+WORKDIR .
+
+COPY mvIMPACT_Acquire /var/lib/mvIMPACT_Acquire
+RUN cd /var/lib/mvIMPACT_Acquire && \
+    ./install_mvGenTL_Acquire.sh -u --only_gev
+RUN cd /opt/mvIMPACT_Acquire/LanguageBindings/Python && \
+    python3 setup.py build
+
+WORKDIR /app
+
+ENV PRODUCTION=true
+ENV STREAM=true
+ENV TRACKER=true
+ENV BICYCLE=false
+
+CMD ["/bin/bash"]
+#CMD ["python", "-u", "object_detection.py"]
+
+
