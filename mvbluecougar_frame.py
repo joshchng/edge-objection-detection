@@ -11,6 +11,7 @@ from PIL import Image
 import numpy
 import logging
 import time
+import pickle
 
 
 # copied from exampleHelper:
@@ -143,6 +144,9 @@ if __name__ == '__main__':
                         img = Image.fromarray(arr)
                     else:
                         img = Image.fromarray(arr, 'RGBA' if channelCount > 3 else 'RGB')
+                    if i >= framesToCapture - 5:
+                        with open("%s.pkl" % time.time(), 'wb') as fn:
+                            pickle.dump(arr, fn)
                     
                 if pPreviousRequest != None:
                     pPreviousRequest.unlock()
