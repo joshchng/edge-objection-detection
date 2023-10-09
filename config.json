@@ -661,5 +661,54 @@
     "utm_rotation": 0,
     "tracker_min_hits": 0,
     "tracker_max_age": 1
+  },
+  "FSN1": {
+    "comment": "mvBlueCOUGAR-X109bC-POEI GX418242, southern, facing east",
+    "device_id": "GX418239",
+    "stream_url": "NOT AN RTSP STREAM, INSTEAD..",
+    "diagonal_opening_angle": 65.9,
+    "width": 4096,
+    "height": 2176,
+    "start_width": 0,
+    "start_height": 550,
+    "end_width": 4096,
+    "end_height": 2176,
+    "calibration_xy_latlon_coords": [
+        [[ 603, 1429], [52.503079, 13.327300]],
+        [[1030, 1051], [52.503165, 13.327422]],
+        [[1554,  924], [52.503196, 13.327553]],
+        [[2889,  904], [52.503112, 13.327762]],
+        [[3315,  962], [52.503052, 13.327737]],
+        [[2636, 1745], [52.502975, 13.327371]],
+        [[2080, 2018], [52.502974, 13.327312]]
+    ],
+    "utm_dx": 0,
+    "utm_dy": 0,
+    "utm_rotation": 0,
+    "tracker_min_hits": 0,
+    "tracker_max_age": 1
+  },
+  "FSN2": {
+    "comment": "mvBlueCOUGAR-X109bC-POEI GX418242, southern, facing east",
+    "stream_url": "NOT AN RTSP STREAM, INSTEAD..",
+    "device_id": "GX418242",
+    "diagonal_opening_angle": 75,
+    "width": 4096,
+    "height": 2176,
+    "start_width": 0,
+    "start_height": 0,
+    "end_width": 3500,
+    "end_height": 2176,
+    "calibration_xy_latlon_coords": [
+        [[1393,   76], [52.502994, 13.327730]],
+        [[2101,  654], [52.502899, 13.327727]],
+        [[3158, 1960], [52.502805, 13.327505]],
+        [[ 664, 1711], [52.502905, 13.327302]]
+    ],
+    "utm_dx": 0,
+    "utm_dy": 0,
+    "utm_rotation": 0,
+    "tracker_min_hits": 0,
+    "tracker_max_age": 1
   }
 }
