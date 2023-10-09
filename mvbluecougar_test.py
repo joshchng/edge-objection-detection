@@ -1,4 +1,8 @@
 """based on MV's /apps/Python/ContinuousStorage python script.
+
+TODO refactor to be called as library
+TODO include into object_detection.py
+
 """
 
 import sys
