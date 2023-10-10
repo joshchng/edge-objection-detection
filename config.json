@@ -712,7 +712,7 @@
     "tracker_max_age": 1
   },
   "TEST": {
-    "video_url": "test/h2.mkv",
+    "video_url": "tests/h2.mkv",
     "stream_url": "",
     "comment": "For testing with a video only, data/calib from 'H2'!",
     "diagonal_opening_angle": 80,
