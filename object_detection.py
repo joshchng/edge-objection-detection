@@ -57,12 +57,12 @@ def process_camera():
         while True:
             t = time.time()
             ret, frame_index, full_img = video_capture.read()
-            if not ret:
-                return is_canceled
-            if full_img is None:
-                return is_canceled
+            if (not ret) or (full_img is None):
+                print("No frame / source exhausted")
+                break
             if full_img.shape[:2] != (config['height'], config['width']):
-                return is_canceled
+                print("invalid/unexpected resolution")
+                break
 
             if frame_index > last_frame_index:
                 # if frame_index - last_frame_index > 1:
@@ -185,12 +185,14 @@ def process_camera():
             else:
                 if time.time() - last_frame_index_time > 30:
                     print("no new frame received for 30 seconds")
-                    return is_canceled
+                    break
             if args.verbose:
                 print("%.3fs" % (time.time()-t))
     except KeyboardInterrupt:
         is_canceled = True
+    
     # video_capture.stop()  # we will kill anyway the process
+    print("Process 'finished' after", frame_index, "frames.")
     return is_canceled
 
 
@@ -257,6 +259,8 @@ if __name__ == '__main__':
     # check connetion / connect
     print("Kafka bootstrap server '%s:%i'" % (args.bootstrap_server_ip, args.bootstrap_server_port))
     brokers = '%s:%i' % (args.bootstrap_server_ip, args.bootstrap_server_port)
+    print("  targeted topic:", "%s_object_detection" % args.camera_id)
+    print("PRODUCTION:", args.production)
     try:
         producer = KafkaProducer(bootstrap_servers=brokers,
                                  compression_type=args.compression if args.compression != 'None' else None)
