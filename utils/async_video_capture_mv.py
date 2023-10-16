@@ -1,0 +1,189 @@
+"""Grab the camera images in a asynchronous manner; version for MV camera models."""
+
+import ctypes
+import logging
+import pickle
+import sys
+import threading
+import time
+
+import cv2
+import numpy
+#from PIL import Image
+
+sys.path.append('/opt/mvIMPACT_Acquire/LanguageBindings/Python/Output/lib.linux-x86_64-3.8/')
+from mvIMPACT import acquire
+from mvIMPACT.Common import exampleHelper
+
+
+#############################################
+# copied from mvIMPACT_acquire exampleHelper:
+#############################################
+
+# Start the acquisition manually if this was requested(this is to prepare the driver for data capture and tell the device to 
+def manuallyStartAcquisitionIfNeeded(pDev, fi):
+    if pDev.acquisitionStartStopBehaviour.read() == acquire.assbUser:
+        result = fi.acquisitionStart()
+        if result != acquire.DMR_NO_ERROR:
+            logging.warning("'FunctionInterface.acquisitionStart' returned with an unexpected result: " + str(result) + "(" + ImpactAcquireException.getErrorCodeAsString(result) + ")")
+
+# Stop the acquisition manually if this was requested
+def manuallyStopAcquisitionIfNeeded(pDev, fi):
+    if pDev.acquisitionStartStopBehaviour.read() == acquire.assbUser:
+        result = fi.acquisitionStop()
+        if result != acquire.DMR_NO_ERROR:
+            logging.warning("'FunctionInterface.acquisitionStop' returned with an unexpected result: " + str(result) + "(" + ImpactAcquireException.getErrorCodeAsString(result) + ")")
+           
+def supportsValue(prop, value):
+    if prop.hasDict:
+        validValues = []
+        prop.getTranslationDictValues(validValues)
+        return value in validValues
+    if prop.hasMinValue and prop.getMinValue() > value:
+        return False
+    if prop.hasMaxValue and prop.getMaxValue() < value:
+        return False
+    return True
+            
+def conditionalSetProperty(prop, value, boSilent=False):
+    if prop.isValid and prop.isWriteable and supportsValue(prop, value):
+        prop.write(value)
+        if boSilent == False:
+            logging.info("Property '" + prop.name() + "' set to '" + prop.readS() + "'.")
+
+#######################################################
+# end of mvIMPACT_acquire exampleHelper copied methods.
+#######################################################
+
+
+class MVSyncVideoCapture:
+    """Normal video capture but with the same methods as the ASyncVideoCapture."""
+
+    def __init__(self, device_id):
+        self.device_id = device_id
+        
+        self.devMgr = acquire.DeviceManager()  # used in find_camera, start, read
+        
+        self.pDev = self.find_camera(device_id)  # used in start, read
+        
+        self.started = False
+        self.frame_index = -1
+        
+        self.fi = None  # used in start/read
+        self.statistics = None  # used in start/read
+        self.pPreviousRequest = None  # used in start/read
+
+
+    def find_camera(device_id):
+        """Search for camera with given device_id.
+        requires device manager to be present (and same throughout interaction)
+        """
+        assert self.devMgr is not None
+        
+        # iterate over devices to find camera with given ID
+        for i in range(self.devMgr.deviceCount()):
+            pDev = self.devMgr.getDevice(i)
+            if device_id == str(pDev.serial.read()):
+                logging.warning('Found mvCamera with matching serial', device_id)
+                logging.info('>> %s %s %s' % (pDev.serial.read(), pDev.product.read(), pDev.family.read()))
+                return pDev
+        
+        logging.error('No device found matching device_id: %s' % device_id)
+        return None
+    
+    
+    def start(self):
+        """Initializes the video capture."""
+        
+        if self.started:
+            print('[!] Asynchronous like video capturing has already been started.')
+            return None # vs exception.. #raise RuntimeError()  # ?
+
+        assert self.devMgr is not None
+        assert self.pDev is not None
+        
+        self.started = True
+        
+        # set inteface and start behavior ('user')
+        if self.pDev.interfaceLayout.isValid:
+            conditionalSetProperty(pDev.interfaceLayout, acquire.dilGenICam, True)
+        if self.pDev.acquisitionStartStopBehaviour.isValid:
+            conditionalSetProperty(pDev.acquisitionStartStopBehaviour, acquire.assbUser, True)
+
+        # open device for capture
+        self.pDev.open()
+        self.fi = acquire.FunctionInterface(pDev)
+        self.statistics = acquire.Statistics(pDev)
+        
+        # (sic) maybe to flush out pre-buffered frames?
+        while fi.imageRequestSingle() == acquire.DMR_NO_ERROR:  
+            print("Buffer queued")
+            time.sleep(0.010)
+        self.pPreviousRequest = None
+        
+        manuallyStartAcquisitionIfNeeded(pDev, fi)
+        
+        self.frame_index = -1
+        
+        return self
+        
+
+    def read(self):
+        """ASyncVideoCapture.update()"""
+        
+        success, frame_index_number, frame = False, self.frame_index, None
+        
+        #grabbed, frame = self.video_capture.read()
+        #if grabbed:
+        #    self.frame_index += 1
+        #return success, frame_index_number, current_frame_image_content (in BGR?)
+        
+        requestNr = fi.imageRequestWaitFor(100000)  # TODO check if really in uSecs (micro seconds)?
+        if not fi.isRequestNrValid(requestNr):
+            print("imageRequestWaitFor failed (" + str(requestNr) + ", " + acquire.ImpactAcquireException.getErrorCodeAsString(requestNr) + ")")
+        
+        pRequest = fi.getRequest(requestNr)
+        if pRequest.isOK:
+
+            cbuf = (ctypes.c_char * pRequest.imageSize.read()).from_address(int(pRequest.imageData.read()))
+            channelType = numpy.uint16 if pRequest.imageChannelBitDepth.read() > 8 else numpy.uint8
+            # TODO use 'frombuffer' instead?
+            arr = numpy.fromstring(cbuf, dtype=channelType)
+            h, w, c = pRequest.imageHeight.read(), pRequest.imageWidth.read(), pRequest.imageChannelCount.read()
+            
+            # should be: RGBx888Packed 4096x2176 but we get 4 channels (RGBA? where A==0 everywhere!)
+            #logging.warning('got %s bytes. (== RGBx888Packed 4096x2176 ?)' % len(arr))
+            #logging.warning('  4096x2176x3=%s x4=%s' % (4096 * 2176 * 3, 4096 * 2176 * 4))
+            
+            if len(arr) == h * w * (c + 1):  # current situation: we get a 4th channel with all 0s! (> bug!)
+                arr.shape = h, w, c + 1
+                channelCount = 4  # update value for later ref..
+            elif len(arr) == h * w * c:
+                arr.shape = h, w, c
+            
+            frame = arr[:,:,:3]  # just drop 4th ('A') channel for now
+            # TODO check if we need to do BGR2RGB or even RGB2BGR 'conversion' [::-1]
+            
+            self.frame_index += 1
+            success = True
+            frame_index_number = self.frame_index
+        
+        if self.pPreviousRequest != None:
+            self.pPreviousRequest.unlock()
+        self.pPreviousRequest = pRequest
+        self.fi.imageRequestSingle()
+        
+        return success, frame_index_number, frame  # (in BGR?)
+            
+    def update(self):
+        """ASyncVideoCapture.update() like method."""
+        pass
+
+    def stop(self):
+        """Mocks ASyncVideoCapture.stop() like method."""
+        manuallyStopAcquisitionIfNeeded(pDev, fi)
+        self.pDev = None
+        self.fi = None
+        self.statistics = None
+    
+    
