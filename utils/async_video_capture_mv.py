@@ -74,7 +74,7 @@ class MVSyncVideoCapture:
         self.pPreviousRequest = None  # used in start/read
 
 
-    def find_camera(device_id):
+    def find_camera(self, device_id):
         """Search for camera with given device_id.
         requires device manager to be present (and same throughout interaction)
         """
@@ -84,7 +84,7 @@ class MVSyncVideoCapture:
         for i in range(self.devMgr.deviceCount()):
             pDev = self.devMgr.getDevice(i)
             if device_id == str(pDev.serial.read()):
-                logging.warning('Found mvCamera with matching serial', device_id)
+                logging.warning('Found mvCamera with matching serial %s' % device_id)
                 logging.info('>> %s %s %s' % (pDev.serial.read(), pDev.product.read(), pDev.family.read()))
                 return pDev
         
@@ -106,22 +106,22 @@ class MVSyncVideoCapture:
         
         # set inteface and start behavior ('user')
         if self.pDev.interfaceLayout.isValid:
-            conditionalSetProperty(pDev.interfaceLayout, acquire.dilGenICam, True)
+            conditionalSetProperty(self.pDev.interfaceLayout, acquire.dilGenICam, True)
         if self.pDev.acquisitionStartStopBehaviour.isValid:
-            conditionalSetProperty(pDev.acquisitionStartStopBehaviour, acquire.assbUser, True)
+            conditionalSetProperty(self.pDev.acquisitionStartStopBehaviour, acquire.assbUser, True)
 
         # open device for capture
         self.pDev.open()
-        self.fi = acquire.FunctionInterface(pDev)
-        self.statistics = acquire.Statistics(pDev)
+        self.fi = acquire.FunctionInterface(self.pDev)
+        self.statistics = acquire.Statistics(self.pDev)
         
         # (sic) maybe to flush out pre-buffered frames?
-        while fi.imageRequestSingle() == acquire.DMR_NO_ERROR:  
+        while self.fi.imageRequestSingle() == acquire.DMR_NO_ERROR:  
             print("Buffer queued")
             time.sleep(0.010)
         self.pPreviousRequest = None
         
-        manuallyStartAcquisitionIfNeeded(pDev, fi)
+        manuallyStartAcquisitionIfNeeded(self.pDev, self.fi)
         
         self.frame_index = -1
         
@@ -138,11 +138,11 @@ class MVSyncVideoCapture:
         #    self.frame_index += 1
         #return success, frame_index_number, current_frame_image_content (in BGR?)
         
-        requestNr = fi.imageRequestWaitFor(100000)  # TODO check if really in uSecs (micro seconds)?
-        if not fi.isRequestNrValid(requestNr):
+        requestNr = self.fi.imageRequestWaitFor(100000)  # TODO check if really in uSecs (micro seconds)?
+        if not self.fi.isRequestNrValid(requestNr):
             print("imageRequestWaitFor failed (" + str(requestNr) + ", " + acquire.ImpactAcquireException.getErrorCodeAsString(requestNr) + ")")
         
-        pRequest = fi.getRequest(requestNr)
+        pRequest = self.fi.getRequest(requestNr)
         if pRequest.isOK:
 
             cbuf = (ctypes.c_char * pRequest.imageSize.read()).from_address(int(pRequest.imageData.read()))
@@ -181,9 +181,24 @@ class MVSyncVideoCapture:
 
     def stop(self):
         """Mocks ASyncVideoCapture.stop() like method."""
-        manuallyStopAcquisitionIfNeeded(pDev, fi)
+        manuallyStopAcquisitionIfNeeded(self.pDev, self.fi)
         self.pDev = None
         self.fi = None
         self.statistics = None
+        self.started = 0
+    
+
+if __name__ == '__main__':
+    # testing code to run from console directly
+    cam_id = 'GX046546'
+    cap = MVSyncVideoCapture(cam_id)
+    ret = cap.start()
+    if ret:
+        succ, fidx, frame = cap.read()
+        print(succ, fidx)
+        print(frame.min(), frame.mean(), frame.max())
+    else:
+        print('error..')
+    
     
     
