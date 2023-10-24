@@ -2,16 +2,17 @@
 #FROM nvcr.io/nvidia/pytorch:20.12-py3 # same error for 3080!
 FROM nvcr.io/nvidia/pytorch:21.05-py3
 
+# set timezone, otherwise install will hang in following install! (tzdata dependency)
+ENV TZ=Europe/Berlin
+RUN ln -snf /usr/share/zoneinfo/$TZ /etc/localtime && echo $TZ > /etc/timezone
+
 # added specific version scikit-learn==0.21.2 because of api-change, cv2=4.6.x because of a 1 year old bug?
 RUN pip install utm opencv-python==4.5.5.64 kafka-python filterpy scikit-learn==0.21.2
 # added additional cach dir (different path in this pytorch version)
 RUN mkdir /app/ && mkdir -p /root/.cache/torch/checkpoints/ && mkdir -p /root/.cache/torch/hub/checkpoints/
 
-# set timezone, otherwise install will hang in follow. install! (tzdata dependency)
-ENV TZ=Europe/Berlin
-RUN ln -snf /usr/share/zoneinfo/$TZ /etc/localtime && echo $TZ > /etc/timezone
 # install missing cv2 deps. 'ImportError: libGL.so.1'
-RUN apt-get update && apt-get install ffmpeg libsm6 libxext6 -y 
+RUN apt-get update && apt-get install -y ffmpeg libsm6 libxext6
 
 WORKDIR /root/.cache/torch/checkpoints/
 RUN wget https://download.pytorch.org/models/maskrcnn_resnet50_fpn_coco-bf2d0c1e.pth 
