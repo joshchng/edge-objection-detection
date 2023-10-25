@@ -49,6 +49,7 @@ def process_camera():
         video_capture = ASyncVideoCapture(url)
     else:
         url = config['video_url']
+        print('using file input (recorded):', url)
         video_capture = SyncVideoCapture(url)
 
     is_canceled = False
@@ -239,7 +240,8 @@ if __name__ == '__main__':
         print("'%s' doesn't exist! available camera IDs are %s" % (args.camera_id, list(_configs.keys())))
         sys.exit(1)
     config = _configs[args.camera_id.upper()]
-    print(config)
+    print('using config for:', args.camera_id.upper())
+    print('  ', config)
 
     camera_pose = CameraPoseCalibration(config)
     try:
