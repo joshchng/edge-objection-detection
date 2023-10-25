@@ -44,9 +44,27 @@ and with enough background information, so only DO WITH CAUTION and CHECK THE RE
 
 ## Camera Pose Calibration
 
-### H2
+For cameras used for detection tracking those camera's pose needs to be calibrated (or geo-referenced).
+We do a very simple calibration here using data from openly accessible sattelite images (i.e. google maps!).
 
-Find out the 4 coordinates of the red dots from [docs/h2_calibration.png] in the camera feed
+See notebooks/*_Calibration.ipynb for examples of other calibrated locations.
+
+Basic steps:
+1. Create a new notebook file for the location if none exists (copy & rename)
+2. Acquire a camera image and put it into docs with matching filename (location + number or id)
+3. Create a configuration for the camera and location if it does not exist. (see Config above)
+4. Make sure `width`, `height` and `diagonal_opening_angle` in the cameras config are present and correct.
+5. Find *at least 6* matching points im camera space (x, y) in the camera image and geo-coordinates (latitude, longitude) via google-maps
+6. Check those points by calibrating them and checking the reprojection result using the notebook.
+7. Put those matching point pairs into `calibration_xy_latlon_coords` in the config.
+8. Run / test
+
+We mainly used google maps as 'ground truth'. Sometimes resolution or other limitations (stiching/ghosting) prohibit this.
+Alternative sources are possible - e.g. bing maps, mapbox, etc. as well as geo-referenced aerial photos.
+
+For the matching coordinates its best to pick the smallest localizable freature (corners) unambiguously identifiable in both images.
+
+Find out the 6 coordinates of the red dots from [docs/h2_calibration.png] in the camera feed
 and paste into...
 
 ## Docker
