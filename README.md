@@ -76,15 +76,51 @@ and paste into...
 
 ### Deployment
 
+#### initial (usually only once)
+
+```
+git clone https://gitlab.dai-labor.de/beintelligent/tp4/edge-object-detection.git
+cd edge-object-detection/
+# switch to correct/active branch ('analyzer_mvbc' at the moment) which should be the default right now.
+git checkout analyzer_mvbc
+# init & update submodules
+git submodule init
+git submodule update
+```
+
+#### build locally
+
+* `sudo docker build . -f Dockerfile_mvbc -t edge_object_detection`
+
+#### checks before start
+
+* camera:
+  * see if camera is available (check in config.json for stream or id)
+  * ping e.g.: `ping 172.31.30.20`
+  * use ffmpeg for ip cams, e.g.: `ffmpeg -i "rtsp://admin:Wsok\!1234@172.31.30.21:554" test_1.mkv`
+* gpu/nvidia & docker
+  * run `nvidia-smi` and check output (driver and gpus ready?)
+  * `sudo docker run -it --entrypoint nvidia-smi nvcr.io/nvidia/k8s/cuda-sample:vectoradd-cuda10.2`
+
+#### starting for specific camera:
+
+`sudo docker run -d -it --ipc=host edge_object_detection python -u object_detection.py --camera-id TEL1`
+
+### Oudated deployment info (Open-Shift!):
+
+TODO we need to make deployment easier again (at the moment manually rolled out individually (!) because of all the issues on edges and no common k8s).
+
+For reference the previous deployment procedure was:
+
 * Run: `make` and `make deploy`
 * Adapt the `deployment.yaml` and run `oc create -f deployment.yaml`
 * Make sure the node labels and pod taints match so the pod is deployed on the correct node
-* if the GPU is not used by the object detection, execute locally on edgePCs:
+* if the GPU is not used by the object detection because of security settings, execute locally on edgePCs:
 ```
 semodule -i nvidia-container.pp
 nvidia-container-cli -k list | restorecon -v -f -
 restorecon -Rv /dev
 restorecon -Rv /var/lib/kubelet
 docker run --user 1000:1000 --security-opt=no-new-privileges --cap-drop=ALL --security-opt label=type:nvidia_container_t docker.io/mirrorgooglecontainers/cuda-vector-add:v0.1
-
 ```
+
