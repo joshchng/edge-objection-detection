@@ -62,17 +62,15 @@ class MVSyncVideoCapture:
     def __init__(self, device_id):
         self.device_id = device_id
         
-        self.devMgr = acquire.DeviceManager()  # used in find_camera, start, read
-        
-        self.pDev = self.find_camera(device_id)  # used in start, read
-        
         self.started = False
+        self.devMgr = None
+        self.pDev = None
+        
         self.frame_index = -1
         
         self.fi = None  # used in start/read
         self.statistics = None  # used in start/read
         self.pPreviousRequest = None  # used in start/read
-
 
     def find_camera(self, device_id):
         """Search for camera with given device_id.
@@ -99,33 +97,45 @@ class MVSyncVideoCapture:
             print('[!] Asynchronous like video capturing has already been started.')
             return None # vs exception.. #raise RuntimeError()  # ?
 
-        assert self.devMgr is not None
-        assert self.pDev is not None
+        assert self.devMgr is None
+        assert self.pDev is None
         
-        self.started = True
-        
-        # set inteface and start behavior ('user')
-        if self.pDev.interfaceLayout.isValid:
-            conditionalSetProperty(self.pDev.interfaceLayout, acquire.dilGenICam, True)
-        if self.pDev.acquisitionStartStopBehaviour.isValid:
-            conditionalSetProperty(self.pDev.acquisitionStartStopBehaviour, acquire.assbUser, True)
-
-        # open device for capture
-        self.pDev.open()
-        self.fi = acquire.FunctionInterface(self.pDev)
-        self.statistics = acquire.Statistics(self.pDev)
-        
-        # (sic) maybe to flush out pre-buffered frames?
-        while self.fi.imageRequestSingle() == acquire.DMR_NO_ERROR:  
-            print("Buffer queued")
-            time.sleep(0.010)
-        self.pPreviousRequest = None
-        
-        manuallyStartAcquisitionIfNeeded(self.pDev, self.fi)
-        
-        self.frame_index = -1
-        
-        return self
+        try:
+            self.devMgr = acquire.DeviceManager()  # used in find_camera, start, read
+            
+            self.pDev = self.find_camera(self.device_id)  # used in start, read
+            
+            self.started = False
+            self.frame_index = -1
+            
+            self.started = True
+            
+            # set inteface and start behavior ('user')
+            if self.pDev.interfaceLayout.isValid:
+                conditionalSetProperty(self.pDev.interfaceLayout, acquire.dilGenICam, True)
+            if self.pDev.acquisitionStartStopBehaviour.isValid:
+                conditionalSetProperty(self.pDev.acquisitionStartStopBehaviour, acquire.assbUser, True)
+            
+            # open device for capture
+            self.pDev.open()
+            self.fi = acquire.FunctionInterface(self.pDev)
+            self.statistics = acquire.Statistics(self.pDev)
+            
+            # (sic) maybe to flush out pre-buffered frames?
+            while self.fi.imageRequestSingle() == acquire.DMR_NO_ERROR:  
+                print("Buffer queued")
+                time.sleep(0.010)
+            self.pPreviousRequest = None
+            
+            manuallyStartAcquisitionIfNeeded(self.pDev, self.fi)
+            
+            self.frame_index = -1
+            
+            return self
+        except:
+            # FIXME catch more specific error! cannot just catch all!!
+            print('...GOT AN ERROR...')
+            return None
         
 
     def read(self):
@@ -181,8 +191,10 @@ class MVSyncVideoCapture:
 
     def stop(self):
         """Mocks ASyncVideoCapture.stop() like method."""
-        manuallyStopAcquisitionIfNeeded(self.pDev, self.fi)
+        if self.pDev is not None and self.fi is not None:
+            manuallyStopAcquisitionIfNeeded(self.pDev, self.fi)
         self.pDev = None
+        self.devMgr = None
         self.fi = None
         self.statistics = None
         self.started = 0
@@ -192,13 +204,26 @@ if __name__ == '__main__':
     # testing code to run from console directly
     cam_id = 'GX046546'
     cap = MVSyncVideoCapture(cam_id)
-    ret = cap.start()
-    if ret:
-        succ, fidx, frame = cap.read()
-        print(succ, fidx)
-        print(frame.min(), frame.mean(), frame.max())
-    else:
-        print('error..')
     
-    
+    while 1:
+        ret = cap.start()
+        if ret:
+            succ, index, frame = cap.read()
+            print(succ, index)
+            print(frame.min(), frame.mean(), frame.max())
+            
+            #fn = 'frame.pkl'
+            #with open(fn, 'wb') as f:
+            #    pickle.dump(frame, f)
+
+            fn = 'frame.png'
+            retval = cv2.imwrite(fn, frame)
+            print('wrote', fn, retval)
+
+        else:
+            print('could not start..')
+        cap.stop()
+        time.sleep(4.)
+
+    print('done.')
     
