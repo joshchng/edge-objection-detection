@@ -34,7 +34,13 @@ Most importantly the information there are for access:
 
 ## Camera Intrinsic Calibration
 
-Someone has to go up to the camera on the roof, and move around a checkboard.
+The cameras are not intrinsically calibrated at the moment (for lens / distortion correction).
+To do this, basically someone has to go up to the camera near the installed site
+and capture frames with a known checkerboard (or charuco) in different distances positions and orientation.
+(see the extensive documentation on e.g. opencv for this type of calibration).
+This is not really feasable for many locations at the moment and further errorprone if not done carefully
+and with enough background information, so only DO WITH CAUTION and CHECK THE RESULTS or things will break.
+
 
 ## Camera Pose Calibration
 
