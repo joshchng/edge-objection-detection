@@ -4,6 +4,34 @@
 * PyTorch 1.2 with CUDA10 on Anaconda: `conda install pytorch torchvision cudatoolkit=10.0 -c pytorch`
 * following Python libraries: `pip install -r requirements.txt`
 
+## Config
+
+Each camera has a name and a configuration in config.json.
+See entries in file for reference.
+
+Most importantly the information there are for access:
+
+* `stream_url` - the rtsp url to access the cameras stream for IP-cams ('old' version cameras) (e.g. 'rtsp://user:pw@IP:553/')
+* `device_id` - the device id to select a connected Matrix Vision (MV) gigabit ethernet camera (e.g. 'GX046546')
+
+.. and for processing / calibration:
+
+* `diagonal_opening_angle` - diagonal field of view (DFov) of the camera.
+* `width` - width of the camera image in px
+* `height` - height of the camera image in px
+* `start_width` - 
+* `start_height` -
+* `end_width`
+* `end_height`
+* `calibration_xy_latlon_coords` - list of pixel-coordinates and their lat/lon-correspondence `[ [[x1, y1], [lat1, lon1]], [[x2,y2], [lat2,lon2]], ... ]`
+* `utm_dx` - TODO document this
+* `utm_dy` - TODO document this
+* `utm_rotation` - TODO document this
+* `tracker_min_hits` - TODO document this - maybe minimum consecutive frames before starting to track an object
+* `tracker_max_age` - TODO document this - maximum age (frames?) until object is 'forgotten' when no match in frame is found.
+* `traffic_analyzers` - TODO document this - list of config for counting / stats ...
+
+
 ## Camera Intrinsic Calibration
 
 Someone has to go up to the camera on the roof, and move around a checkboard.
