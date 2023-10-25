@@ -12,6 +12,7 @@ from kafka import KafkaProducer
 
 from bicycle_detection_publisher import BicycleDetectionPublisher
 from utils.async_video_capture import ASyncVideoCapture, SyncVideoCapture
+from utils.async_video_capture_mv import MVSyncVideoCapture
 
 from utils.camera_pose_calibration import CameraPoseCalibration
 from utils.post_processing import merge_car_detections
@@ -46,7 +47,16 @@ def process_camera():
     last_frame_index_time = time.time()
     if args.stream:
         url = config['stream_url']
-        video_capture = ASyncVideoCapture(url)
+        device_id = config.get('device_id', None)
+        
+        if url is not None and device_id is None:
+            print('using stream_url:', url)
+            video_capture = ASyncVideoCapture(url)
+        elif url is None and device_id is not None:
+            print('using MV gigE-cam interface for:', device_id)
+            video_capture = MVSyncVideoCapture(device_id)
+        else:
+            raise RuntimeError('either stream_url, or device_url need to be set in config.json')
     else:
         url = config['video_url']
         print('using file input (recorded):', url)
