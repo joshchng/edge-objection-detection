@@ -12,7 +12,11 @@ from kafka import KafkaProducer
 
 from bicycle_detection_publisher import BicycleDetectionPublisher
 from utils.async_video_capture import ASyncVideoCapture, SyncVideoCapture
-from utils.async_video_capture_mv import MVSyncVideoCapture
+try:
+    from utils.async_video_capture_mv import MVSyncVideoCapture
+except ModuleNotFoundError:
+    # mvIMPACT module not installed?
+    logging.warning('ModuleNotFound: (was mvIMPACT installed?)')
 
 from utils.camera_pose_calibration import CameraPoseCalibration
 from utils.post_processing import merge_car_detections
