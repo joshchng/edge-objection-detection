@@ -713,7 +713,7 @@
   },
   "FILETEST": {
     "video_url": "tests/h2.mkv",
-    "stream_url": "",
+    "stream_url": null,
     "comment": "For testing with a video only, data/calib from 'H2'!",
     "diagonal_opening_angle": 80,
     "width": 2688,
