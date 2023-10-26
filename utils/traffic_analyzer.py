@@ -76,12 +76,13 @@ class TrafficAnalyzer:
 
             topic_name = 'TrafficVelocityAnalyzer'
             for idx, speed in enumerate(mean_result):
-                producer.send(topic_name,
-                              bytes(json.dumps({
-                                  'camera_id': self.config['device_id'],
-                                  'roi': 'roi-%i' % idx,
-                                  'velocity': speed
-                              }), 'utf8'))
+                if producer is not None:
+                    producer.send(topic_name,
+                                  bytes(json.dumps({
+                                      'camera_id': self.config['device_id'],
+                                      'roi': 'roi-%i' % idx,
+                                      'velocity': speed
+                                  }), 'utf8'))
 
 
 
