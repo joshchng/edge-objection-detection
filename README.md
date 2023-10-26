@@ -157,11 +157,14 @@ Note: If the user / group is not set up correctly we may need `sudo` to use dock
   * use ffmpeg for ip cams, e.g.: `ffmpeg -i "rtsp://admin:Wsok\!1234@172.31.30.21:554" test_1.mkv`
 * gpu/nvidia & docker
   * run `nvidia-smi` and check output (driver and gpus ready?)
-  * `sudo docker run -it --entrypoint nvidia-smi nvcr.io/nvidia/k8s/cuda-sample:vectoradd-cuda10.2`
+  * `docker run -it --entrypoint nvidia-smi nvcr.io/nvidia/k8s/cuda-sample:vectoradd-cuda10.2`
+  * run a test with processing local file using gpu with:
+  * `docker run -it --net=host --ipc=host --runtime=nvidia -e STREAM=False -e PRODUCTION=False edge_object_detection python3 -u object_detection.py --camera-id FILETEST`
+
 
 #### starting for specific camera:
 
-`docker run -d -it --net=host --ipc=host edge_object_detection python -u object_detection.py --camera-id <CAMERA-ID>`
+`docker run -d -it --net=host --ipc=host edge_object_detection python3 -u object_detection.py --camera-id <CAMERA-ID>`
 
 Note1: For MV-cameras we need `--net=host` for their lookup-menchanism to find the cameras.  
 Note2: For memory reasons we need `--ipc=host` (>64mb which is the default, we need much more for the DNN/CNN models)  
