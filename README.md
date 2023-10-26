@@ -145,7 +145,9 @@ git submodule update
 
 #### build locally
 
-* `sudo docker build . -f Dockerfile_mvbc -t edge_object_detection`
+* `docker build . -f Dockerfile_mvbc -t edge_object_detection`
+
+Note: If the user / group is not set up correctly we may need `sudo` to use docker commands. (But prefer to fix it.)  
 
 #### checks before start
 
@@ -159,7 +161,10 @@ git submodule update
 
 #### starting for specific camera:
 
-`sudo docker run -d -it --ipc=host edge_object_detection python -u object_detection.py --camera-id TEL1`
+`docker run -d -it --net=host --ipc=host edge_object_detection python -u object_detection.py --camera-id <CAMERA-ID>`
+
+Note1: For MV-cameras we need `--net=host` for their lookup-menchanism to find the cameras.  
+Note2: For memory reasons we need `--ipc=host` (>64mb which is the default, we need much more for the DNN/CNN models)  
 
 ### Oudated deployment info (Open-Shift!):
 
