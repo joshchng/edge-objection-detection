@@ -74,7 +74,13 @@ def process_camera():
             ret, frame_index, full_img = video_capture.read()
             if (not ret) or (full_img is None):
                 print("No frame / source exhausted")
-                break
+                if args.stream:  # TODO add a 'loop' parameter?
+                    break
+                else:
+                    # we have a (local?) video file
+                    print("restarting video file..")
+                    video_capture.start()  # restart video after finishing all
+                    continue
             if full_img.shape[:2] != (config['height'], config['width']):
                 print("invalid/unexpected resolution")
                 break
