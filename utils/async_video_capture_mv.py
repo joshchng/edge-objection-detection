@@ -203,6 +203,10 @@ class MVSyncVideoCapture:
 if __name__ == '__main__':
     # testing code to run from console directly
     cam_id = 'GX046546'
+    import sys
+    if len(sys.argv) > 1:
+        cam_id = sys.argv[1]
+    
     cap = MVSyncVideoCapture(cam_id)
     
     while 1:
