@@ -1,7 +1,9 @@
 """Grab the camera images in a asynchronous manner; version for MV camera models."""
 
+import argparse
 import ctypes
 import logging
+import os
 import pickle
 import sys
 import threading
@@ -211,32 +213,40 @@ class MVSyncVideoCapture:
 
 if __name__ == '__main__':
     # testing code to run from console directly
-    cam_id = 'GX046546'
-    import sys
-    if len(sys.argv) > 1:
-        cam_id = sys.argv[1]
     
-    cap = MVSyncVideoCapture(cam_id)
+    default_device = os.environ.get('MVDEVICE', 'GX046546')
     
-    while 1:
-        ret = cap.start()
-        if ret:
+    parser = argparse.ArgumentParser(description='Testing MV capturing.',
+                                     formatter_class=argparse.ArgumentDefaultsHelpFormatter)
+    parser.add_argument('mvdevice', nargs='?', default=default_device, help='MV camera device ID.')
+    parser.add_argument('--pngout', default=None, help='filename to store a single captured frame and exit.')
+    parser.add_argument('--numframes', default=1, help='Number of frames to try to capture before exiting.')
+    args = parser.parse_args()
+    args.numframes = float(args.numframes)
+    
+    cap = MVSyncVideoCapture(args.mvdevice)
+    
+    cnt = 0
+    
+    ret = cap.start()
+    if ret is None:
+        print('could not start..')
+    else:
+        while cnt < args.numframes:
+            cnt += 1
             succ, index, frame = cap.read()
             print(succ, index)
-            print(frame.min(), frame.mean(), frame.max())
+            print('  ', frame.min(), frame.mean(), frame.max())
             
             #fn = 'frame.pkl'
             #with open(fn, 'wb') as f:
             #    pickle.dump(frame, f)
-
-            fn = 'frame.png'
-            retval = cv2.imwrite(fn, frame)
-            print('wrote', fn, retval)
-
-        else:
-            print('could not start..')
-        cap.stop()
-        time.sleep(4.)
-
+            
+            if cnt == 1 and args.pngout is not None:
+                if os.path.exists(args.pngout) and not input('file exists. overwrite?: ').lower() in ['y','yes']:
+                    pass
+                else:
+                    retval = cv2.imwrite(args.pngout, frame)
+                    print('wrote', args.pngout, retval)
     print('done.')
     
