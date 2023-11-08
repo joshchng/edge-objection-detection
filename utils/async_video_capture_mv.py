@@ -177,6 +177,8 @@ class MVSyncVideoCapture:
             self.frame_index += 1
             success = True
             frame_index_number = self.frame_index
+        else:
+            log.warning('pRequest != isOK :: %s' % (pRequest.isOK)
         
         if self.pPreviousRequest != None:
             self.pPreviousRequest.unlock()
