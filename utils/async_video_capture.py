@@ -76,7 +76,9 @@ class SyncVideoCapture:
         if self.started:
             print('[!] Asynchronous like video capturing has already been started.')
             return None
-        if not self.video_capture.open(self.video_url):
+        ret = self.video_capture.open(self.video_url)
+        if not ret:
+            print('cv2.VideoCapture reports problem loading file! >>', ret)
             return None
 
         return self
