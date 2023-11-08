@@ -165,8 +165,9 @@ class MVSyncVideoCapture:
         print('  frame acquisition took (s):', b - a)
         
         pRequest = self.fi.getRequest(requestNr)
-        if pRequest.isOK:
-
+        if not pRequest.isOK:
+            logging.warning('pRequest != isOK :: %s' % (pRequest.isOK))
+        else:
             cbuf = (ctypes.c_char * pRequest.imageSize.read()).from_address(int(pRequest.imageData.read()))
             channelType = numpy.uint16 if pRequest.imageChannelBitDepth.read() > 8 else numpy.uint8
             # TODO use 'frombuffer' instead?
@@ -189,8 +190,6 @@ class MVSyncVideoCapture:
             self.frame_index += 1
             success = True
             frame_index_number = self.frame_index
-        else:
-            logging.warning('pRequest != isOK :: %s' % (pRequest.isOK))
         
         if self.pPreviousRequest != None:
             self.pPreviousRequest.unlock()
