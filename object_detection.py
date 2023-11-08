@@ -67,24 +67,29 @@ def process_camera():
         video_capture = SyncVideoCapture(url)
 
     is_canceled = False
+    consec_err_count = 0  # keep track of errors (mv cameras tend to do strange things)
     video_capture.start()
     try:
         while True:
             t = time.time()
             ret, frame_index, full_img = video_capture.read()
             if (not ret) or (full_img is None):
-                print("No frame / source exhausted")
+                consec_err_count += 1
+                print('No frame / source exhausted', '(#%s)' % consec_err_count)
                 if args.stream:  # TODO add a 'loop' parameter?
-                    break
+                    if consec_err_count > 15:
+                        print('Too many consecutive errors, exiting.')
+                        break
                 else:
                     # we have a (local?) video file
-                    print("restarting video file..")
-                    video_capture.start()  # restart video after finishing all
-                    continue
+                    print("Probably reached end of recording. Restarting video file..")
+                    video_capture.start()  # restart video after finishing all frames
+                continue
             if full_img.shape[:2] != (config['height'], config['width']):
                 print("invalid/unexpected resolution")
                 break
 
+            consec_err_count = 0  # reset error count on successful frame
             if frame_index > last_frame_index:
                 # if frame_index - last_frame_index > 1:
                 #    print("missed frames: %d" % (frame_index - last_frame_index))
@@ -319,4 +324,5 @@ if __name__ == '__main__':
         os._exit(0)
     else:
         print("process_camera interrupted, will start again!")
+        time.sleep(3)  # give some slack when crashing.
         os._exit(1)
