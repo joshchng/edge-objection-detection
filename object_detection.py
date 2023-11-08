@@ -60,7 +60,7 @@ def process_camera():
             print('using MV gigE-cam interface for:', device_id)
             video_capture = MVSyncVideoCapture(device_id)
         else:
-            raise RuntimeError('either stream_url, or device_url need to be set in config.json')
+            raise RuntimeError('either stream_url, *OR* device_url need to be set in config.json')
     else:
         url = config['video_url']
         print('using file input (recorded):', url)
