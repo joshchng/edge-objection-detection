@@ -123,10 +123,15 @@ class MVSyncVideoCapture:
             self.fi = acquire.FunctionInterface(self.pDev)
             self.statistics = acquire.Statistics(self.pDev)
             
+            print("Flushing buffers (?)")
+            i = -1
             # (sic) maybe to flush out pre-buffered frames?
-            while self.fi.imageRequestSingle() == acquire.DMR_NO_ERROR:  
-                print("Buffer queued")
-                time.sleep(0.010)
+            retcode = None
+            while retcode is None or retcode == acquire.DMR_NO_ERROR:
+                i += 1
+                retcode = self.fi.imageRequestSingle() 
+                # time.sleep(0.001)
+            print('  flushed', i, 'old frames. Final retcode:', retcode, '(!=', acquire.DMR_NO_ERROR, ')')
             self.pPreviousRequest = None
             
             manuallyStartAcquisitionIfNeeded(self.pDev, self.fi)
