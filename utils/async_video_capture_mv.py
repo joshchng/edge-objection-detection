@@ -167,6 +167,8 @@ class MVSyncVideoCapture:
         pRequest = self.fi.getRequest(requestNr)
         if not pRequest.isOK:
             logging.warning('pRequest != isOK :: %s' % (pRequest.isOK))
+            print('unclear error for request', requestNr)
+            print(' ??? > ', acquire.ImpactAcquireException.getErrorCodeAsString(requestNr))
         else:
             cbuf = (ctypes.c_char * pRequest.imageSize.read()).from_address(int(pRequest.imageData.read()))
             channelType = numpy.uint16 if pRequest.imageChannelBitDepth.read() > 8 else numpy.uint8
