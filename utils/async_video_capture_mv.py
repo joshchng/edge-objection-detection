@@ -104,6 +104,8 @@ class MVSyncVideoCapture:
             self.devMgr = acquire.DeviceManager()  # used in find_camera, start, read
             
             self.pDev = self.find_camera(self.device_id)  # used in start, read
+            if self.pDev is None:
+                return None
             
             self.started = False
             self.frame_index = -1
