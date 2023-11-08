@@ -665,7 +665,7 @@
   "FSN1": {
     "comment": "mvBlueCOUGAR-X109bC-POEI GX418242, southern, facing east",
     "device_id": "GX418239",
-    "stream_url": "NOT AN RTSP STREAM, INSTEAD..",
+    "stream_url": null,
     "diagonal_opening_angle": 65.9,
     "width": 4096,
     "height": 2176,
@@ -690,7 +690,7 @@
   },
   "FSN2": {
     "comment": "mvBlueCOUGAR-X109bC-POEI GX418242, southern, facing east",
-    "stream_url": "NOT AN RTSP STREAM, INSTEAD..",
+    "stream_url": null,
     "device_id": "GX418242",
     "diagonal_opening_angle": 75,
     "width": 4096,
