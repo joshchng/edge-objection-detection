@@ -46,7 +46,8 @@ def touch(path):
 
 def process_camera():
     global tracking_history
-
+    
+    start_ptime = time.perf_counter()
     last_frame_index = 0
     last_frame_index_time = time.time()
     if args.stream:
@@ -217,8 +218,10 @@ def process_camera():
     except KeyboardInterrupt:
         is_canceled = True
     
+    end_ptime = time.perf_counter()
+    fps = frame_index / (end_ptime - start_ptime)
     # video_capture.stop()  # we will kill anyway the process
-    print("Process 'finished' after", frame_index, "frames.")
+    print("Process 'finished' after", frame_index, "frames (%s fps)." % fps)
     return is_canceled
 
 
