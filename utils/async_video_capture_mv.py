@@ -229,12 +229,17 @@ if __name__ == '__main__':
     parser.add_argument('mvdevice', nargs='?', default=default_device, help='MV camera device ID.')
     parser.add_argument('--pngout', default=None, help='filename to store a single captured frame and exit.')
     parser.add_argument('--numframes', default=1, help='Number of frames to try to capture before exiting.')
+    parser.add_argument('--overwrite', default=None, type=bool, help='Automatically overwrite existing file if present?.')
+    parser.add_argument('--sleep', default=0.0, type=float, help='Sleep time between frames.')
+    
     args = parser.parse_args()
     args.numframes = float(args.numframes)
     
     cap = MVSyncVideoCapture(args.mvdevice)
     
     cnt = 0
+    
+    interact_override = None
     
     ret = cap.start()
     if ret is None:
@@ -250,11 +255,13 @@ if __name__ == '__main__':
             #with open(fn, 'wb') as f:
             #    pickle.dump(frame, f)
             
-            if cnt == 1 and args.pngout is not None:
-                if os.path.exists(args.pngout) and not input('file exists. overwrite?: ').lower() in ['y','yes']:
-                    pass
-                else:
+            if args.pngout is not None:
+                if os.path.exists(args.pngout) and not args.overwrite and interact_override is None:
+                    interact_override = input('file exists. overwrite?: ').lower() in ['y','yes']
+                
+                if not os.path.exists(args.pngout) or args.overwrite or interact_override:
                     retval = cv2.imwrite(args.pngout, frame)
                     print('wrote', args.pngout, retval)
+            time.sleep(args.sleep)
     print('done.')
     
