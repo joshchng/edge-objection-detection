@@ -80,15 +80,19 @@ class MVSyncVideoCapture:
         """
         assert self.devMgr is not None
         
+        found = []
         # iterate over devices to find camera with given ID
         for i in range(self.devMgr.deviceCount()):
             pDev = self.devMgr.getDevice(i)
-            if device_id == str(pDev.serial.read()):
+            did = str(pDev.serial.read())
+            found.append(did)
+            if device_id == did:
                 logging.warning('Found mvCamera with matching serial %s' % device_id)
                 logging.info('>> %s %s %s' % (pDev.serial.read(), pDev.product.read(), pDev.family.read()))
                 return pDev
         
         logging.error('No device found matching device_id: %s' % device_id)
+        logging.warning('Discovered devices: %s', found)
         return None
     
     
