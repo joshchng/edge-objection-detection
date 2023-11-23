@@ -168,7 +168,7 @@ class MVSyncVideoCapture:
         
         a = time.perf_counter()
         while 1:
-            requestNr = self.fi.imageRequestWaitFor(2_000_000)  # TODO check if really in uSecs (micro seconds)? (this should be ~2s)
+            requestNr = self.fi.imageRequestWaitFor(1_000)  # <- milliseconds
             b = time.perf_counter()
             if not self.fi.isRequestNrValid(requestNr):
                 print("imageRequestWaitFor failed (" + str(requestNr) + ", " + acquire.ImpactAcquireException.getErrorCodeAsString(requestNr) + ")")
