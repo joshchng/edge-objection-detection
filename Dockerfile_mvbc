@@ -61,6 +61,10 @@ COPY *.json /app/
 COPY *.sh /app/
 COPY start.sh /app/
 COPY tests/h2.mkv /app/tests/h2.mkv
+COPY run.sh /app/
+RUN chmod +x /app/run.sh
+COPY tst.sh /app/
+RUN chmod +x /app/tst.sh
 
 WORKDIR /app
 
