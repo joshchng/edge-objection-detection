@@ -85,11 +85,16 @@ class MVSyncVideoCapture:
         for i in range(self.devMgr.deviceCount()):
             pDev = self.devMgr.getDevice(i)
             did = str(pDev.serial.read())
-            found.append(did)
+            found.append((i, did))
             if device_id == did:
                 logging.warning('Found mvCamera with matching serial %s' % device_id)
                 logging.info('>> %s %s %s' % (pDev.serial.read(), pDev.product.read(), pDev.family.read()))
                 return pDev
+
+        if default_device == None and len(found) == 1:
+            print('None - Argument. Using discovered device:', found[0], '.')
+            devnr, devname = found[0]  # something like (0, 'GX11812')
+            return self.devMgr.getDevice(devnr) # anyway should be equal to 0 (!)
         
         logging.error('No device found matching device_id: %s' % device_id)
         logging.warning('Discovered devices: %s', found)
