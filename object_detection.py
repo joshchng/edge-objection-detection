@@ -87,7 +87,8 @@ def process_camera():
                     video_capture.start()  # restart video after finishing all frames
                 continue
             if full_img.shape[:2] != (config['height'], config['width']):
-                print("invalid/unexpected resolution")
+                print("invalid/unexpected resolution.")
+                print("  expected:", (config['height'], config['width']), "got:", full_img.shape[:2])
                 break
 
             consec_err_count = 0  # reset error count on successful frame
