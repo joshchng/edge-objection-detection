@@ -27,14 +27,14 @@ def manuallyStartAcquisitionIfNeeded(pDev, fi):
     if pDev.acquisitionStartStopBehaviour.read() == acquire.assbUser:
         result = fi.acquisitionStart()
         if result != acquire.DMR_NO_ERROR:
-            logging.warning("'FunctionInterface.acquisitionStart' returned with an unexpected result: " + str(result) + "(" + ImpactAcquireException.getErrorCodeAsString(result) + ")")
+            logging.warning("'FunctionInterface.acquisitionStart' returned with an unexpected result: " + str(result) + "(" + acquire.ImpactAcquireException.getErrorCodeAsString(result) + ")")
 
 # Stop the acquisition manually if this was requested
 def manuallyStopAcquisitionIfNeeded(pDev, fi):
     if pDev.acquisitionStartStopBehaviour.read() == acquire.assbUser:
         result = fi.acquisitionStop()
         if result != acquire.DMR_NO_ERROR:
-            logging.warning("'FunctionInterface.acquisitionStop' returned with an unexpected result: " + str(result) + "(" + ImpactAcquireException.getErrorCodeAsString(result) + ")")
+            logging.warning("'FunctionInterface.acquisitionStop' returned with an unexpected result: " + str(result) + "(" + acquire.ImpactAcquireException.getErrorCodeAsString(result) + ")")
            
 def supportsValue(prop, value):
     if prop.hasDict:
