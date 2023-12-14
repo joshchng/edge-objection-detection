@@ -742,7 +742,8 @@
   },
   "MVTEST": {
     "stream_url": null,
-    "device_id": "GX046546",
+    "### device_id": "GX046546",
+    "device_id": "auto",
     "comment": "For testing with a video only, data/calib from 'H2'!",
     "diagonal_opening_angle": 80,
     "width": 4096,

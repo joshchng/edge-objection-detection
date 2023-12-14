@@ -303,7 +303,7 @@ class MVSyncVideoCaptureB:
                 logging.info('>> %s %s %s' % (pDev.serial.read(), pDev.product.read(), pDev.family.read()))
                 return pDev
 
-        if default_device == None and len(found) == 1:
+        if (device_id is None or str(device_id).lower() in ['auto']) and len(found) == 1:
             print('None - Argument. Using discovered device:', found[0], '.')
             devnr, devname = found[0]  # something like (0, 'GX11812')
             return self.devMgr.getDevice(devnr) # anyway should be equal to 0 (!)
@@ -432,7 +432,7 @@ MVSyncVideoCapture = MVSyncVideoCaptureB
 if __name__ == '__main__':
     # testing code to run from console directly
     
-    default_device = os.environ.get('MVDEVICE', 'GX046546')
+    default_device = os.environ.get('MVDEVICE', None)
     
     parser = argparse.ArgumentParser(description='Testing MV capturing.',
                                      formatter_class=argparse.ArgumentDefaultsHelpFormatter)
