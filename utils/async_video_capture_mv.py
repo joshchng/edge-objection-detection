@@ -59,6 +59,8 @@ def conditionalSetProperty(prop, value, boSilent=False):
 
 
 def mv_get_image_data(pRequest):
+    """fetch image data from mv pRequest (buffer) and convert to cv2 compatible numpy ndarray.
+    """
     cbuf = (ctypes.c_char * pRequest.imageSize.read()).from_address(int(pRequest.imageData.read()))
     channelType = numpy.uint16 if pRequest.imageChannelBitDepth.read() > 8 else numpy.uint8
     # TODO use 'frombuffer' instead? (deprecated warning)
@@ -256,6 +258,19 @@ class MVSyncVideoCaptureB:
     """Capture class for MatrixVision/Balluff Cameras.
     This version uses imageRequestSingle for testing of performance 
     (there are issues with continuous mode and delay between image pulls)
+
+    some important keys for mv (properties)
+    Camera/GenICam/AcquisitionControl/ExposureTime
+
+    (just 'cuts out' the top left of the image...)
+    Camera/GenICam/ImageFormatControl/Width
+    Camera/GenICam/ImageFormatControl/Height
+
+    Camera/GenICam/ImageFormatControl/BinningVertical
+    Camera/GenICam/ImageFormatControl/BinningHorizontal
+
+    Camera/GenICam/AcquisitionControl/ExposureAuto
+
     """
 
     def __init__(self, device_id):
@@ -341,10 +356,11 @@ class MVSyncVideoCaptureB:
             self.frame_index = -1
             
             return self
-        except:
+        except Exception as e2:
             # FIXME catch more specific error! cannot just catch all!!
-            print('...GOT AN ERROR...')
-            
+            print('...GOT AN ERROR... device likely opened by other process')
+            print("this? - -1005 in it? then other process has opened the devie >>", type(e2))
+            print("  >> ", e2)
             raise
             return None
         
@@ -360,24 +376,24 @@ class MVSyncVideoCaptureB:
         if retcode != acquire.DMR_NO_ERROR:
             logging.error('could not get image with imageRequestSingle()')
             raise RuntimeError('imageRequestSingle() failed?')
-        print("imageRequestSingle retcode:", retcode)
+        #print("imageRequestSingle retcode:", retcode)
         manuallyStartAcquisitionIfNeeded(self.pDev, self.fi)
             
-        for i in range(20):  # at most 2 s total wait.
+        for i in range(20):  # at most 2 s total wait time.
             # repeatedly wait for at most 100 ms.
-            print('imageRequestWaitFor..', i, ' ...... =!?!?!?!?')
+            #print('imageRequestWaitFor..', i, ' ...... =!?!?!?!?')
             requestNr = self.fi.imageRequestWaitFor(100)  # cpp example code says milliseconds!
             # TODO are we sure we can safely call this function multiple times? (e.g. when we run into a timeout or something)
             b = time.perf_counter()  # keep track of total elapsed time since start.
-            print(' >> currenct request:', requestNr)
+            #print(' >> currenct request:', requestNr)
             if not self.fi.isRequestNrValid(requestNr):
-                print(i, "- imageRequestWaitFor failed (" + str(requestNr) + ", " + acquire.ImpactAcquireException.getErrorCodeAsString(requestNr) + ")")
+                #print(i, "- imageRequestWaitFor failed (" + str(requestNr) + ", " + acquire.ImpactAcquireException.getErrorCodeAsString(requestNr) + ")")
                 continue
             else:
-                print('request valid.')
+                #print('request valid.')
                 break
         
-        print('waited for', i, 'cycles. total time: (%4.4fs):' % (b - a))
+        #print('waited for', i, 'cycles. total time: (%4.4fs):' % (b - a))
         manuallyStopAcquisitionIfNeeded(self.pDev, self.fi)
         
         pRequest = self.fi.getRequest(requestNr)
@@ -386,12 +402,14 @@ class MVSyncVideoCaptureB:
             print('unclear error for request', requestNr, acquire.ImpactAcquireException.getErrorCodeAsString(requestNr))
         else:
             frame = mv_get_image_data(pRequest)
-            pRequest.unlock()
+            pRequest.unlock()  # mark/release buffer for reuse
             
             self.frame_index += 1
             success = True
             frame_index_number = self.frame_index
         
+            print('Frame. waited for', i, 'cycles. total time: (%4.4fs):' % (b - a), frame.shape)
+
         return success, frame_index_number, frame  # (in BGR?)
             
     def update(self):
@@ -438,11 +456,15 @@ if __name__ == '__main__':
     if ret is None:
         print('could not start..')
     else:
+        t_fps_start = time.perf_counter()
         while cnt < args.numframes:
             cnt += 1
             succ, index, frame = cap.read()
-            print(succ, index)
-            print('  ', frame.min(), frame.mean(), frame.max())
+            t_fps_now = time.perf_counter()
+            fps = cnt / (t_fps_now - t_fps_start)
+            print(succ, index, '\t', 'fps=(%s)' % (fps,), '\t', frame.shape)
+            print('  ', frame.min(), frame.mean(), frame.max())  # some image stats to see if they change (adapt/noise)
+            
             
             #fn = 'frame.pkl'
             #with open(fn, 'wb') as f:
