@@ -711,6 +711,54 @@
     "tracker_min_hits": 0,
     "tracker_max_age": 1
   },
+  "BLV1": {
+    "comment": "mvBlueCOUGAR-X109bC-POEI GX..., ...",
+    "stream_url": null,
+    "device_id": "GX421174",
+    "diagonal_opening_angle": 75,
+    "width": 4096,
+    "height": 2176,
+    "start_width": 0,
+    "start_height": 0,
+    "end_width": 3500,
+    "end_height": 2176,
+    "TODO": "THIS IS A DUMMY CALIBRATOIN (COPIED)",
+    "calibration_xy_latlon_coords": [
+        [[1393,   76], [52.502994, 13.327730]],
+        [[2101,  654], [52.502899, 13.327727]],
+        [[3158, 1960], [52.502805, 13.327505]],
+        [[ 664, 1711], [52.502905, 13.327302]]
+    ],
+    "utm_dx": 0,
+    "utm_dy": 0,
+    "utm_rotation": 0,
+    "tracker_min_hits": 0,
+    "tracker_max_age": 1
+  },
+  "BLV2": {
+    "comment": "mvBlueCOUGAR-X109bC-POEI GX..., ...",
+    "stream_url": null,
+    "device_id": "GX421180",
+    "diagonal_opening_angle": 75,
+    "width": 4096,
+    "height": 2176,
+    "start_width": 0,
+    "start_height": 0,
+    "end_width": 3500,
+    "end_height": 2176,
+    "TODO": "THIS IS A DUMMY CALIBRATOIN (COPIED)",
+    "calibration_xy_latlon_coords": [
+        [[1393,   76], [52.502994, 13.327730]],
+        [[2101,  654], [52.502899, 13.327727]],
+        [[3158, 1960], [52.502805, 13.327505]],
+        [[ 664, 1711], [52.502905, 13.327302]]
+    ],
+    "utm_dx": 0,
+    "utm_dy": 0,
+    "utm_rotation": 0,
+    "tracker_min_hits": 0,
+    "tracker_max_age": 1
+  },
   "FILETEST": {
     "video_url": "tests/h2.mkv",
     "stream_url": null,
