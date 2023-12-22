@@ -54,10 +54,12 @@ Basic steps:
 2. Acquire a camera image and put it into docs with matching filename (location + number or id)
 3. Create a configuration for the camera and location if it does not exist. (see Config above)
 4. Make sure `width`, `height` and `diagonal_opening_angle` in the cameras config are present and correct.
-5. Find *at least 6* matching points im camera space (x, y) in the camera image and geo-coordinates (latitude, longitude) via google-maps
+5. Find *at least 6* matching points-pairs im camera space (x, y) in the camera image and their corresponding geo-coordinates (latitude, longitude) via google-maps that are ideally in the same horizontal plane.
 6. Check those points by calibrating them and checking the reprojection result using the notebook.
 7. Put those matching point pairs into `calibration_xy_latlon_coords` in the config.
-8. Run / test
+8. Run / test. (currently just start and see if the produced results are roughly on the road for sattelite maps)
+
+TODO we need a better check / visual test for the calibration results. (just backprojection error is not enough).
 
 We mainly used google maps as 'ground truth'. Sometimes resolution or other limitations (stiching/ghosting) prohibit this.
 Alternative sources are possible - e.g. bing maps, mapbox, etc. as well as geo-referenced aerial photos.
