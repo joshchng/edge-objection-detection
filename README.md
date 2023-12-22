@@ -4,6 +4,30 @@
 * PyTorch 1.2 with CUDA10 on Anaconda: `conda install pytorch torchvision cudatoolkit=10.0 -c pytorch`
 * following Python libraries: `pip install -r requirements.txt`
 
+
+## QUICK MAINTENANCE (EDGE)
+
+Short guide for (minimal) maintenance of `edge_object_detection` running on edge-pcs.
+
+If an edge seems to not send data you can usually just reboot it.
+Containers were started with restart policy 
+`--restart=unless-stopped` 
+so containers should be restarted after a reboot.
+
+  sudo reboot now  # then enter hostname for molly guard.
+
+If you want to make sure that the problem was indeed a gpu crash you can verify by running ```nvidia-smi``` on that edge and checking the output.
+
+Something like the following output of `nvidia-smi` indicates that the gpu has crashed. 
+
+>> Unable to determine the device handle for GPU0000:06:00.0: Unknown Error
+
+After reboot you can verify with `docker ps` and/or `docker ps -a` if the necessary containers are running.
+
+This procedure could be partly automated by using a cron-job (e.g. check once every hour and reboot if check fails)
+
+
+
 ## Config
 
 Each camera has a name and a configuration in config.json.
