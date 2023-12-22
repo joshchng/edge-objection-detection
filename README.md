@@ -19,10 +19,10 @@ Most importantly the information there are for access:
 * `diagonal_opening_angle` - diagonal field of view (DFov) of the camera.
 * `width` - width of the camera image in px
 * `height` - height of the camera image in px
-* `start_width` - 
-* `start_height` -
-* `end_width`
-* `end_height`
+* `start_width` - starting position ROI (Region Of Interest) x (px) for limiting processing overhead of unimportant areas.
+* `start_height` - limit starting ROI position y (px) ...
+* `end_width` - limit end position ROI x (px)
+* `end_height` - limit end position ROI y (px)
 * `calibration_xy_latlon_coords` - list of pixel-coordinates and their lat/lon-correspondence `[ [[x1, y1], [lat1, lon1]], [[x2,y2], [lat2,lon2]], ... ]`
 * `utm_dx` - TODO document this
 * `utm_dy` - TODO document this
